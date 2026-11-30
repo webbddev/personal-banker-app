@@ -466,7 +466,7 @@ export function EditInvestmentDialog() {
                           selected={field.value}
                           onSelect={field.onChange}
                           disabled={(date) => date < new Date() || isPending}
-                          initialFocus
+                          autoFocus
                           captionLayout='dropdown'
                           startMonth={new Date(new Date().getFullYear() - 5, 0)}
                           endMonth={new Date(new Date().getFullYear() + 100, 11)}

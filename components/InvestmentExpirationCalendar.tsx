@@ -132,7 +132,7 @@ export function InvestmentExpirationCalendar({
             {...props}
             className={cn(
               props.className,
-              'relative w-full h-full min-h-[--cell-size] min-w-[--cell-size] flex items-center justify-center rounded-md transition-all duration-150',
+              'relative w-full h-full min-h-(--cell-size) min-w-(--cell-size) flex items-center justify-center rounded-md transition-all duration-150',
               isSelected && 'bg-muted/50 dark:bg-muted/20 border border-border shadow-sm scale-105',
               !isSelected && 'hover:bg-muted dark:hover:bg-white/5',
               hasInvestments && 'font-bold'
@@ -218,11 +218,11 @@ export function InvestmentExpirationCalendar({
               month_caption: 'hidden',
               months: 'bg-transparent',
               month: 'bg-transparent',
-              table: 'bg-transparent',
-              tbody: 'bg-transparent',
-              head_row: 'bg-transparent',
-              row: 'bg-transparent',
-              cell: 'bg-transparent',
+              month_grid: 'bg-transparent',
+              weeks: 'bg-transparent',
+              weekdays: 'bg-transparent',
+              week: 'bg-transparent',
+              day: 'bg-transparent',
             }}
             components={calendarComponents}
           />

@@ -326,7 +326,7 @@ export default function CreateInvestmentForm() {
                         mode='single'
                         selected={field.value}
                         onSelect={field.onChange}
-                        initialFocus
+                        autoFocus
                         disabled={isSubmitting}
                       />
                     </PopoverContent>

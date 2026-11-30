@@ -425,7 +425,7 @@ const FinancialInstrumentEditPage = ({
                         selected={field.value}
                         onSelect={field.onChange}
                         disabled={(date) => date < new Date() || isPending}
-                        initialFocus
+                        autoFocus
                       />
                     </PopoverContent>
                   </Popover>
