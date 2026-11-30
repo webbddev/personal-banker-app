@@ -22,9 +22,9 @@ export default function Home() {
     >
       <LandingLamp />
 
-      <section className='max-w-7xl mx-auto pt-32 sm:pt-24 lg:pt-0 px-4 lg:px-10 min-h-screen lg:h-screen flex flex-col lg:grid lg:grid-cols-[1fr,540px] xl:grid-cols-[1fr,640px] lg:items-center justify-center gap-12 lg:gap-0 relative z-10'>
+      <section className='max-w-7xl mx-auto pt-32 pb-12 sm:pt-24 lg:py-0 px-4 lg:px-10 min-h-screen lg:h-screen flex flex-col lg:grid lg:grid-cols-[1fr_540px] xl:grid-cols-[1fr_640px] lg:items-center justify-center gap-12 lg:gap-0 relative z-10'>
         <div>
-          <h1 className='capitalize text-4xl md:text-7xl xl:text-8xl font-bold -ml-2'>
+          <h1 className='capitalize text-4xl md:text-7xl xl:text-8xl font-bold lg:-ml-2'>
             personal <span className='text-teal-500'>banker</span> app
           </h1>
           <p className='leading-loose max-w-md mt-4 text-muted-foreground'>
