@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
-import { ClerkProvider, SignedIn } from '@clerk/nextjs';
+import { ClerkProvider, Show } from '@clerk/nextjs';
 import { dark } from '@clerk/themes';
 import { ConsoleWarningSuppressor } from '@/components/ConsoleWarningSuppressor';
 import { SidebarProvider } from '@/components/ui/sidebar';
@@ -39,15 +39,9 @@ export default async function RootLayout({
     <ClerkProvider
       afterSignOutUrl={'/'}
       appearance={{
-        baseTheme: dark,
+        theme: dark,
         variables: {
           colorPrimary: '#40C1AB', // Tailwind's teal-500
-        },
-        signIn: {
-          baseTheme: dark,
-        },
-        signUp: {
-          baseTheme: dark,
         },
       }}
     >
@@ -68,10 +62,10 @@ export default async function RootLayout({
                 <div className='w-full'>
                   {children}
                 </div>
-                <SignedIn>   
+                <Show when="signed-in">
                   <MobileFloatingTrigger />
                   <AIChatButton />
-                </SignedIn>
+                </Show>
               </CVIProvider>
             </SidebarProvider>
           </ThemeProvider>

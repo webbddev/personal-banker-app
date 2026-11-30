@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import logo from '@/assets/White-Logo_noBackground.svg';
-import { SignedIn, SignOutButton, UserButton } from '@clerk/nextjs';
+import { Show, SignOutButton, UserButton } from '@clerk/nextjs';
 import { ModeToggle } from './ModeToggle';
 import { currentUser } from '@clerk/nextjs/server';
 
@@ -20,14 +20,14 @@ const Navbar = async () => {
 
       {/* RIGHT SECTION - User info and controls */}
       <div className='ml-auto flex items-center gap-x-2 md:gap-x-4'>
-        <SignedIn>
+        <Show when="signed-in">
           {userName && (
             <span className='hidden sm:inline text-white'>
               Welcome, {userName}
             </span>
           )}
           <UserButton />
-        </SignedIn>
+        </Show>
         <ModeToggle />
       </div>
 
