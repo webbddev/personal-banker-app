@@ -2,17 +2,15 @@
 
 import * as React from 'react';
 import {
-  ColumnDef,
-  SortingState,
-  VisibilityState,
-  ColumnFiltersState,
+  type ColumnDef,
+  type ColumnFiltersState,
+  type ColumnVisibilityState,
+  type RowData,
+  type SortingState,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  useTable,
 } from '@tanstack/react-table';
+import { investmentsTableFeatures } from './columns';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -40,15 +38,15 @@ import { ExportButton } from '@/components/ExportButton';
 import { CurrencyTotals } from '@/utils/investment-calculations';
 import { useInvestmentStore } from '@/store/financialInvestmentsStore';
 
-interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
+interface DataTableProps<TData extends RowData, TValue = unknown> {
+  columns: ColumnDef<typeof investmentsTableFeatures, TData, unknown>[];
   data: TData[];
   currencyTotals?: CurrencyTotals;
   monthlyReturns?: CurrencyTotals;
   investorName?: string;
 }
 
-export function InvestmentsTable<TData, TValue>({
+export function InvestmentsTable<TData extends RowData, TValue = unknown>({
   columns,
   data,
   currencyTotals,
@@ -61,22 +59,19 @@ export function InvestmentsTable<TData, TValue>({
     [],
   );
   const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({});
+    React.useState<ColumnVisibilityState>({});
 
   // Debug logging
   React.useEffect(() => {
     console.log('InvestmentsTable received investor name:', investorName);
   }, [investorName]);
 
-  const table = useReactTable({
+  const table = useTable({
+    features: investmentsTableFeatures,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     onSortingChange: setSorting,
-    getSortedRowModel: getSortedRowModel(),
     onColumnFiltersChange: setColumnFilters,
-    getFilteredRowModel: getFilteredRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
     state: {
       sorting,
@@ -94,7 +89,7 @@ export function InvestmentsTable<TData, TValue>({
 
   const filteredInvestments = table
     .getFilteredRowModel()
-    .rows.map((row) => row.original) as FinancialInstrument[];
+    .rows.map((row) => row.original) as unknown as FinancialInstrument[];
 
   return (
     /* min-w-0 is critical on flex children to prevent them from pushing parents beyond 100% width */

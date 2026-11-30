@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 import {
-  useReactTable,
-  getCoreRowModel,
+  useTable,
+  tableFeatures,
   flexRender,
   type ColumnDef,
 } from '@tanstack/react-table';
@@ -37,8 +37,10 @@ type BondAuction = {
   createdAt: string;
 };
 
+const auctionsFeatures = tableFeatures({});
+
 // ─── Column Definitions ────────────────────────────────────────────────
-const columns: ColumnDef<BondAuction>[] = [
+const columns: ColumnDef<typeof auctionsFeatures, BondAuction>[] = [
   {
     accessorKey: 'title',
     header: 'Title',
@@ -161,10 +163,10 @@ export function AuctionsTable() {
     fetchAuctions();
   }, []);
 
-  const table = useReactTable({
+  const table = useTable({
+    features: auctionsFeatures,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
   });
 
   return (
@@ -240,7 +242,7 @@ export function AuctionsTable() {
                       key={row.id}
                       className='border-b hover:bg-muted/5 transition-colors duration-200'
                     >
-                      {row.getVisibleCells().map((cell) => (
+                      {row.getAllCells().map((cell) => (
                         <TableCell
                           key={cell.id}
                           className='py-3 px-4 first:pl-6 last:pr-6'

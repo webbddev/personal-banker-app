@@ -1,6 +1,19 @@
 'use client';
 
-import { ColumnDef } from '@tanstack/react-table';
+import {
+  type ColumnDef,
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFns,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+} from '@tanstack/react-table';
 import { ArrowUpDown } from 'lucide-react';
 import { MoreHorizontal } from 'lucide-react';
 
@@ -26,8 +39,24 @@ import cn from 'classnames';
 import { useInvestmentStore } from '@/store/financialInvestmentsStore';
 import { formatAmount } from '@/utils/currency-formatter';
 
+export const investmentsTableFeatures = tableFeatures({
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  filteredRowModel: createFilteredRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  filterFns,
+  sortFns,
+});
+
 // Define the columns of the table
-export const columns: ColumnDef<FinancialInstrument>[] = [
+export const columns: ColumnDef<
+  typeof investmentsTableFeatures,
+  FinancialInstrument
+>[] = [
   // Organisation Name
   {
     accessorKey: 'organisationName',
@@ -45,7 +74,7 @@ export const columns: ColumnDef<FinancialInstrument>[] = [
         <div className='text-left'>{row.getValue('organisationName')}</div>
       );
     },
-    sortingFn: 'basic',
+    sortFn: 'basic',
   },
   // Investment Type
   {
@@ -115,7 +144,7 @@ export const columns: ColumnDef<FinancialInstrument>[] = [
 
       return <div className='text-center'>{formatted}</div>;
     },
-    sortingFn: 'basic',
+    sortFn: 'basic',
   },
   // Currency
   {
@@ -168,7 +197,7 @@ export const columns: ColumnDef<FinancialInstrument>[] = [
     cell: ({ row }) => {
       return <div className='text-center'>{row.getValue('incomeTax')}</div>;
     },
-    sortingFn: 'basic',
+    sortFn: 'basic',
   },
   // Monthly Return
   {
