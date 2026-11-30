@@ -97,8 +97,8 @@ export function GrowthChart({
                   borderRadius: '8px',
                 }}
                 itemStyle={{ fontSize: '12px' }}
-                formatter={(value: number) => [
-                  value.toLocaleString(undefined, {
+                formatter={(value) => [
+                  Number(value ?? 0).toLocaleString(undefined, {
                     maximumFractionDigits: 0,
                   }) +
                     ' ' +

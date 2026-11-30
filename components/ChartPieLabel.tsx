@@ -108,7 +108,7 @@ export function ChartPieLabel({ data }: { data: ConvertedTypeData[] }) {
                 strokeWidth={2}
                 stroke='hsl(var(--background))'
                 labelLine={true}
-                label={({ percent }) => `${(percent * 100).toFixed(0)}%`}
+                label={({ percent = 0 }) => `${(percent * 100).toFixed(0)}%`}
                 onMouseEnter={(_, index) => setActiveIndex(index)}
                 onMouseLeave={() => setActiveIndex(null)}
                 activeShape={({ outerRadius = 0, ...props }: any) => (

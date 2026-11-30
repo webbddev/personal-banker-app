@@ -569,7 +569,7 @@ export function MarketIntelligenceChart({
                     data={data}
                     margin={{ top: 20, right: 20, left: -20, bottom: 20 }}
                     onClick={(props) => {
-                      if (props.activeTooltipIndex !== undefined) {
+                      if (typeof props.activeTooltipIndex === 'number') {
                         setActiveIndex(props.activeTooltipIndex);
                       }
                     }}

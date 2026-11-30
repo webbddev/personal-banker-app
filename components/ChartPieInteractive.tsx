@@ -138,7 +138,7 @@ export function ChartPieInteractive({
                 stroke='hsl(var(--background))'
                 paddingAngle={0}
                 labelLine={true}
-                label={({ percent }) => `${(percent * 100).toFixed(0)}%`}
+                label={({ percent = 0 }) => `${(percent * 100).toFixed(0)}%`}
                 onMouseEnter={(_, index) => setActiveIndex(index)}
                 onMouseLeave={() => setActiveIndex(null)}
                 activeShape={({
