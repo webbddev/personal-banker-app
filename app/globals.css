@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @plugin "tailwindcss-animate";
 @custom-variant dark (&:is(.dark *));
 
@@ -147,6 +147,19 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+  :where(
+      html:not(.dark) h1,
+      html:not(.dark) h2,
+      html:not(.dark) h3,
+      html:not(.dark) h4,
+      html:not(.dark) [data-slot="card-title"],
+      html:not(.dark) .text-2xl.font-bold,
+      html:not(.dark) .text-3xl.font-bold,
+      html:not(.dark) .text-2xl.font-semibold,
+      html:not(.dark) .text-3xl.font-semibold
+    ) {
+    color: #3A4038;
+  }
 }
 
 .custom-underline::after {
@@ -174,7 +187,14 @@ body {
 }
 
 .animate-orb-flow {
-  background: linear-gradient(-45deg, #40C1AC, #B2FFF2, #11453F, #2A8173, #40C1AC);
+  background: linear-gradient(
+    -45deg,
+    #40c1ac,
+    #b2fff2,
+    #11453f,
+    #2a8173,
+    #40c1ac
+  );
   background-size: 400% 400%;
   animation: orb-flow 10s ease-in-out infinite;
 }

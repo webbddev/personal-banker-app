@@ -54,8 +54,13 @@ export default async function InvestmentsPage() {
               />
             </section>
 
+            <hr className='border-0 border-t border-[#E8E2D6] dark:border-white/5 my-0' />
+
             {/* Investments Table */}
-            <section className='w-full'>
+            <section className='w-full space-y-2.5'>
+              <h2 className='text-xs font-medium uppercase tracking-wider text-muted-foreground'>
+                All Investments
+              </h2>
               <InvestmentsTable
                 columns={columns}
                 data={investments}
@@ -64,6 +69,8 @@ export default async function InvestmentsPage() {
                 investorName={userInfo?.name || undefined}
               />
             </section>
+
+            <hr className='border-0 border-t border-[#E8E2D6] dark:border-white/5 my-0' />
 
             {/* Currency Breakdown */}
             <section className='space-y-2.5'>

@@ -150,7 +150,7 @@ export function SectionCards({
         <CardHeader>
           <CardTitle className='flex items-center justify-between text-xl lg:text-2xl'>
             <span>Monthly Revenue</span>
-            <TrendingUp className='h-6 w-6 text-green-500' />
+            <TrendingUp className='h-6 w-6 text-[#2F7A4D] dark:text-green-500' />
           </CardTitle>
           <CardDescription className='lg:text-base'>
             Total earnings this month
@@ -201,8 +201,8 @@ export function SectionCards({
                   key={currency}
                   className='flex justify-between items-center'
                 >
-                  <span className='text-sm lg:text-base text-gray-400'>{`Returns in ${currency}`}</span>
-                  <span className='text-sm lg:text-base font-medium text-green-400'>
+                  <span className='text-sm text-muted-foreground'>{`Returns in ${currency}`}</span>
+                  <span className='text-sm font-semibold tracking-tight text-[#2F7A4D] dark:text-green-400'>
                     + {formatAmount(amount, currency)}
                   </span>
                 </div>
@@ -292,7 +292,7 @@ export function SectionCards({
                             </div>
 
                             <span
-                              className={`text-sm tracking-tight ${index === 0 ? 'font-semibold text-green-600 dark:text-green-400' : 'font-medium text-green-500/80 dark:text-green-400/80'}`}
+                              className={`text-sm tracking-tight ${index === 0 ? 'font-semibold text-[#2F7A4D] dark:text-green-400' : 'font-medium text-[#3A7A52] dark:text-green-400/80'}`}
                             >
                               +{formatAmount(amount, currency)}
                             </span>
@@ -445,7 +445,7 @@ export function SectionCards({
               {/* Investments expiring in 30 days */}
               {current30Days.length > 0 && (
                 <div>
-                  <h3 className='text-sm lg:text-base font-semibold text-green-600 dark:text-green-400 mb-2 flex justify-between items-center'>
+                  <h3 className='text-sm lg:text-base font-semibold text-[#2F7A4D] dark:text-green-400 mb-2 flex justify-between items-center'>
                     <span className='flex items-center'>
                       <CalendarDays className='h-4 w-4 mr-2' />
                       <span>Investments Expiring in 30 Days</span>
@@ -598,13 +598,13 @@ export function SectionCards({
                                 {/* Returns Row (if applicable) */}
                                 {returnAmount > 0 && (
                                   <TableRow className='border-b-0 hover:bg-transparent'>
-                                    <TableCell className='text-[11px] lg:text-xs text-gray-400 py-0 px-0 pl-3'>
+                                    <TableCell className='text-sm text-muted-foreground py-0 px-0 pl-3'>
                                       <div className='flex items-center gap-2'>
                                         <span>Returns</span>
                                         {averageInterestRatesByType[type]?.[
                                           currency
                                         ] !== undefined && (
-                                          <span className='inline-flex items-center px-1 py-0.5 rounded bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 text-[10px] font-medium'>
+                                          <span className='inline-flex items-center px-1.5 py-0.5 rounded bg-amber-100/80 text-[#7A4A00] border border-amber-300/70 dark:bg-yellow-500/10 dark:text-yellow-500 dark:border-yellow-500/20 text-[10px] font-medium'>
                                             avg.{' '}
                                             {averageInterestRatesByType[type][
                                               currency
@@ -614,7 +614,7 @@ export function SectionCards({
                                         )}
                                       </div>
                                     </TableCell>
-                                    <TableCell className='text-[11px] lg:text-xs font-medium text-green-400 py-0 px-0 text-right'>
+                                    <TableCell className='text-sm font-semibold tracking-tight text-[#2F7A4D] dark:text-green-400 py-0 px-0 text-right'>
                                       + {formatAmount(returnAmount, currency)}
                                     </TableCell>
                                   </TableRow>
