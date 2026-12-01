@@ -28,6 +28,7 @@ import { getLatestRates } from '@/utils/exchange-rate-service';
 import { ChartPieLabel } from '@/components/ChartPieLabel';
 import { ChartPieInteractive } from '@/components/ChartPieInteractive';
 import { ExchangeRatesDisplay } from '@/components/ExchangeRatesDisplay';
+import { InvestmentExpirationCalendar } from '@/components/InvestmentExpirationCalendar';
 import { MarketIntelligenceChart } from '@/components/MarketIntelligenceChart';
 import { getMarketIntelligenceData } from '@/app/actions/marketIntelligenceActions';
 import { AuctionsTable } from '@/components/market-intelligence/AuctionsTable';
@@ -76,12 +77,12 @@ export default async function DashboardPage() {
   const marketData = await getMarketIntelligenceData();
 
   return (
-    <SidebarInset className='w-full'>
+    <SidebarInset className='w-full min-w-0'>
       <SiteHeader title='Dashboard' />
-      <div className='flex flex-1 flex-col w-full'>
-        <div className='flex flex-1 flex-col gap-2 w-full'>
-          <div className='flex flex-col gap-4 py-4 px-4 md:gap-6 md:py-6 w-full'>
-            {/* Section Cards - Full width */}
+      <div className='flex flex-1 flex-col w-full min-w-0'>
+        <div className='flex flex-1 flex-col gap-2 w-full min-w-0'>
+          <div className='flex flex-col gap-6 py-4 px-4 md:py-6 md:px-6 w-full max-w-[1680px] mx-auto'>
+            {/* Row 1: Primary Financial KPIs (5 / 4 / 3 cols at xl) */}
             <div className='w-full'>
               <SectionCards
                 monthlyReturns={monthlyReturns}
@@ -98,48 +99,39 @@ export default async function DashboardPage() {
               />
             </div>
 
-            {/* Charts Grid Layout */}
-            <div className='w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4'>
-              {/* Bar Chart - Investment Portfolio Overview */}
-              <div className='lg:col-span-1 xl:col-span-2'>
+            {/* Rows 2-4: 12-column responsive grid */}
+            <div className='w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-6 items-stretch'>
+              {/* Row 2: Portfolio Overview (8 cols) + Upcoming Expirations Calendar (4 cols) */}
+              <div className='md:col-span-2 xl:col-span-8'>
                 <ChartBarInteractive
                   data={investments}
                   currencyTotals={currencyTotals}
                   monthlyReturns={monthlyReturns}
                 />
               </div>
-
-              {/* Pie Chart Label - Investments by Type */}
-              <div className='lg:col-span-1 xl:col-span-2'>
-                <ChartPieLabel data={pieChartData as any} />
+              <div className='md:col-span-2 xl:col-span-4'>
+                <InvestmentExpirationCalendar investments={allInvestments} />
               </div>
 
-              {/* Pie Chart - Currency Exposure */}
-              <div className='lg:col-span-1 xl:col-span-2'>
+              {/* Row 3: Investments by Type (4 cols) + Currency Exposure (5 cols) + Live Exchange Rates (3 cols) */}
+              <div className='md:col-span-1 xl:col-span-4'>
+                <ChartPieLabel data={pieChartData as any} />
+              </div>
+              <div className='md:col-span-1 xl:col-span-5'>
                 <ChartPieInteractive
                   data={investmentsByCurrency}
                   exchangeRates={exchangeRates}
                 />
               </div>
-
-              {/* Currency Rates */}
-              <div className='lg:col-span-2 xl:col-span-2'>
+              <div className='md:col-span-2 xl:col-span-3'>
                 <ExchangeRatesDisplay />
               </div>
 
-              {/* World Markets Time Grid */}
-              {/* <div className='md:col-span-2 lg:col-span-2 xl:col-span-4'>
-                <h3 className="text-xl font-bold px-4 mb-2">Global Market Times</h3>
-                <WorldClock className="md:grid-cols-3 lg:grid-cols-6" />
-              </div> */}
-
-              {/* Market Intelligence Chart - 50% on large screens */}
-              <div className='md:col-span-2 lg:col-span-2 xl:col-span-2 flex flex-col'>
+              {/* Row 4: Market Intelligence Chart (6 cols) + Auctions Table (6 cols) */}
+              <div className='md:col-span-2 xl:col-span-6 flex flex-col'>
                 <MarketIntelligenceChart data={marketData} />
               </div>
-
-              {/* Auctions Table - 50% on large screens */}
-              <div className='md:col-span-2 lg:col-span-2 xl:col-span-2 flex flex-col'>
+              <div className='md:col-span-2 xl:col-span-6 flex flex-col'>
                 <AuctionsTable />
               </div>
             </div>

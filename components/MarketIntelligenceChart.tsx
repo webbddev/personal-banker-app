@@ -564,7 +564,7 @@ export function MarketIntelligenceChart({
               style={{ WebkitOverflowScrolling: 'touch' }}
             >
               <div className='min-w-[600px] sm:min-w-0 h-[350px] md:h-[400px] lg:h-[450px] 2xl:h-[600px] w-full relative'>
-                <ResponsiveContainer width='100%' height='100%'>
+                <ResponsiveContainer width='100%' height='100%' debounce={220}>
                   <LineChart
                     data={data}
                     margin={{ top: 20, right: 20, left: -20, bottom: 20 }}

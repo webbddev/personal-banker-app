@@ -29,7 +29,7 @@ const CityClock = React.memo(({ name, timezone, time }: { name: string; timezone
 
   return (
     <Widget 
-      className="group relative overflow-hidden rounded-[1.25rem] bg-black/[0.03] dark:bg-white/5 backdrop-blur-md border border-black/5 dark:border-white/5 transition-transform mx-auto "
+      className="group relative overflow-hidden rounded-[1.25rem] bg-white/95 dark:bg-white/5 backdrop-blur-md border border-black/10 dark:border-white/5 transition-transform mx-auto "
       style={{
         width: 'var(--clock-size, 120px)',
         height: 'var(--clock-size, 120px)'
@@ -37,7 +37,7 @@ const CityClock = React.memo(({ name, timezone, time }: { name: string; timezone
     >
       <WidgetContent className="flex flex-col items-center justify-center p-0 h-full">
         {/* SIZE REGULATION: The face size is controlled by the multiplier (0.62) in the div below */}
-        <div className="absolute top-[8%] text-[min(8px,calc(var(--clock-size,120px)*0.065))] font-bold uppercase tracking-[0.1em] text-foreground/40 text-center w-full truncate px-1">
+        <div className="absolute top-[8%] text-[min(8px,calc(var(--clock-size,120px)*0.065))] font-bold uppercase tracking-[0.1em] text-slate-700 dark:text-foreground/40 text-center w-full truncate px-1">
           {name}
         </div>
         
@@ -54,7 +54,7 @@ const CityClock = React.memo(({ name, timezone, time }: { name: string; timezone
             return (
               <div
                 key={i}
-                className="absolute text-[min(6px,calc(var(--clock-size,120px)*0.045))] font-bold text-foreground/15"
+                className="absolute text-[min(6px,calc(var(--clock-size,120px)*0.045))] font-bold text-slate-400 dark:text-foreground/15"
                 style={{ 
                   transform: `translate(calc(sin(${rad}rad) * var(--clock-size, 120px) * 0.26), calc(-1 * cos(${rad}rad) * var(--clock-size, 120px) * 0.26))` 
                 }}
@@ -66,31 +66,31 @@ const CityClock = React.memo(({ name, timezone, time }: { name: string; timezone
 
           <div className="relative size-full">
             <div
-              className="absolute bottom-1/2 left-1/2 w-[2px] origin-bottom rounded-full bg-foreground/90 transition-transform duration-500 ease-out"
+              className="absolute bottom-1/2 left-1/2 w-[2px] origin-bottom rounded-full bg-slate-900 dark:bg-foreground/90 transition-transform duration-500 ease-out"
               style={{ 
                 height: 'calc(var(--clock-size, 120px) * 0.18)',
                 transform: `translateX(-50%) rotate(${hDeg}deg)` 
               }}
             />
             <div
-              className="absolute bottom-1/2 left-1/2 w-[1.5px] origin-bottom rounded-full bg-foreground/60 transition-transform duration-500 ease-out"
+              className="absolute bottom-1/2 left-1/2 w-[1.5px] origin-bottom rounded-full bg-slate-600 dark:bg-foreground/60 transition-transform duration-500 ease-out"
               style={{ 
                 height: 'calc(var(--clock-size, 120px) * 0.25)',
                 transform: `translateX(-50%) rotate(${mDeg}deg)` 
               }}
             />
             <div
-              className="absolute bottom-1/2 left-1/2 w-[1px] origin-bottom rounded-full bg-emerald-500/80 z-10"
+              className="absolute bottom-1/2 left-1/2 w-[1px] origin-bottom rounded-full bg-emerald-600 dark:bg-emerald-500/80 z-10"
               style={{ 
                 height: 'calc(var(--clock-size, 120px) * 0.28)',
                 transform: `translateX(-50%) rotate(${sDeg}deg)` 
               }}
             />
-            <div className="absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground shadow-sm ring-[1px] ring-emerald-500/10 z-20" />
+            <div className="absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-900 dark:bg-foreground shadow-sm ring-[1px] ring-emerald-500/10 z-20" />
           </div>
         </div>
 
-        <div className="absolute bottom-[8%] text-[min(9px,calc(var(--clock-size,120px)*0.075))] tabular-nums font-semibold text-foreground/70">
+        <div className="absolute bottom-[8%] text-[min(9px,calc(var(--clock-size,120px)*0.075))] tabular-nums font-semibold text-slate-900 dark:text-foreground/70">
           {cityTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}
         </div>
       </WidgetContent>
@@ -118,7 +118,7 @@ export function WorldClock({ className, dialSize = '120px' }: { className?: stri
         {cities.map((city) => (
           <div 
             key={city.name}
-            className="rounded-[1.25rem] bg-black/[0.03] dark:bg-white/5 backdrop-blur-md border border-black/5 dark:border-white/5 animate-pulse"
+            className="rounded-[1.25rem] bg-white/90 dark:bg-white/5 backdrop-blur-md border border-black/10 dark:border-white/5 animate-pulse"
             style={{ width: dialSize, height: dialSize }}
           />
         ))}

@@ -41,7 +41,6 @@ import {
 // import { Investment } from '@prisma/client';
 import { Investment } from '@/prisma/generated/prisma/client';
 import { investmentTypeOptions } from '@/utils/investment-constants';
-import { InvestmentExpirationCalendar } from './InvestmentExpirationCalendar';
 import { SendEmailReminderButton } from './SendEmailReminderButton';
 import { SendTelegramReminderButton } from './SendTelegramReminderButton';
 
@@ -142,10 +141,10 @@ export function SectionCards({
     .sort((a, b) => b[1].total - a[1].total);
 
   return (
-    <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-4'>
+    <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-6 items-stretch'>
       {/* Card 1 - Monthly Revenue */}
       <Card
-        className={`${cardClassName} sm:col-span-2 lg:col-span-2 xl:col-span-1 2xl:col-span-1`}
+        className={`${cardClassName} md:col-span-2 xl:col-span-4 h-full flex flex-col`}
       >
         <div className={hoverEffect} />
         <CardHeader>
@@ -311,7 +310,7 @@ export function SectionCards({
 
       {/* Card 2 - Upcoming Maturities */}
       <Card
-        className={`${cardClassName} sm:col-span-2 lg:col-span-2 xl:col-span-2 2xl:col-span-1`}
+        className={`${cardClassName} md:col-span-1 xl:col-span-4 h-full flex flex-col`}
       >
         <div className={hoverEffect} />
         <CardHeader>
@@ -507,7 +506,7 @@ export function SectionCards({
 
           {/* Button at the bottom */}
           {(current7Days.length > 0 || current30Days.length > 0) && (
-            <div className='pt-4 mt-auto border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row gap-2'>
+            <div className='pt-4 mt-auto border-t border-gray-200 dark:border-gray-800 flex flex-col gap-2 w-full [&_button]:w-full'>
               <SendEmailReminderButton />
               <SendTelegramReminderButton />
             </div>
@@ -516,7 +515,7 @@ export function SectionCards({
       </Card>
       {/* Card 3 - Revenue by Type */}
       <Card
-        className={`${cardClassName} sm:col-span-1 lg:col-span-2 xl:col-span-1 2xl:col-span-1`}
+        className={`${cardClassName} md:col-span-1 xl:col-span-4 h-full flex flex-col`}
       >
         <div className={hoverEffect} />
         <CardHeader>
@@ -637,12 +636,6 @@ export function SectionCards({
           )}
         </CardContent>
       </Card>
-      {/* Card 4 - Investment Expiration Calendar */}
-      <div
-        className={`sm:col-span-1 lg:col-span-2 xl:col-span-4 2xl:col-span-1`}
-      >
-        <InvestmentExpirationCalendar investments={allInvestments} />
-      </div>
     </div>
   );
 }

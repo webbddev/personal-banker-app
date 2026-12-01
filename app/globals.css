@@ -61,43 +61,42 @@ body {
 
 @layer base {
   :root {
-    /* Background palette aligned with sidebar light theme:
-       sidebar-background uses 0 0% 98%, we mirror that neutral-off-white
-       family across the entire page surface. */
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
+    /* Light theme palette: warm off-white canvas, white cards, dark olive-green
+       sidebar with tan/gold active highlight, and deep charcoal text. */
+    --background: 40 23% 96%;
+    --foreground: 75 18% 14%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 75 18% 14%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 30% 94%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 30% 94%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 30% 94%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --popover-foreground: 75 18% 14%;
+    --primary: 82 18% 22%;
+    --primary-foreground: 40 23% 96%;
+    --secondary: 38 18% 91%;
+    --secondary-foreground: 75 18% 16%;
+    --muted: 38 18% 91%;
+    --muted-foreground: 60 6% 44%;
+    --accent: 38 22% 90%;
+    --accent-foreground: 75 18% 16%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 222.2 84% 4.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --chart-6: 171 62% 45%; /* Added #40C1AC in HSL format */
+    --border: 38 15% 87%;
+    --input: 38 15% 87%;
+    --ring: 35 44% 58%;
+    --chart-1: 82 18% 24%;
+    --chart-2: 35 44% 58%;
+    --chart-3: 36 32% 45%;
+    --chart-4: 38 28% 72%;
+    --chart-5: 32 38% 64%;
+    --chart-6: 171 62% 45%;
     --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 82 18% 20%;
+    --sidebar-foreground: 42 20% 88%;
+    --sidebar-primary: 35 44% 58%;
+    --sidebar-primary-foreground: 40 25% 98%;
+    --sidebar-accent: 35 44% 58%;
+    --sidebar-accent-foreground: 40 25% 98%;
+    --sidebar-border: 82 16% 27%;
+    --sidebar-ring: 35 44% 58%;
   }
   .dark {
     /* Background palette now mirrors the sidebar dark theme's deep

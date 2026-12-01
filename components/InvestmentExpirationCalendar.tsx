@@ -212,7 +212,7 @@ export function InvestmentExpirationCalendar({
             month={month}
             onMonthChange={setMonth}
             weekStartsOn={1}
-            className='rounded-lg border border-border/50 w-90% [&>div]:w-full sm:w-fit [--cell-size:10vw] sm:[--cell-size:2.25rem] md:[--cell-size:2.5rem] lg:[--cell-size:3.25rem] mx-auto flex justify-center [&_.rdp-months]:w-full [&_.rdp-month]:w-full [&_table]:w-full bg-transparent shadow-none'
+            className='rounded-lg border border-border/50 w-90% [&>div]:w-full sm:w-fit [--cell-size:10vw] sm:[--cell-size:2.25rem] md:[--cell-size:2.5rem] lg:[--cell-size:3rem] xl:[--cell-size:2.5rem] mx-auto flex justify-center [&_.rdp-months]:w-full [&_.rdp-month]:w-full [&_table]:w-full bg-transparent shadow-none'
             classNames={{
               nav: 'hidden',
               month_caption: 'hidden',
@@ -245,7 +245,7 @@ export function InvestmentExpirationCalendar({
         </div>
 
         {/* Selected date details - Redesigned sleek UI */}
-        <div className='flex-shrink-0 min-h-[100px] mt-4'>
+        <div className='flex-shrink-0 mt-2'>
           <div className='flex flex-col gap-3'>
             {selectedDateInvestments.length > 0 ? (
               selectedDateInvestments.map((inv) => (
@@ -316,7 +316,7 @@ export function InvestmentExpirationCalendar({
                 </div>
               ))
             ) : (
-              <div className='flex flex-col items-center justify-center h-24 rounded-xl border border-dashed text-center bg-muted/10'>
+              <div className='flex flex-col items-center justify-center h-16 rounded-xl border border-dashed text-center bg-muted/10 px-3'>
                 <p className='text-sm text-muted-foreground'>
                   No expirations on{' '}
                   {selectedDate
