@@ -9,7 +9,7 @@ import {
 } from '@/utils/currency-formatter';
 import type { CurrencyTotals } from '@/utils/investment-calculations';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Coins, ArrowRightLeft } from 'lucide-react';
+import { ArrowRightLeft } from 'lucide-react';
 
 type CurrencyEquivalentTotalProps = {
   totals: CurrencyTotals;
@@ -32,23 +32,23 @@ export function CurrencyEquivalentTotal({
         const from = currency as SupportedCurrencyCode;
 
         return (
-          <Card key={currency} className="border-none shadow-md bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm transition-all hover:shadow-lg">
-             <div className="absolute top-0 right-0 p-3 opacity-10 dark:opacity-5">
-              <Coins className="h-12 w-12" />
-            </div>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <Card
+            key={currency}
+            className='border border-border bg-card shadow-none rounded-lg'
+          >
+            <CardHeader className='pb-2'>
+              <CardTitle className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground'>
                 Total in {currency}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
+              <div className='text-2xl font-semibold tracking-tight tabular-nums text-foreground mb-4'>
                 {formatAmount(amount, currency.toLowerCase())}
               </div>
 
-              <div className='space-y-2 border-t pt-4 dark:border-slate-800'>
-                <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">
-                  <ArrowRightLeft className="h-3 w-3" />
+              <div className='space-y-2 border-t border-border/60 pt-3'>
+                <div className='flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground uppercase tracking-wider mb-1'>
+                  <ArrowRightLeft className='h-3 w-3' />
                   Equivalents
                 </div>
                 {CURRENCY_OPTIONS.filter((opt) => opt.label !== currency).map(
@@ -58,20 +58,23 @@ export function CurrencyEquivalentTotal({
                       amount,
                       from,
                       to,
-                      exchangeRates
+                      exchangeRates,
                     );
 
                     return (
-                      <div key={opt.value} className="flex justify-between items-center group">
-                        <span className="text-xs text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300 transition-colors">
+                      <div
+                        key={opt.value}
+                        className='flex justify-between items-center text-xs'
+                      >
+                        <span className='text-muted-foreground'>
                           {opt.label}
                         </span>
-                        <span className="text-sm font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
+                        <span className='font-medium text-foreground/90 tabular-nums'>
                           {formatAmount(converted, opt.value)}
                         </span>
                       </div>
                     );
-                  }
+                  },
                 )}
               </div>
             </CardContent>

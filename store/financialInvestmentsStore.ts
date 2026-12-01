@@ -179,11 +179,13 @@ type InvestmentState = {
   // UI State - only keep what's needed for UI interactions
   selectedInvestment: FinancialInstrument | null;
   openDialog: boolean;
+  openViewDialog: boolean;
   openEditDialog: boolean;
   openCreateDialog: boolean;
 
   // Actions
   setOpenDialog: (open: boolean) => void;
+  setOpenViewDialog: (open: boolean) => void;
   setOpenEditDialog: (open: boolean) => void;
   setOpenCreateDialog: (open: boolean) => void;
   setSelectedInvestment: (investment: FinancialInstrument | null) => void;
@@ -193,6 +195,7 @@ type InvestmentState = {
 const initialState = {
   selectedInvestment: null,
   openDialog: false,
+  openViewDialog: false,
   openEditDialog: false,
   openCreateDialog: false,
 };
@@ -205,6 +208,8 @@ export const useInvestmentStore = create<InvestmentState>()(
       ...initialState,
 
       setOpenDialog: (open) => set({ openDialog: open }),
+
+      setOpenViewDialog: (open) => set({ openViewDialog: open }),
 
       setOpenEditDialog: (open) => set({ openEditDialog: open }),
 

@@ -54,12 +54,24 @@ export function InvestmentsTable<TData extends RowData, TValue = unknown>({
   investorName,
 }: DataTableProps<TData, TValue>) {
   const { setOpenCreateDialog } = useInvestmentStore();
-  const [sorting, setSorting] = React.useState<SortingState>([]);
+  const [sorting, setSorting] = React.useState<SortingState>([
+    { id: 'expirationDate', desc: false },
+  ]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     [],
   );
   const [columnVisibility, setColumnVisibility] =
     React.useState<ColumnVisibilityState>({});
+
+  React.useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      setColumnVisibility((prev) => ({
+        ...prev,
+        relatedData: prev.relatedData ?? false,
+        incomeTax: prev.incomeTax ?? false,
+      }));
+    }
+  }, []);
 
   // Debug logging
   React.useEffect(() => {
@@ -163,14 +175,20 @@ export function InvestmentsTable<TData extends RowData, TValue = unknown>({
       </div>
 
       {/* Table Section: Isolated scroll */}
-      <div className='rounded-md border bg-card overflow-hidden w-full'>
+      <div className='rounded-lg border border-border bg-card overflow-hidden w-full'>
         <div className='overflow-x-auto w-full'>
           <Table>
-            <TableHeader>
+            <TableHeader className='bg-muted/30'>
               {table.getHeaderGroups().map((headerGroup) => (
-                <TableRow key={headerGroup.id}>
+                <TableRow
+                  key={headerGroup.id}
+                  className='border-b border-border hover:bg-transparent'
+                >
                   {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id} className='whitespace-nowrap'>
+                    <TableHead
+                      key={header.id}
+                      className='whitespace-nowrap px-3 h-8 text-[11px] font-medium uppercase tracking-wider text-muted-foreground'
+                    >
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -188,9 +206,13 @@ export function InvestmentsTable<TData extends RowData, TValue = unknown>({
                   <TableRow
                     key={row.id}
                     data-state={row.getIsSelected() && 'selected'}
+                    className='border-b border-border/60 hover:bg-muted/40 transition-colors'
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id} className='whitespace-nowrap'>
+                      <TableCell
+                        key={cell.id}
+                        className='whitespace-nowrap px-3 py-1.5 text-sm tabular-nums'
+                      >
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext(),
@@ -203,7 +225,7 @@ export function InvestmentsTable<TData extends RowData, TValue = unknown>({
                 <TableRow>
                   <TableCell
                     colSpan={columns.length}
-                    className='h-24 text-center'
+                    className='h-24 text-center text-sm text-muted-foreground'
                   >
                     No results.
                   </TableCell>

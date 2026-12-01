@@ -14,8 +14,7 @@ import {
   sortFns,
   tableFeatures,
 } from '@tanstack/react-table';
-import { ArrowUpDown } from 'lucide-react';
-import { MoreHorizontal } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, MoreHorizontal } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -52,6 +51,40 @@ export const investmentsTableFeatures = tableFeatures({
   sortFns,
 });
 
+function SortableHeader({
+  column,
+  label,
+  align = 'left',
+}: {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  column: any;
+  label: string;
+  align?: 'left' | 'right' | 'center';
+}) {
+  const sorted = column.getIsSorted();
+  return (
+    <button
+      type='button'
+      onClick={() => column.toggleSorting(sorted === 'asc')}
+      className={cn(
+        'inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-wider hover:text-foreground transition-colors cursor-pointer',
+        sorted ? 'text-foreground' : 'text-muted-foreground',
+        align === 'right' && 'w-full justify-end',
+        align === 'center' && 'w-full justify-center',
+      )}
+    >
+      <span>{label}</span>
+      {sorted === 'asc' ? (
+        <ArrowUp className='h-3 w-3 text-teal-500 shrink-0' />
+      ) : sorted === 'desc' ? (
+        <ArrowDown className='h-3 w-3 text-teal-500 shrink-0' />
+      ) : (
+        <ArrowUpDown className='h-3 w-3 opacity-50 shrink-0' />
+      )}
+    </button>
+  );
+}
+
 // Define the columns of the table
 export const columns: ColumnDef<
   typeof investmentsTableFeatures,
@@ -61,17 +94,13 @@ export const columns: ColumnDef<
   {
     accessorKey: 'organisationName',
     header: ({ column }) => (
-      <Button
-        variant='ghost'
-        onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-      >
-        Organisation Name
-        <ArrowUpDown className='h-4 w-4' />
-      </Button>
+      <SortableHeader column={column} label='Organisation' />
     ),
     cell: ({ row }) => {
       return (
-        <div className='text-left'>{row.getValue('organisationName')}</div>
+        <div className='text-left font-medium'>
+          {row.getValue('organisationName')}
+        </div>
       );
     },
     sortFn: 'basic',
@@ -79,15 +108,7 @@ export const columns: ColumnDef<
   // Investment Type
   {
     accessorKey: 'investmentType',
-    header: ({ column }) => (
-      <Button
-        variant='ghost'
-        onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-      >
-        Investment Type
-        <ArrowUpDown className='h-4 w-4' />
-      </Button>
-    ),
+    header: ({ column }) => <SortableHeader column={column} label='Type' />,
     cell: ({ row }) => {
       const investmentType = row.getValue('investmentType') as string;
       const option = investmentTypeOptions.find(
@@ -97,7 +118,9 @@ export const columns: ColumnDef<
             INVESTMENT_TYPES[investmentType as keyof typeof INVESTMENT_TYPES],
       );
       return (
-        <div className='text-center'>{option?.label || investmentType}</div>
+        <div className='text-left text-muted-foreground'>
+          {option?.label || investmentType}
+        </div>
       );
     },
   },
@@ -105,11 +128,15 @@ export const columns: ColumnDef<
   // Related Data
   {
     accessorKey: 'relatedData',
-    header: 'Related Data',
+    header: 'Reference',
     cell: ({ row }) => {
+      const value = row.getValue('relatedData') as string | null;
       return (
-        <div className='text-center'>
-          {row.getValue('relatedData') || 'N/A'}
+        <div
+          title={value || undefined}
+          className='text-left text-muted-foreground max-w-[140px] truncate'
+        >
+          {value || 'N/A'}
         </div>
       );
     },
@@ -122,27 +149,16 @@ export const columns: ColumnDef<
   {
     accessorKey: 'investmentAmount',
     header: ({ column }) => (
-      <Button
-        variant='ghost'
-        onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-      >
-        <div className='text-center w-full'>Amount</div>
-        <ArrowUpDown className='h-4 w-4' />
-      </Button>
+      <SortableHeader column={column} label='Amount' align='right' />
     ),
     cell: ({ row }) => {
       const investmentAmount = parseFloat(row.getValue('investmentAmount'));
-      // const currency = row.getValue('currency') as string;
-      // const formatted = new Intl.NumberFormat('en-US', {
-      //   style: 'currency',
-      //   currency: currency.toUpperCase(),
-      // }).format(investmentAmount);
       const formatted = investmentAmount.toLocaleString('en-US', {
         minimumFractionDigits: 0,
         maximumFractionDigits: 0,
-      }); // Format the number with commas and 2 decimal places
+      });
 
-      return <div className='text-center'>{formatted}</div>;
+      return <div className='text-right font-medium'>{formatted}</div>;
     },
     sortFn: 'basic',
   },
@@ -150,52 +166,40 @@ export const columns: ColumnDef<
   {
     accessorKey: 'currency',
     header: ({ column }) => (
-      <Button
-        variant='ghost'
-        onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-      >
-        Currency
-        <ArrowUpDown className='h-4 w-4' />
-      </Button>
+      <SortableHeader column={column} label='CCY' align='center' />
     ),
     cell: ({ row }) => {
       const currency = row.getValue('currency') as string;
-      return <div className='text-center'>{currency.toUpperCase()}</div>;
+      return (
+        <div className='text-center text-xs font-medium text-muted-foreground'>
+          {currency.toUpperCase()}
+        </div>
+      );
     },
   },
 
   // Interest Rate
   {
     accessorKey: 'interestRate',
-    header: ({ column }) => {
-      return (
-        <Button
-          variant='ghost'
-          onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-        >
-          <div className='text-center w-full'>Rate of Return (%)</div>
-          <ArrowUpDown className='h-4 w-4' />
-        </Button>
-      );
-    },
+    header: ({ column }) => (
+      <SortableHeader column={column} label='Rate %' align='right' />
+    ),
     cell: ({ row }) => {
-      return <div className='text-center'>{row.getValue('interestRate')}</div>;
+      return <div className='text-right'>{row.getValue('interestRate')}</div>;
     },
   },
   // Income Tax
   {
     accessorKey: 'incomeTax',
     header: ({ column }) => (
-      <Button
-        variant='ghost'
-        onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-      >
-        Income Tax (%)
-        <ArrowUpDown className='h-4 w-4' />
-      </Button>
+      <SortableHeader column={column} label='Tax %' align='right' />
     ),
     cell: ({ row }) => {
-      return <div className='text-center'>{row.getValue('incomeTax')}</div>;
+      return (
+        <div className='text-right text-muted-foreground'>
+          {row.getValue('incomeTax')}
+        </div>
+      );
     },
     sortFn: 'basic',
   },
@@ -203,27 +207,17 @@ export const columns: ColumnDef<
   {
     accessorKey: 'monthlyReturn',
     header: ({ column }) => (
-      <Button
-        variant='ghost'
-        onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-      >
-        Monthly Return
-        <ArrowUpDown className='h-4 w-4' />
-      </Button>
+      <SortableHeader column={column} label='Monthly' align='right' />
     ),
-    // Windsurf
-    // cell: ({ row }) => {
-    //   const monthlyReturn = calculateMonthlyReturn(
-    //     row.original.investmentAmount,
-    //     row.original.interestRate,
-    //     row.original.incomeTax
-    //   );
-    //   return formatAmount(monthlyReturn, row.original.currency);
-    // },
-    // ChatGPT
     cell: ({ row }) => {
-      const { investmentAmount, interestRate, incomeTax, currency, investmentType, monthlyRent } =
-        row.original;
+      const {
+        investmentAmount,
+        interestRate,
+        incomeTax,
+        currency,
+        investmentType,
+        monthlyRent,
+      } = row.original;
 
       const monthlyReturn = calculateMonthlyReturn(
         investmentAmount,
@@ -233,40 +227,20 @@ export const columns: ColumnDef<
         { investmentType, monthlyRent: monthlyRent ?? undefined },
       );
 
-      // Format and display the calculated monthly return
       return (
-        <div className='text-center font-medium'>
+        <div className='text-right font-medium text-teal-600 dark:text-teal-400'>
           {formatAmount(monthlyReturn, currency)}
         </div>
       );
     },
-    // Original
-    // cell: ({ row }) => {
-    //   const investmentAmount = parseFloat(row.getValue('investmentAmount'));
-    //   const interestRate = parseFloat(row.getValue('interestRate'));
-    //   const currency = row.getValue('currency') as string;
-
-    //   const monthlyReturn = calculateMonthlyReturn(investmentAmount, interestRate);
-
-    //   return (
-    //     <div className='text-right font-medium'>
-    //       {formatAmount(monthlyReturn, currency)}
-    //     </div>
-    //   );
-    // },
   },
 
   // Maturity Date
   {
     accessorKey: 'expirationDate',
+    sortFn: 'datetime',
     header: ({ column }) => (
-      <Button
-        variant='ghost'
-        onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-      >
-        Maturity Date
-        <ArrowUpDown className='h-4 w-4' />
-      </Button>
+      <SortableHeader column={column} label='Maturity' align='center' />
     ),
     cell: ({ row }) => {
       const rawDate = row.getValue('expirationDate') as string | null;
@@ -314,8 +288,12 @@ export const columns: ColumnDef<
     id: 'actions',
     cell: ({ row }) => {
       const investment = row.original;
-      const { setSelectedInvestment, setOpenDialog, setOpenEditDialog } =
-        useInvestmentStore();
+      const {
+        setSelectedInvestment,
+        setOpenDialog,
+        setOpenViewDialog,
+        setOpenEditDialog,
+      } = useInvestmentStore();
 
       return (
         <DropdownMenu>
@@ -329,9 +307,12 @@ export const columns: ColumnDef<
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(investment.id)}
+              onClick={() => {
+                setSelectedInvestment(investment);
+                setOpenViewDialog(true);
+              }}
             >
-              Copy instrument ID
+              View Details
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => {

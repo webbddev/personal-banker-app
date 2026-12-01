@@ -3,6 +3,7 @@ import { InvestmentsTable } from './data-table';
 import { CurrencyEquivalentTotal } from '@/components/CurrencyEquivalentTotal';
 import { MonthlyReturnsDisplay } from '@/components/MonthlyReturnsDisplay';
 import { DeleteDialog } from '@/components/DeleteDialog';
+import { ViewInvestmentDialog } from '@/components/ViewInvestmentDialog';
 import { SiteHeader } from '@/components/site-header';
 import { SidebarInset } from '@/components/ui/sidebar';
 import {
@@ -35,49 +36,52 @@ export default async function InvestmentsPage() {
       <PageContentWrapper>
         <SiteHeader title='Investments' />
         <div className='flex flex-1 flex-col w-full min-w-0'>
-          <div className='flex flex-1 flex-col gap-2 w-full'>
-            <div className='flex flex-col gap-4 py-4 md:gap-6 md:py-6 w-full px-4 lg:px-6'>
-
-              {/* Monthly Returns Display */}
-              <div className='mb-6'>
-                <h2 className='text-xl font-semibold mb-2'>Monthly Returns</h2>
-                <MonthlyReturnsDisplay totals={monthlyReturns} exchangeRates={exchangeRates} />
-              </div>
-
-              {/* Data table displaying investment details with export functionality */}
-              <div className='w-full'>
-                <InvestmentsTable
-                  columns={columns}
-                  data={investments}
-                  currencyTotals={currencyTotals}
-                  monthlyReturns={monthlyReturns}
-                  investorName={userInfo?.name || undefined}
-                />
-              </div>
-
-              {/* Currency Totals Display */}
-              <div className='mb-6'>
-                <h2 className='text-xl font-semibold mb-2'>
-                  Investment Totals - You have {instrumentsCount} investment
-                  instruments in your portfolio
+          <div className='flex flex-1 flex-col gap-6 py-6 px-4 lg:px-8 w-full max-w-[1400px] mx-auto'>
+            {/* Monthly Returns Summary Strip */}
+            <section className='space-y-2.5'>
+              <div className='flex items-center justify-between'>
+                <h2 className='text-xs font-medium uppercase tracking-wider text-muted-foreground'>
+                  Monthly Returns
                 </h2>
-                <CurrencyEquivalentTotal
-                  totals={currencyTotals}
-                  exchangeRates={exchangeRates}
-                />
+                <span className='inline-flex items-center rounded-md border border-border bg-card px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground'>
+                  {instrumentsCount}{' '}
+                  {instrumentsCount === 1 ? 'instrument' : 'instruments'}
+                </span>
               </div>
+              <MonthlyReturnsDisplay
+                totals={monthlyReturns}
+                exchangeRates={exchangeRates}
+              />
+            </section>
 
-              {/* Exchange Rates Display */}
-              {/* <div className='md:col-span-1'>
-                <ExchangeRatesDisplay />
-              </div> */}
-            </div>
+            {/* Investments Table */}
+            <section className='w-full'>
+              <InvestmentsTable
+                columns={columns}
+                data={investments}
+                currencyTotals={currencyTotals}
+                monthlyReturns={monthlyReturns}
+                investorName={userInfo?.name || undefined}
+              />
+            </section>
+
+            {/* Currency Breakdown */}
+            <section className='space-y-2.5'>
+              <h2 className='text-xs font-medium uppercase tracking-wider text-muted-foreground'>
+                Portfolio Breakdown by Currency
+              </h2>
+              <CurrencyEquivalentTotal
+                totals={currencyTotals}
+                exchangeRates={exchangeRates}
+              />
+            </section>
           </div>
         </div>
       </PageContentWrapper>
 
       {/* Dialogs */}
       <DeleteDialog />
+      <ViewInvestmentDialog />
       <EditInvestmentDialog />
       <CreateInvestmentDialog />
     </SidebarInset>
