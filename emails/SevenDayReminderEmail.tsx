@@ -66,7 +66,7 @@ export const SevenDayReminderEmail = ({
     <Html>
       <Head />
       <Body style={main}>
-        <Preview>Your 7-day investment expiration reminder</Preview>
+        <Preview>Your 7-day maturity reminder</Preview>
         <Container style={container}>
           {/* <Img
             src={imageUrl}
@@ -81,27 +81,10 @@ export const SevenDayReminderEmail = ({
             style={fullWidthLogo}
           />
           <Text style={paragraph}>Hi {userFirstName},</Text>
-          {/* <Text style={paragraph}>
-            Below you will find a list of your current holdings that will reach
-            their{' '}
-            <span style={timeframeStyle}>
-              expiration date within the coming 30 days
-            </span>{' '}
-            from the date this reminder was sent, which was{' '}
-            <span style={todayDateStyle}>
-              {new Date().toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              })}
-            </span>
-            . Review these details promptly to ensure a seamless transition or
-            reinvestment.
-          </Text> */}
           <Text style={paragraph}>
-            Below you will find a summary of your investments scheduled to{' '}
-            <span style={timeframeStyle}>expire in exactly 7 days</span>{' '}
-            from the date this reminder was sent, which was{' '}
+            Below is a summary of your instruments scheduled to{' '}
+            <span style={timeframeStyle}>mature in exactly 7 days</span>{' '}
+            from when this reminder was sent, on{' '}
             <span style={todayDateStyle}>
               {new Date().toLocaleDateString('en-US', {
                 year: 'numeric',
@@ -118,13 +101,15 @@ export const SevenDayReminderEmail = ({
           <Section style={listSection}>
             {investments.map((investment) => (
               <Container key={investment.id} style={investmentBox}>
-                <Text style={investmentName}>{investment.name}</Text>
+                <Text style={investmentName}>
+                  Instrument: {investment.name}
+                </Text>
                 <Text style={investmentValue}>
-                  {investment.formattedValue} &mdash;{' '}
+                  Principal: {investment.formattedValue} &mdash;{' '}
                   {investment.interestRate.toFixed(2)}% Rate
                 </Text>
                 <Text style={investmentDetails}>
-                  Expires on:{' '}
+                  Maturity:{' '}
                   <span style={expirationDate}>
                     {investment.expirationDate}
                   </span>

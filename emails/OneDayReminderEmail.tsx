@@ -66,7 +66,7 @@ export const OneDayReminderEmail = ({
     <Html>
       <Head />
       <Body style={main}>
-        <Preview>Urgent: Investment Expiring Tomorrow!</Preview>
+        <Preview>Urgent: Instrument Maturing Tomorrow</Preview>
         <Container style={container}>
           {/* <Img
             src={imageUrl}
@@ -81,27 +81,10 @@ export const OneDayReminderEmail = ({
             style={fullWidthLogo}
           />
           <Text style={paragraph}>Hi {userFirstName},</Text>
-          {/* <Text style={paragraph}>
-            Below you will find a list of your current holdings that will reach
-            their{' '}
-            <span style={timeframeStyle}>
-              expiration date within the coming 30 days
-            </span>{' '}
-            from the date this reminder was sent, which was{' '}
-            <span style={todayDateStyle}>
-              {new Date().toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              })}
-            </span>
-            . Review these details promptly to ensure a seamless transition or
-            reinvestment.
-          </Text> */}
           <Text style={paragraph}>
             This is an urgent notification to inform you that you have{' '}
-            {investments.length === 1 ? 'an investment ' : 'investments '}{' '}
-            <span style={timeframeStyle}>expiring tomorrow</span>.
+            {investments.length === 1 ? 'an instrument ' : 'instruments '}{' '}
+            <span style={timeframeStyle}>maturing tomorrow</span>.
           </Text>
           <Text style={paragraph}>
             Review these details promptly to ensure a seamless transition or
@@ -110,13 +93,15 @@ export const OneDayReminderEmail = ({
           <Section style={listSection}>
             {investments.map((investment) => (
               <Container key={investment.id} style={investmentBox}>
-                <Text style={investmentName}>{investment.name}</Text>
+                <Text style={investmentName}>
+                  Instrument: {investment.name}
+                </Text>
                 <Text style={investmentValue}>
-                  {investment.formattedValue} &mdash;{' '}
+                  Principal: {investment.formattedValue} &mdash;{' '}
                   {investment.interestRate.toFixed(2)}% Rate
                 </Text>
                 <Text style={investmentDetails}>
-                  Expires on:{' '}
+                  Maturity:{' '}
                   <span style={expirationDate}>
                     {investment.expirationDate}
                   </span>

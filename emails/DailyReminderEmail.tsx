@@ -56,7 +56,7 @@ export const DailyReminderEmail = ({
       <Head />
       <Body style={main}>
         <Preview>
-          Important: You have investments expiring in the next 30 days.
+          Important: Instruments are maturing in the next 30 days.
         </Preview>
         <Container style={container}>
           <Img
@@ -67,20 +67,22 @@ export const DailyReminderEmail = ({
           />
           <Text style={paragraph}>Hi {userFirstName},</Text>
           <Text style={paragraph}>
-            The following investments in your portfolio are expiring within the
+            The following instruments in your portfolio are maturing within the
             next 30 days. Please review their details and take any necessary
             action.
           </Text>
           <Section style={listSection}>
             {investments.map((investment) => (
               <Container key={investment.id} style={investmentBox}>
-                <Text style={investmentName}>{investment.name}</Text>
+                <Text style={investmentName}>
+                  Instrument: {investment.name}
+                </Text>
                 <Text style={investmentValue}>
-                  {investment.formattedValue} &mdash;{' '}
+                  Principal: {investment.formattedValue} &mdash;{' '}
                   {investment.interestRate.toFixed(2)}% Rate
                 </Text>
                 <Text style={investmentDetails}>
-                  Expires on:{' '}
+                  Maturity:{' '}
                   <span style={expirationDate}>
                     {investment.expirationDate}
                   </span>

@@ -58,7 +58,7 @@ export async function sendReminderEmail() {
     if (investments.length === 0) {
       return {
         success: true,
-        message: 'No investments are expiring in the next 30 days.',
+        message: 'No instruments are maturing in the next 30 days.',
       };
     }
 
@@ -68,7 +68,7 @@ export async function sendReminderEmail() {
     if (emailSent) {
       return {
         success: true,
-        message: `Reminder email sent to ${user.email} with ${investments.length} investment(s)`,
+        message: `Reminder email sent to ${user.email} with ${investments.length} instrument(s)`,
       };
     } else {
       return {
@@ -122,7 +122,7 @@ export async function sendTelegramReminder() {
     if (investments.length === 0) {
       return {
         success: true,
-        message: 'No investments are expiring in the next 30 days.',
+        message: 'No instruments are maturing in the next 30 days.',
       };
     }
 
@@ -131,14 +131,14 @@ export async function sendTelegramReminder() {
     const details = investments
       .map(
         (inv) =>
-          `• <b>${inv.organisationName}</b> 💰 ${inv.currency} ${inv.investmentAmount.toLocaleString()} | 📈 ${inv.interestRate}% 📅 Expires: ${new Date(inv.expirationDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`,
+          `• <b>${inv.organisationName}</b> | Principal: ${inv.currency} ${inv.investmentAmount.toLocaleString()} | 📈 ${inv.interestRate}% | Maturity: ${new Date(inv.expirationDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`,
       )
       .join('\n');
 
     const message =
       `📋 <b>Upcoming Maturities (next 30 days)</b>\n\n` +
       `Hi ${user.name || 'there'},\n\n` +
-      `You have ${investments.length} investment${investments.length === 1 ? '' : 's'} expiring soon:\n\n` +
+      `You have ${investments.length} instrument${investments.length === 1 ? '' : 's'} maturing soon:\n\n` +
       `${details}\n\n` +
       `🔗 Check your <a href="${appUrl}">dashboard</a>`;
 
@@ -198,13 +198,13 @@ async function processRemindersForInterval(
         const count = userInvestments.length;
         const mainSubject =
           days === 1
-            ? `🚨 <b>Urgent: Investment Expiring Tomorrow!</b>`
-            : `🔔 <b>Investment Reminder: ${days} days to go</b>`;
+            ? `🚨 <b>Urgent: Instrument Maturing Tomorrow</b>`
+            : `🔔 <b>Instrument Maturity Reminder: ${days} days to go</b>`;
 
         const details = userInvestments
           .map(
             (inv: any) =>
-              `• <b>${inv.organisationName}</b> 💰 ${inv.currency} ${inv.investmentAmount.toLocaleString()} | 📈 ${inv.interestRate}% 📅 Expires: ${new Date(inv.expirationDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`,
+              `• <b>${inv.organisationName}</b> | Principal: ${inv.currency} ${inv.investmentAmount.toLocaleString()} | 📈 ${inv.interestRate}% | Maturity: ${new Date(inv.expirationDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`,
           )
           .join('\n');
 
@@ -213,8 +213,8 @@ async function processRemindersForInterval(
         const message =
           `${mainSubject}\n\n` +
           `Hi ${user.name || 'there'},\n\n` +
-          `${count === 1 ? 'An investment is' : `${count} investments are`} ` +
-          `expiring in ${days} day${days === 1 ? '' : 's'}:\n\n` +
+          `${count === 1 ? 'An instrument is' : `${count} instruments are`} ` +
+          `maturing in ${days} day${days === 1 ? '' : 's'}:\n\n` +
           `${details}\n\n` +
           `🔗 Check your <a href="${appUrl}">dashboard</a>`;
 
@@ -365,4 +365,3 @@ export async function sendSevenDayTestEmail() {
     return { success: false, error: String(error) };
   }
 }
-

@@ -18,11 +18,11 @@ import {
 } from '@/components/ui/table';
 import {
   TrendingUp,
-  Briefcase,
   AlertTriangle,
   PieChart,
-  Timer,
-  CalendarDays,
+  CalendarClock,
+  CalendarCheck2,
+  ChevronDown,
 } from 'lucide-react';
 import {
   CurrencyTotals,
@@ -31,6 +31,7 @@ import {
   getExpiredInvestments,
   getInvestmentsExpiringIn7Days,
   getInvestmentsExpiringIn30Days,
+  calculateDaysUntilExpiration,
   calculateConvertedTotalsByType,
 } from '@/utils/investment-calculations';
 import {
@@ -117,12 +118,7 @@ export function SectionCards({
       new Date(a.expirationDate).getTime() -
       new Date(b.expirationDate).getTime(),
   );
-  const sorted7Days = [...current7Days].sort(
-    (a, b) =>
-      new Date(a.expirationDate).getTime() -
-      new Date(b.expirationDate).getTime(),
-  );
-  const sorted30Days = [...current30Days].sort(
+  const upcomingInvestments = [...current7Days, ...current30Days].sort(
     (a, b) =>
       new Date(a.expirationDate).getTime() -
       new Date(b.expirationDate).getTime(),
@@ -193,7 +189,7 @@ export function SectionCards({
               </div>
             </div>
           </div>
-          <div className='space-y-2'>
+          <div className='space-y-1'>
             {Object.entries(monthlyReturns)
               .filter(([, amount]) => amount > 0)
               .map(([currency, amount]) => (
@@ -211,15 +207,15 @@ export function SectionCards({
 
           {/* OPTION 3: Circular Progress Rings UI */}
           {sortedBreakdownData.length > 0 && (
-            <div className='mt-4 pt-4 border-t border-gray-100 dark:border-gray-800/50'>
-              <div className='flex items-center justify-between mb-3'>
+            <div className='mt-3 pt-3 border-t border-gray-100 dark:border-gray-800/50'>
+              <div className='flex items-center justify-between mb-2'>
                 <p className='text-xs uppercase tracking-wider text-gray-500 font-semibold'>
                   Returns Distribution
                 </p>
                 <PieChart className='h-3.5 w-3.5 text-gray-400' />
               </div>
 
-              <div className='space-y-2'>
+              <div className='space-y-1'>
                 {sortedBreakdownData.map(([type, data], i) => {
                   const percentage =
                     totalMonthlyRevenue > 0
@@ -270,7 +266,7 @@ export function SectionCards({
                       </div>
 
                       {/* Content */}
-                      <div className='flex-1 flex flex-col justify-center min-h-[40px] gap-1'>
+                      <div className='flex-1 flex flex-col justify-center min-h-[40px] gap-0.5'>
                         {breakdownEntries.map(([currency, amount], index) => (
                           <div
                             key={`${type}-${currency}`}
@@ -314,9 +310,8 @@ export function SectionCards({
       >
         <div className={hoverEffect} />
         <CardHeader>
-          <CardTitle className='flex items-center justify-between text-xl lg:text-2xl'>
-            <span>Upcoming Maturities</span>
-            <Briefcase className='h-6 w-6 text-blue-500' />
+          <CardTitle className='text-xl lg:text-2xl'>
+            Upcoming Maturities
           </CardTitle>
           <CardDescription className='lg:text-base'>
             Current portfolio status
@@ -324,189 +319,144 @@ export function SectionCards({
         </CardHeader>
 
         <CardContent className='space-y-4 flex-1 flex flex-col'>
-          <div className='flex-1'>
-            <div>
+          <div className='grid grid-cols-2 gap-3 border-b border-gray-200 pb-4 dark:border-gray-800'>
+            <div className='min-w-0'>
               <p className='text-xs lg:text-sm text-gray-500 uppercase mb-1 lg:mb-3'>
-                Total Investments
+                Total investments
               </p>
               <p className='text-2xl lg:text-3xl font-bold'>
                 {totalInvestments}
               </p>
             </div>
-            <div className='space-y-4 mt-4'>
-              {/* Investments that have already expired */}
-              {currentExpired.length > 0 && (
-                <div>
-                  <h3 className='text-sm lg:text-base font-semibold text-red-500 mb-2 flex justify-between items-center'>
-                    <span className='flex items-center'>
-                      <AlertTriangle className='h-4 w-4 mr-2' />
-                      <span>Expired Investments</span>
-                    </span>
-                    <span className='text-sm lg:text-base font-semibold'>
-                      {currentExpired.length}
-                    </span>
-                  </h3>
-                  <Table>
-                    <TableHeader>
-                      <TableRow className='border-b border-gray-800'>
-                        <TableHead className='text-xs lg:text-sm h-8 py-2'>
-                          Organization
-                        </TableHead>
-                        <TableHead className='text-xs lg:text-sm h-8 py-2'>
-                          Amount
-                        </TableHead>
-                        <TableHead className='text-xs lg:text-sm h-8 py-2'>
-                          Date
-                        </TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {sortedExpired.map((investment) => (
-                        <TableRow
-                          key={investment.id}
-                          className='border-b border-gray-800/50'
-                        >
-                          <TableCell className='text-xs lg:text-sm font-medium py-2'>
-                            {investment.organisationName}
-                          </TableCell>
-                          <TableCell className='text-xs lg:text-sm py-2'>
-                            {formatAmount(
-                              investment.investmentAmount,
-                              investment.currency,
-                            )}
-                          </TableCell>
-                          <TableCell className='text-xs lg:text-sm text-muted-foreground py-2'>
-                            {mounted
-                              ? new Date(
-                                  investment.expirationDate,
-                                ).toLocaleDateString('en-GB')
-                              : ''}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )}
-              {/* Investments expiring in 7 days */}
-              {current7Days.length > 0 && (
-                <div>
-                  <h3 className='text-sm lg:text-base font-semibold text-yellow-500 dark:text-yellow-400 mb-2 flex justify-between items-center'>
-                    <span className='flex items-center'>
-                      <Timer className='h-4 w-4 mr-2' />
-                      <span>Investments Expiring in 7 Days</span>
-                    </span>
-                    <span className='text-sm lg:text-base font-semibold'>
-                      {current7Days.length}
-                    </span>
-                  </h3>
-                  <Table>
-                    <TableHeader>
-                      <TableRow className='border-b border-gray-800'>
-                        <TableHead className='text-xs lg:text-sm h-8 py-2'>
-                          Organization
-                        </TableHead>
-                        <TableHead className='text-xs lg:text-sm h-8 py-2'>
-                          Amount
-                        </TableHead>
-                        <TableHead className='text-xs lg:text-sm h-8 py-2'>
-                          Date
-                        </TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {sorted7Days.map((investment) => (
-                        <TableRow
-                          key={investment.id}
-                          className='border-b border-gray-800/50'
-                        >
-                          <TableCell className='text-xs lg:text-sm font-medium py-2'>
-                            {investment.organisationName}
-                          </TableCell>
-                          <TableCell className='text-xs lg:text-sm py-2'>
-                            {formatAmount(
-                              investment.investmentAmount,
-                              investment.currency,
-                            )}
-                          </TableCell>
-                          <TableCell className='text-xs lg:text-sm text-muted-foreground py-2'>
-                            {mounted
-                              ? new Date(
-                                  investment.expirationDate,
-                                ).toLocaleDateString('en-GB')
-                              : ''}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )}
-              {/* Investments expiring in 30 days */}
-              {current30Days.length > 0 && (
-                <div>
-                  <h3 className='text-sm lg:text-base font-semibold text-[#2F7A4D] dark:text-green-400 mb-2 flex justify-between items-center'>
-                    <span className='flex items-center'>
-                      <CalendarDays className='h-4 w-4 mr-2' />
-                      <span>Investments Expiring in 30 Days</span>
-                    </span>{' '}
-                    <span className='text-sm lg:text-base font-semibold'>
-                      {current30Days.length}
-                    </span>
-                  </h3>
-                  <Table>
-                    <TableHeader>
-                      <TableRow className='border-b border-gray-800'>
-                        <TableHead className='text-xs lg:text-sm h-8 py-2'>
-                          Organization
-                        </TableHead>
-                        <TableHead className='text-xs lg:text-sm h-8 py-2'>
-                          Amount
-                        </TableHead>
-                        <TableHead className='text-xs lg:text-sm h-8 py-2'>
-                          Date
-                        </TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {sorted30Days.map((investment) => (
-                        <TableRow
-                          key={investment.id}
-                          className='border-b border-gray-800/50'
-                        >
-                          <TableCell className='text-xs lg:text-sm font-medium py-2'>
-                            {investment.organisationName}
-                          </TableCell>
-                          <TableCell className='text-xs lg:text-sm py-2'>
-                            {formatAmount(
-                              investment.investmentAmount,
-                              investment.currency,
-                            )}
-                          </TableCell>
-                          <TableCell className='text-xs lg:text-sm text-muted-foreground py-2'>
-                            {mounted
-                              ? new Date(
-                                  investment.expirationDate,
-                                ).toLocaleDateString('en-GB')
-                              : ''}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )}
-              {current7Days.length === 0 && current30Days.length === 0 && (
-                <p className='text-left text-gray-500 lg:text-base pt-4'>
-                  All clear! No investments are maturing in the next 30 days
-                </p>
-              )}
+            <div className='min-w-0'>
+              <p className='text-xs lg:text-sm text-gray-500 uppercase mb-1 lg:mb-3 flex items-center gap-2'>
+                <CalendarClock className='h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400' />
+                <span>Expiring in 30 days</span>
+              </p>
+              <p className='text-2xl lg:text-3xl font-bold'>
+                {upcomingInvestments.length}
+              </p>
             </div>
           </div>
 
-          {/* Button at the bottom */}
-          {(current7Days.length > 0 || current30Days.length > 0) && (
-            <div className='pt-4 mt-auto border-t border-gray-200 dark:border-gray-800 flex flex-col gap-2 w-full [&_button]:w-full'>
+          <div>
+            <div className='grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-1 border-b border-gray-200 px-1 text-xs lg:text-sm font-medium text-muted-foreground dark:border-gray-800'>
+              <span>Instrument</span>
+              <span className='text-right'>Principal</span>
+              <span className='text-right'>Maturity</span>
+            </div>
+
+            {upcomingInvestments.length > 0 ? (
+              <div className='overflow-hidden rounded-b-lg'>
+                {upcomingInvestments.map((investment, index) => {
+                  const daysUntilMaturity = mounted
+                    ? Math.max(
+                        0,
+                        calculateDaysUntilExpiration(investment.expirationDate),
+                      )
+                    : null;
+
+                  return (
+                    <div
+                      key={investment.id}
+                      className={`grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-1 px-1 py-2 ${
+                        index % 2 === 0
+                          ? 'bg-emerald-50/70 dark:bg-emerald-950/35'
+                          : 'bg-emerald-50/40 dark:bg-emerald-950/20'
+                      } ${index > 0 ? 'border-t border-emerald-100 dark:border-emerald-900/50' : ''}`}
+                    >
+                      <div className='min-w-0'>
+                        <p className='break-words text-xs lg:text-sm font-medium'>
+                          {investment.organisationName}
+                        </p>
+                        <p className='break-words text-xs lg:text-sm text-muted-foreground'>
+                          {getInvestmentTypeLabel(investment.investmentType)}
+                        </p>
+                      </div>
+                      <p className='min-w-0 break-words text-right text-xs lg:text-sm'>
+                        {formatAmount(
+                          investment.investmentAmount,
+                          investment.currency,
+                        )}
+                      </p>
+                      <div className='min-w-0 text-right'>
+                        <p className='flex items-start justify-end gap-1 break-words text-xs lg:text-sm text-emerald-700 dark:text-emerald-400'>
+                          <CalendarCheck2 className='mt-0.5 h-3 w-3 shrink-0' />
+                          <span>
+                            {mounted
+                              ? new Date(
+                                  investment.expirationDate,
+                                ).toLocaleDateString('en-GB')
+                              : ''}
+                          </span>
+                        </p>
+                        {daysUntilMaturity !== null && (
+                          <p className='text-xs lg:text-sm text-emerald-600 dark:text-emerald-400'>
+                            {daysUntilMaturity}d left
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className='rounded-b-lg bg-slate-50 px-2 py-4 text-gray-500 lg:text-base dark:bg-slate-800 dark:text-slate-300'>
+                All clear. No instruments are maturing in the next 30 days.
+              </p>
+            )}
+          </div>
+
+          {sortedExpired.length > 0 && (
+            <details className='group rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-700'>
+              <summary className='flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-red-600 lg:text-base'>
+                <AlertTriangle className='h-3 w-3 shrink-0' />
+                <span>Expired instruments</span>
+                <span className='ml-auto text-sm font-semibold lg:text-base'>
+                  {sortedExpired.length}
+                </span>
+                <ChevronDown className='h-3 w-3 shrink-0 transition-transform group-open:rotate-180' />
+              </summary>
+              <div className='mt-2 space-y-2'>
+                <div className='grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] gap-1 border-b border-slate-100 pb-2 text-xs lg:text-sm dark:border-slate-700'>
+                  <span>Instrument</span>
+                  <span className='text-right'>Principal</span>
+                  <span className='text-right'>Maturity</span>
+                </div>
+                {sortedExpired.map((investment) => (
+                  <div
+                    key={investment.id}
+                    className='grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-1 border-t border-slate-100 pt-2 text-xs lg:text-sm dark:border-slate-700'
+                  >
+                    <div className='min-w-0'>
+                      <p className='break-words font-medium'>
+                        {investment.organisationName}
+                      </p>
+                      <p className='break-words text-muted-foreground'>
+                        {getInvestmentTypeLabel(investment.investmentType)}
+                      </p>
+                    </div>
+                    <p className='min-w-0 break-words text-right'>
+                      {formatAmount(
+                        investment.investmentAmount,
+                        investment.currency,
+                      )}
+                    </p>
+                    <p className='break-words text-right text-muted-foreground'>
+                      {mounted
+                        ? new Date(
+                            investment.expirationDate,
+                          ).toLocaleDateString('en-GB')
+                        : ''}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
+
+          {upcomingInvestments.length > 0 && (
+            <div className='mt-auto flex flex-col gap-2 border-t border-gray-200 pt-4 dark:border-gray-800 [&_button]:w-full'>
               <SendEmailReminderButton />
               <SendTelegramReminderButton />
             </div>
@@ -564,15 +514,22 @@ export function SectionCards({
                       (returnTotals as any)[currency] > 0,
                   );
                   if (allCurrencies.length === 0) return null;
+                  const positionCount = allInvestments.filter(
+                    (investment) => investment.investmentType === type,
+                  ).length;
                   return (
                     <div
                       key={type}
                       className='space-y-2 border-b border-gray-800/30 pb-4 last:border-0 last:pb-0'
                     >
-                      <div className='flex justify-between items-end'>
+                      <div className='flex items-end justify-between'>
                         <h3 className='text-sm lg:text-base font-semibold text-gray-400'>
                           {getInvestmentTypeLabel(type)}
                         </h3>
+                        <span className='text-sm lg:text-base text-gray-400'>
+                          {positionCount}{' '}
+                          {positionCount === 1 ? 'position' : 'positions'}
+                        </span>
                       </div>
                       <Table>
                         <TableBody>

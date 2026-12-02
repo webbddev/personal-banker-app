@@ -82,7 +82,7 @@ export async function sendDailyReminder(
   // UNCOMMENTED appBaseUrl passing
   return sendEmail({
     to: investment.user.email,
-    subject: `🔔 Reminder: Your Investment with ${investment.organisationName} is Expiring Soon!`,
+    subject: `🔔 Reminder: Your Instrument ${investment.organisationName} is Maturing Soon`,
     component: (
       <DailyReminderEmail
         userFirstName={investment.user.name || 'there'}
@@ -105,7 +105,7 @@ export async function sendMonthlyDigest(
   // UNCOMMENTED appBaseUrl passing
   return sendEmail({
     to: user.email,
-    subject: '🗓️ Your Monthly Investment Expiration Summary',
+    subject: '🗓️ Your Monthly Instrument Maturity Summary',
     component: (
       <MonthlyDigestEmail
         userFirstName={user.name || 'there'}
@@ -127,7 +127,7 @@ export async function sendThirtyDayReminder(
 
   return sendEmail({
     to: user.email,
-    subject: '🔔 Your 30-Day Investment Expiration Reminder',
+    subject: '🔔 Your 30-Day Instrument Maturity Reminder',
     component: (
       <ThirtyDayReminderEmail
         userFirstName={user.name || 'there'}
@@ -149,7 +149,7 @@ export async function sendSevenDayReminder(
 
   return sendEmail({
     to: user.email,
-    subject: '🔔 Your 7-Day Investment Expiration Reminder',
+    subject: '🔔 Your 7-Day Instrument Maturity Reminder',
     component: (
       <SevenDayReminderEmail
         userFirstName={user.name || 'there'}
@@ -171,7 +171,7 @@ export async function sendOneDayReminder(
 
   return sendEmail({
     to: user.email,
-    subject: '🚨 Urgent: Investment Expiring Tomorrow!',
+    subject: '🚨 Urgent: Instrument Maturing Tomorrow',
     component: (
       <OneDayReminderEmail
         userFirstName={user.name || 'there'}

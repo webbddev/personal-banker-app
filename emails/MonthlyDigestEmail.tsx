@@ -81,21 +81,23 @@ export const MonthlyDigestEmail = ({
           />
           <Text style={paragraph}>Hi {userFirstName},</Text>
           <Text style={paragraph}>
-            Here is your monthly investment digest. Below you'll find a summary
-            of your current investments that are expiring in{' '}
+            Here is your monthly investment digest. Below is a summary
+            of your current instruments maturing in{' '}
             {new Date().toLocaleString('default', { month: 'long' })} and their
             details.
           </Text>
           <Section style={listSection}>
             {investments.map((investment) => (
               <Container key={investment.id} style={investmentBox}>
-                <Text style={investmentName}>{investment.name}</Text>
+                <Text style={investmentName}>
+                  Instrument: {investment.name}
+                </Text>
                 <Text style={investmentValue}>
-                  {investment.formattedValue} &mdash;{' '}
+                  Principal: {investment.formattedValue} &mdash;{' '}
                   {investment.interestRate.toFixed(2)}% Rate
                 </Text>
                 <Text style={investmentDetails}>
-                  Expires on:{' '}
+                  Maturity:{' '}
                   <span style={expirationDate}>
                     {investment.expirationDate}
                   </span>
