@@ -53,10 +53,10 @@ export function ExchangeRatesList({ rates }: ExchangeRatesListProps) {
             return (
               <div
                 key={currency}
-                className={`flex items-center justify-between rounded-md p-3 transition-all border border-transparent
+                className={`flex items-center justify-between rounded-lg p-3 transition-colors border border-border/60
                   ${
                     isClickable
-                      ? 'bg-muted/50 hover:bg-muted cursor-pointer hover:border-blue-500/30'
+                      ? 'bg-card hover:bg-muted/40 cursor-pointer'
                       : 'bg-muted/20 opacity-80 cursor-default'
                   }`}
                 onClick={() => handleCurrencyClick(currency)}
@@ -73,15 +73,19 @@ export function ExchangeRatesList({ rates }: ExchangeRatesListProps) {
                     )}
                   </div>
                   <div className='min-w-0'>
-                    <p className='font-bold text-md truncate'>{currency}</p>
-                    <p className='text-sm text-muted-foreground truncate'>
+                    <p className='font-semibold text-sm truncate'>{currency}</p>
+                    <p className='text-xs text-muted-foreground truncate'>
                       {info?.name || currency}
                     </p>
                   </div>
                 </div>
                 <div className='text-right shrink-0'>
-                  <p className='text-lg font-semibold'>{rate.toFixed(2)}</p>
-                  <p className='text-xs text-muted-foreground'>MDL</p>
+                  <p className='text-base font-semibold tabular-nums'>
+                    {rate.toFixed(2)}
+                  </p>
+                  <p className='text-[10px] uppercase tracking-wider text-muted-foreground'>
+                    MDL
+                  </p>
                 </div>
               </div>
             );

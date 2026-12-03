@@ -81,7 +81,7 @@ export default async function DashboardPage() {
       <SiteHeader title='Dashboard' />
       <div className='flex flex-1 flex-col w-full min-w-0'>
         <div className='flex flex-1 flex-col gap-2 w-full min-w-0'>
-          <div className='flex flex-col gap-6 py-4 px-4 md:py-6 md:px-6 w-full max-w-[1680px] mx-auto'>
+          <div className='flex flex-col gap-6 py-6 px-4 lg:px-8 w-full max-w-[1680px] mx-auto'>
             {/* Row 1: Primary Financial KPIs (5 / 4 / 3 cols at xl) */}
             <div className='w-full'>
               <SectionCards

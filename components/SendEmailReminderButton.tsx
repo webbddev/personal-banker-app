@@ -47,7 +47,7 @@ export function SendEmailReminderButton() {
       onClick={handleSendReminder}
       disabled={isLoading}
       variant='outline'
-      className='w-full gap-2 rounded-xl border-slate-200 bg-slate-50 py-5 text-sm font-normal text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 sm:w-auto sm:text-base'
+      className='w-full gap-2 rounded-lg border-border bg-card py-5 text-sm font-normal text-foreground hover:bg-muted/40 shadow-none sm:w-auto sm:text-base'
     >
       {isLoading ? (
         <>

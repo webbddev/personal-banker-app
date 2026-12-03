@@ -10,6 +10,7 @@ import {
   Percent,
   Calendar,
   Clock,
+  BarChart3,
 } from 'lucide-react';
 import { Investment } from '@/prisma/generated/prisma/client';
 
@@ -154,15 +155,16 @@ export function ChartBarInteractive({
   const isUrgent = daysLeft > 0 && daysLeft <= 7;
 
   return (
-    <Card className='h-full'>
+    <Card className='h-full border border-border bg-card shadow-none rounded-lg'>
       <CardHeader>
         {/* Changed from flex justify-between to flex-col to stack vertically */}
         <div className='flex flex-col gap-4'>
           <div>
-            <CardTitle className='text-xl lg:text-2xl'>
-              Investment Portfolio Overview
+            <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
+              <span>Investment Portfolio Overview</span>
+              <BarChart3 className='h-5 w-5 text-muted-foreground' />
             </CardTitle>
-            <CardDescription className='lg:text-base'>
+            <CardDescription>
               Each bar represents an investment, ordered by expiration date
             </CardDescription>
           </div>
@@ -235,16 +237,16 @@ export function ChartBarInteractive({
             variant='outline'
             size='icon'
             onClick={handleBack}
-            className='h-10 w-10 sm:h-12 sm:w-12 rounded-full shadow-md hover:shadow-lg transition-all active:scale-90'
+            className='h-10 w-10 sm:h-11 sm:w-11 rounded-full border-border shadow-none transition-colors active:scale-95'
             aria-label='Previous investment'
           >
-            <ChevronLeft className='h-6 w-6' />
+            <ChevronLeft className='h-5 w-5' />
           </Button>
           <div className='flex flex-col items-center min-w-[80px]'>
-            <span className='text-xs font-medium text-muted-foreground uppercase tracking-widest'>
+            <span className='text-[11px] font-medium text-muted-foreground uppercase tracking-wider'>
               Navigation
             </span>
-            <span className='text-sm font-bold'>
+            <span className='text-sm font-semibold tabular-nums'>
               {activeIndex !== null
                 ? `${activeIndex + 1} / ${chartData.length}`
                 : '- / -'}
@@ -254,27 +256,27 @@ export function ChartBarInteractive({
             variant='outline'
             size='icon'
             onClick={handleNext}
-            className='h-10 w-10 sm:h-12 sm:w-12 rounded-full shadow-md hover:shadow-lg transition-all active:scale-90'
+            className='h-10 w-10 sm:h-11 sm:w-11 rounded-full border-border shadow-none transition-colors active:scale-95'
             aria-label='Next investment'
           >
-            <ChevronRight className='h-6 w-6' />
+            <ChevronRight className='h-5 w-5' />
           </Button>
         </div>
 
         {/* Selected Investment Detail Card — Sidebar Accent */}
         <div
           className={cn(
-            'mt-4 rounded-xl border bg-card p-5 transition-all duration-300 border-l-4 max-w-[500px] mx-auto',
+            'mt-4 rounded-lg border border-border bg-card p-5 transition-all duration-300 border-l-4 max-w-[500px] mx-auto',
             activeIndex !== null
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-2 pointer-events-none h-0 p-0 overflow-hidden border-l-0',
             daysLeft <= 0
               ? 'border-l-red-500'
               : isUrgent
-                ? 'border-l-amber-500'
+                ? 'border-l-yellow-500'
                 : isSoon
-                  ? 'border-l-emerald-500'
-                  : 'border-l-[#40C1AC]',
+                  ? 'border-l-emerald-600'
+                  : 'border-l-teal-500',
           )}
         >
           {activeIndex !== null && chartData[activeIndex] && (
@@ -282,10 +284,10 @@ export function ChartBarInteractive({
               {/* Header */}
               <div className='flex items-start justify-between gap-4'>
                 <div className='min-w-0 flex-1'>
-                  <p className='text-xs font-medium text-muted-foreground uppercase tracking-wider'>
+                  <p className='text-[11px] font-medium text-muted-foreground uppercase tracking-wider'>
                     Selected Investment
                   </p>
-                  <h3 className='text-xl font-bold text-foreground mt-1 whitespace-nowrap'>
+                  <h3 className='text-lg font-semibold text-foreground mt-1 whitespace-nowrap'>
                     {chartData[activeIndex].organisationName}
                   </h3>
                   {chartData[activeIndex].relatedData && (
@@ -296,14 +298,14 @@ export function ChartBarInteractive({
                 </div>
                 <span
                   className={cn(
-                    'inline-flex items-center rounded-md px-2.5 py-1 text-xs font-bold whitespace-nowrap',
+                    'inline-flex items-center rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap tabular-nums',
                     daysLeft <= 0
                       ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
                       : isUrgent
-                        ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+                        ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300'
                         : isSoon
                           ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
-                          : 'bg-[#40C1AC]/10 text-[#2a9d8f]',
+                          : 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
                   )}
                 >
                   {daysLeft <= 0
@@ -313,16 +315,16 @@ export function ChartBarInteractive({
               </div>
 
               {/* Metrics: Stacked List Rows */}
-              <div className='rounded-lg border divide-y overflow-hidden'>
+              <div className='rounded-lg border border-border divide-y divide-border/60 overflow-hidden'>
                 {/* Amount */}
-                <div className='flex items-center justify-between gap-4 px-5 py-4 bg-muted/30'>
+                <div className='flex items-center justify-between gap-4 px-5 py-3.5 bg-muted/30'>
                   <div className='flex items-center gap-2 text-muted-foreground min-w-0'>
-                    <Landmark className='h-4 w-4 text-emerald-500 flex-shrink-0' />
+                    <Landmark className='h-4 w-4 text-teal-600 dark:text-teal-400 flex-shrink-0' />
                     <span className='text-[11px] font-medium uppercase tracking-wider'>
                       Amount
                     </span>
                   </div>
-                  <span className='text-xl font-bold text-foreground tabular-nums whitespace-nowrap'>
+                  <span className='text-lg font-semibold text-foreground tabular-nums whitespace-nowrap'>
                     {formatAmount(
                       Number(chartData[activeIndex].investmentAmount),
                       chartData[activeIndex].currency as string,
@@ -331,27 +333,27 @@ export function ChartBarInteractive({
                 </div>
 
                 {/* Rate */}
-                <div className='flex items-center justify-between gap-4 px-5 py-4'>
+                <div className='flex items-center justify-between gap-4 px-5 py-3.5'>
                   <div className='flex items-center gap-2 text-muted-foreground min-w-0'>
-                    <Percent className='h-4 w-4 text-blue-500 flex-shrink-0' />
+                    <Percent className='h-4 w-4 text-muted-foreground flex-shrink-0' />
                     <span className='text-[11px] font-medium uppercase tracking-wider'>
                       Rate
                     </span>
                   </div>
-                  <span className='text-base font-bold text-foreground whitespace-nowrap'>
+                  <span className='text-base font-semibold tabular-nums text-foreground whitespace-nowrap'>
                     {chartData[activeIndex].interestRate}%
                   </span>
                 </div>
 
                 {/* Expires */}
-                <div className='flex items-center justify-between gap-4 px-5 py-4'>
+                <div className='flex items-center justify-between gap-4 px-5 py-3.5'>
                   <div className='flex items-center gap-2 text-muted-foreground min-w-0'>
-                    <Calendar className='h-4 w-4 text-purple-500 flex-shrink-0' />
+                    <Calendar className='h-4 w-4 text-muted-foreground flex-shrink-0' />
                     <span className='text-[11px] font-medium uppercase tracking-wider'>
                       Expires
                     </span>
                   </div>
-                  <span className='text-base font-semibold text-foreground whitespace-nowrap'>
+                  <span className='text-base font-medium tabular-nums text-foreground whitespace-nowrap'>
                     {chartData[activeIndex].expirationDateFormatted}
                   </span>
                 </div>

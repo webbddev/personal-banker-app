@@ -104,8 +104,8 @@ function CustomTooltip({ active, payload, label }: any) {
   });
 
   return (
-    <div className='rounded-xl border border-border dark:border-slate-700/60 bg-card dark:bg-slate-900/95 backdrop-blur-sm px-4 py-3 shadow-2xl'>
-      <p className='text-xs font-semibold text-muted-foreground mb-2 border-b border-border dark:border-slate-700/50 pb-2'>
+    <div className='rounded-lg border border-border bg-card px-4 py-3'>
+      <p className='text-xs font-semibold text-muted-foreground mb-2 border-b border-border pb-2'>
         {formattedLabel}
       </p>
       <div className='space-y-1.5'>
@@ -145,10 +145,10 @@ function CustomTooltip({ active, payload, label }: any) {
                   Real Rate (Bonds)
                 </span>
                 <span
-                  className={`text-sm font-mono font-bold ${
+                  className={`text-sm font-mono font-semibold tabular-nums ${
                     govBondVal - inflationVal >= 0
-                      ? 'text-emerald-400'
-                      : 'text-rose-400'
+                      ? 'text-teal-600 dark:text-teal-400'
+                      : 'text-rose-500'
                   }`}
                 >
                   {(govBondVal - inflationVal).toFixed(2)}%
@@ -161,10 +161,10 @@ function CustomTooltip({ active, payload, label }: any) {
                   Real Rate (Deposits)
                 </span>
                 <span
-                  className={`text-sm font-mono font-bold ${
+                  className={`text-sm font-mono font-semibold tabular-nums ${
                     depositVal - inflationVal >= 0
-                      ? 'text-emerald-400'
-                      : 'text-rose-400'
+                      ? 'text-teal-600 dark:text-teal-400'
+                      : 'text-rose-500'
                   }`}
                 >
                   {(depositVal - inflationVal).toFixed(2)}%
@@ -291,41 +291,39 @@ function DataSummaryTable({
         <SectionHeader
           icon={Wallet}
           label='Your Portfolio'
-          colorClass='text-emerald-400'
+          colorClass='text-teal-600 dark:text-teal-400'
         />
         <div className='grid grid-cols-[repeat(auto-fit,_minmax(140px,_1fr))] gap-2'>
           {portfolioMetrics.map((m) => (
             <div
               key={m.label}
               className={cn(
-                'flex flex-col items-start gap-1 rounded-xl border bg-muted/20 dark:bg-slate-800/20 p-3 transition-all duration-300 hover:bg-muted/30 dark:hover:bg-slate-800/30',
+                'flex flex-col items-start gap-1 rounded-lg border bg-card p-3 transition-colors hover:bg-muted/30',
                 m.isRealRate
-                  ? 'border-l-4 border-l-emerald-500/60 border-border'
+                  ? 'border-l-4 border-l-teal-500/70 border-border'
                   : 'border-border',
               )}
             >
-              <span className='text-[10px] sm:text-[11px] text-muted-foreground font-bold uppercase tracking-wider whitespace-normal break-words leading-tight min-h-[2.2em] flex items-start w-full'>
+              <span className='text-[10px] sm:text-[11px] text-muted-foreground font-medium uppercase tracking-wider whitespace-normal break-words leading-tight min-h-[2.2em] flex items-start w-full'>
                 {m.label}
               </span>
               {m.value != null ? (
                 <div className='flex items-center'>
                   {m.isRealRate ? (
-                    <div
+                    <span
                       className={cn(
-                        'inline-flex items-center px-2.5 py-0.5 rounded-full shadow-sm animate-pulse',
+                        'text-lg sm:text-xl font-mono font-semibold tabular-nums',
                         m.value >= 0
-                          ? 'text-emerald-400 bg-emerald-400/10'
-                          : 'text-rose-400 bg-rose-400/10',
+                          ? 'text-teal-600 dark:text-teal-400'
+                          : 'text-rose-500',
                       )}
                     >
-                      <span className='text-lg sm:text-xl font-mono font-black'>
-                        {m.value >= 0 ? '+' : ''}
-                        {m.value.toFixed(2)}%
-                      </span>
-                    </div>
+                      {m.value >= 0 ? '+' : ''}
+                      {m.value.toFixed(2)}%
+                    </span>
                   ) : (
                     <span
-                      className='text-lg sm:text-xl font-mono font-black'
+                      className='text-lg sm:text-xl font-mono font-semibold tabular-nums'
                       style={{ color: m.color }}
                     >
                       {m.value.toFixed(2)}%
@@ -352,26 +350,26 @@ function DataSummaryTable({
         <SectionHeader
           icon={Landmark}
           label='Market Benchmarks'
-          colorClass='text-amber-400'
+          colorClass='text-muted-foreground'
         />
         <div className='grid grid-cols-2 gap-2 sm:flex sm:flex-wrap'>
           {marketMetrics.map((m) => (
             <div
               key={m.label}
-              className='flex flex-col items-start gap-1 rounded-xl border border-dashed border-border/60 bg-muted/10 dark:bg-slate-800/10 p-3 transition-all duration-300 hover:bg-muted/20 dark:hover:bg-slate-800/20 sm:w-fit sm:min-w-[160px]'
+              className='flex flex-col items-start gap-1 rounded-lg border border-border bg-card p-3 transition-colors hover:bg-muted/30 sm:w-fit sm:min-w-[160px]'
             >
               <div className='flex items-start gap-2 w-full sm:w-auto'>
                 <span
                   className='h-2.5 w-2.5 rounded-full flex-shrink-0 mt-1'
                   style={{ backgroundColor: m.color }}
                 />
-                <span className='text-[10px] sm:text-[11px] text-muted-foreground font-bold uppercase tracking-wider whitespace-normal break-words sm:whitespace-nowrap leading-tight min-h-[2.2em] sm:min-h-0 flex items-start'>
+                <span className='text-[10px] sm:text-[11px] text-muted-foreground font-medium uppercase tracking-wider whitespace-normal break-words sm:whitespace-nowrap leading-tight min-h-[2.2em] sm:min-h-0 flex items-start'>
                   {m.label}
                 </span>
               </div>
               {m.value != null ? (
                 <span
-                  className='text-lg sm:text-xl font-mono font-black'
+                  className='text-lg sm:text-xl font-mono font-semibold tabular-nums'
                   style={{ color: m.color }}
                 >
                   {m.value.toFixed(2)}%
@@ -475,11 +473,11 @@ export function MarketIntelligenceChart({
 
   if (data.length === 0) {
     return (
-      <Card>
+      <Card className='border border-border bg-card shadow-none rounded-lg'>
         <CardHeader>
-          <CardTitle className='flex items-center gap-2 text-xl'>
-            <TrendingUp className='h-5 w-5 text-emerald-400' />
-            Market Intelligence
+          <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
+            <span>Market Intelligence</span>
+            <TrendingUp className='h-5 w-5 text-teal-600 dark:text-teal-400' />
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -493,17 +491,15 @@ export function MarketIntelligenceChart({
   }
 
   return (
-    <Card className='flex flex-col h-full overflow-hidden'>
+    <Card className='flex flex-col h-full overflow-hidden border border-border bg-card shadow-none rounded-lg'>
       <CardHeader className='pb-2'>
         <div className='flex items-start justify-between w-full'>
-          <div>
-            <CardTitle className='flex items-center gap-3 text-2xl lg:text-3xl font-black tracking-tight'>
-              <div className='p-2 bg-emerald-500/10 rounded-lg'>
-                <TrendingUp className='h-6 w-6 text-emerald-500' />
-              </div>
-              Market Intelligence
+          <div className='w-full'>
+            <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
+              <span>Market Intelligence</span>
+              <TrendingUp className='h-5 w-5 text-teal-600 dark:text-teal-400' />
             </CardTitle>
-            <CardDescription className='mt-2 text-sm sm:text-base font-medium text-muted-foreground'>
+            <CardDescription className='mt-1'>
               MDL portfolio performance against National Bank of Moldova (BNM)
               benchmarks
             </CardDescription>
@@ -511,7 +507,7 @@ export function MarketIntelligenceChart({
         </div>
 
         {/* ─── Improved Interactive Legend ──────────────────── */}
-        <div className='flex flex-wrap gap-2.5 mt-6 mb-4'>
+        <div className='flex flex-wrap gap-2 mt-4 mb-2'>
           {LINE_CONFIG.map((line) => {
             const isVisible = visibleLines.has(line.key);
             return (
@@ -519,18 +515,17 @@ export function MarketIntelligenceChart({
                 key={line.key}
                 onClick={() => toggleLine(line.key)}
                 className={cn(
-                  'group flex items-center gap-3 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all duration-300',
+                  'group flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors',
                   isVisible
-                    ? 'border-border bg-card dark:bg-slate-900 shadow-sm text-foreground'
-                    : 'border-border/40 bg-muted/10 text-muted-foreground opacity-60 hover:opacity-100',
+                    ? 'border-border bg-card text-foreground'
+                    : 'border-border/50 bg-muted/20 text-muted-foreground opacity-60 hover:opacity-100',
                 )}
                 title={line.description}
               >
                 <div
-                  className='h-3 w-3 rounded-full border-2 border-white/20'
+                  className='h-2.5 w-2.5 rounded-full'
                   style={{
                     backgroundColor: line.color,
-                    boxShadow: isVisible ? `0 0 12px ${line.color}40` : 'none',
                   }}
                 />
                 <span>{line.label}</span>
@@ -694,27 +689,27 @@ export function MarketIntelligenceChart({
         </div>
 
         {/* ─── High-Fidelity Navigation ── */}
-        <div className='flex flex-col items-center gap-4 mt-12 mb-4'>
-          <div className='flex items-center gap-8 bg-muted/20 dark:bg-slate-800/20 px-6 py-3 rounded-2xl border border-border shadow-sm'>
+        <div className='flex flex-col items-center gap-4 mt-8 mb-4'>
+          <div className='flex items-center gap-8 bg-muted/20 px-6 py-3 rounded-lg border border-border'>
             <Button
               variant='ghost'
               size='icon'
               onClick={handleBack}
-              className='h-12 w-12 rounded-full hover:bg-emerald-500/10 hover:text-emerald-500 transition-all active:scale-90'
+              className='h-10 w-10 rounded-full hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-400 transition-colors active:scale-95'
               aria-label='Previous month'
             >
-              <ChevronLeft className='h-8 w-8' />
+              <ChevronLeft className='h-6 w-6' />
             </Button>
 
             <div className='flex flex-col items-center min-w-[150px]'>
-              <span className='text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-[0.2em] mb-1'>
+              <span className='text-[10px] font-medium text-teal-600 dark:text-teal-400 uppercase tracking-[0.2em] mb-1'>
                 {selectedDateLabel}
               </span>
-              <div className='flex items-baseline gap-1'>
-                <span className='text-2xl font-black text-emerald-500'>
+              <div className='flex items-baseline gap-1 tabular-nums'>
+                <span className='text-2xl font-semibold text-teal-600 dark:text-teal-400'>
                   {activeIndex + 1}
                 </span>
-                <span className='text-sm font-bold text-muted-foreground/40'>
+                <span className='text-sm font-medium text-muted-foreground/60'>
                   / {data.length}
                 </span>
               </div>
@@ -724,22 +719,22 @@ export function MarketIntelligenceChart({
               variant='ghost'
               size='icon'
               onClick={handleNext}
-              className='h-12 w-12 rounded-full hover:bg-emerald-500/10 hover:text-emerald-500 transition-all active:scale-90'
+              className='h-10 w-10 rounded-full hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-400 transition-colors active:scale-95'
               aria-label='Next month'
             >
-              <ChevronRight className='h-8 w-8' />
+              <ChevronRight className='h-6 w-6' />
             </Button>
           </div>
-          <p className='text-[10px] text-muted-foreground font-medium uppercase tracking-widest opacity-40 text-center'>
+          <p className='text-[10px] text-muted-foreground font-medium uppercase tracking-widest opacity-60 text-center'>
             Use arrows or click the chart to step through historical performance
           </p>
         </div>
       </CardContent>
 
-      <CardFooter className='flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/40 pt-6 mt-auto'>
+      <CardFooter className='flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60 pt-4 mt-auto'>
         <div className='flex items-center gap-2 ml-2'>
-          <div className='h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping' />
-          <p className='text-[11px] font-bold text-muted-foreground uppercase tracking-wider'>
+          <div className='h-1.5 w-1.5 rounded-full bg-teal-500' />
+          <p className='text-[11px] font-medium text-muted-foreground uppercase tracking-wider'>
             Live Market Updates: Synchronized
           </p>
         </div>

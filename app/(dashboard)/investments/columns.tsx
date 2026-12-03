@@ -258,17 +258,19 @@ export const columns: ColumnDef<
       // Define highlight conditions
       const isExpired = daysUntilExpiration <= 0;
       const isNearExpiration =
-        daysUntilExpiration <= 30 && daysUntilExpiration > 0;
+        daysUntilExpiration > 0 && daysUntilExpiration <= 7;
       const isInGreenRange =
-        daysUntilExpiration >= 90 && daysUntilExpiration < 120;
+        daysUntilExpiration > 7 && daysUntilExpiration <= 30;
 
       // Determine the appropriate class for styling
       const highlightClass = cn(
         'text-center font-medium rounded-lg px-2 py-1',
         isExpired &&
-          'bg-red-300 dark:bg-red-400 dark:text-red-800 text-red-600',
-        isNearExpiration && 'bg-yellow-100 dark:bg-yellow-600 text-yellow-800',
-        isInGreenRange && 'bg-green-100 dark:bg-green-600 text-green-800',
+          'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300 dark:border dark:border-red-500/30',
+        isNearExpiration &&
+          'bg-yellow-100 text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300 dark:border dark:border-yellow-500/30',
+        isInGreenRange &&
+          'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border dark:border-emerald-500/30',
       );
 
       return (

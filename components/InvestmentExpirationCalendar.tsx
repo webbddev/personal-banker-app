@@ -132,8 +132,8 @@ export function InvestmentExpirationCalendar({
             {...props}
             className={cn(
               props.className,
-              'relative w-full h-full min-h-(--cell-size) min-w-(--cell-size) flex items-center justify-center rounded-md transition-all duration-150',
-              isSelected && 'bg-muted/50 dark:bg-muted/20 border border-border shadow-sm scale-105',
+              'relative w-full h-full min-h-(--cell-size) min-w-(--cell-size) flex items-center justify-center rounded-md transition-colors duration-150',
+              isSelected && 'bg-muted/60 dark:bg-muted/30 border border-border',
               !isSelected && 'hover:bg-muted dark:hover:bg-white/5',
               hasInvestments && 'font-bold'
             )}
@@ -145,12 +145,12 @@ export function InvestmentExpirationCalendar({
           >
             <span
               className={cn(
-                'relative text-xs sm:text-sm z-10 pb-1 font-bold transition-colors',
+                'relative text-xs sm:text-sm z-10 pb-1 font-bold transition-colors tabular-nums',
                 hasInvestments && 'custom-underline',
                 status === 'expired' && 'text-red-600 dark:text-red-400',
-                status === 'urgent' && 'text-amber-600 dark:text-amber-400',
+                status === 'urgent' && 'text-yellow-600 dark:text-yellow-400',
                 status === 'soon' && 'text-emerald-600 dark:text-emerald-400',
-                status === 'active' && 'text-blue-600 dark:text-blue-400'
+                status === 'active' && 'text-teal-600 dark:text-teal-400'
               )}
             >
               {day.date.getDate()}
@@ -163,13 +163,13 @@ export function InvestmentExpirationCalendar({
   );
 
   return (
-    <Card className='h-full flex flex-col'>
+    <Card className='h-full flex flex-col border border-border bg-card shadow-none rounded-lg'>
       <CardHeader>
-        <CardTitle className='flex items-center justify-between text-xl lg:text-2xl'>
+        <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
           <span>Upcoming Expirations</span>
-          <CalendarDays className='h-6 w-6 text-blue-500' />
+          <CalendarDays className='h-5 w-5 text-muted-foreground' />
         </CardTitle>
-        <CardDescription className='lg:text-base'>
+        <CardDescription>
           {expiringCount} investment(s) expiring in the next 30 days
         </CardDescription>
       </CardHeader>
@@ -180,16 +180,16 @@ export function InvestmentExpirationCalendar({
             variant='outline'
             size='icon'
             onClick={handlePrevMonth}
-            className='h-10 w-10 sm:h-12 sm:w-12 rounded-full shadow-md hover:shadow-lg transition-all active:scale-90'
+            className='h-10 w-10 sm:h-11 sm:w-11 rounded-full border-border shadow-none transition-colors active:scale-95'
             aria-label='Previous month'
           >
-            <ChevronLeft className='h-6 w-6' />
+            <ChevronLeft className='h-5 w-5' />
           </Button>
           <div className='flex flex-col items-center min-w-[120px]'>
             {/* <span className='text-[10px] font-medium text-muted-foreground uppercase tracking-widest'>
               Navigation
             </span> */}
-            <span className='text-sm font-bold'>
+            <span className='text-sm font-semibold'>
               {format(month, 'MMMM yyyy')}
             </span>
           </div>
@@ -197,10 +197,10 @@ export function InvestmentExpirationCalendar({
             variant='outline'
             size='icon'
             onClick={handleNextMonth}
-            className='h-10 w-10 sm:h-12 sm:w-12 rounded-full shadow-md hover:shadow-lg transition-all active:scale-90'
+            className='h-10 w-10 sm:h-11 sm:w-11 rounded-full border-border shadow-none transition-colors active:scale-95'
             aria-label='Next month'
           >
-            <ChevronRight className='h-6 w-6' />
+            <ChevronRight className='h-5 w-5' />
           </Button>
         </div>
 
@@ -240,7 +240,7 @@ export function InvestmentExpirationCalendar({
             <LegendItem color='#16a34a' label='Expires in 8-30 Days' />
           )}
           {viewStats.hasActive && (
-            <LegendItem color='#2563eb' label='Expiring in > 30 Days' />
+            <LegendItem color='#40C1AC' label='Expiring in > 30 Days' />
           )}
         </div>
 
@@ -251,11 +251,11 @@ export function InvestmentExpirationCalendar({
               selectedDateInvestments.map((inv) => (
                 <div
                   key={inv.id}
-                  className='group relative flex flex-col justify-between p-4 rounded-xl border bg-card hover:border-primary/50 transition-colors shadow-sm'
+                  className='group relative flex flex-col justify-between p-4 rounded-lg border border-border bg-card hover:bg-muted/20 transition-colors'
                 >
                   <div className='flex justify-between items-start mb-2'>
                     <div>
-                      <h4 className='font-bold text-base'>
+                      <h4 className='font-semibold text-base'>
                         {inv.organisationName}
                       </h4>
                       <p className='text-[10px] text-muted-foreground uppercase tracking-widest mt-0.5'>
@@ -264,14 +264,14 @@ export function InvestmentExpirationCalendar({
                     </div>
                     <span
                       className={cn(
-                        'text-xs font-bold px-2.5 py-1 rounded-md',
+                        'text-xs font-medium px-2.5 py-1 rounded-md tabular-nums',
                         inv.isExpired
                           ? 'bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-400'
                           : inv.isExpiringIn7Days
-                            ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400'
+                            ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300'
                             : inv.isExpiringIn30Days
                               ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
-                              : 'bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400',
+                              : 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
                       )}
                     >
                       {inv.isExpired
@@ -280,12 +280,12 @@ export function InvestmentExpirationCalendar({
                     </span>
                   </div>
 
-                  <div className='grid grid-cols-3 gap-4 mt-2 bg-muted/30 p-3 rounded-lg border border-border/50'>
+                  <div className='grid grid-cols-3 gap-4 mt-2 bg-muted/30 p-3 rounded-lg border border-border/60'>
                     <div>
                       <span className='text-[10px] text-muted-foreground uppercase font-medium tracking-wider'>
                         Amount
                       </span>
-                      <p className='font-bold text-sm text-foreground mt-0.5'>
+                      <p className='font-semibold text-sm text-foreground mt-0.5 tabular-nums'>
                         {inv.investmentAmount.toLocaleString()}{' '}
                         <span className='text-muted-foreground text-xs'>
                           {inv.currency}
@@ -296,7 +296,7 @@ export function InvestmentExpirationCalendar({
                       <span className='text-[10px] text-muted-foreground uppercase font-medium tracking-wider'>
                         Interest
                       </span>
-                      <p className='font-bold text-sm text-foreground mt-0.5'>
+                      <p className='font-semibold text-sm text-foreground mt-0.5 tabular-nums'>
                         {inv.interestRate}%
                       </p>
                     </div>
@@ -304,7 +304,7 @@ export function InvestmentExpirationCalendar({
                       <span className='text-[10px] text-muted-foreground uppercase font-medium tracking-wider'>
                         Expires
                       </span>
-                      <p className='font-bold text-sm text-foreground mt-0.5 whitespace-nowrap'>
+                      <p className='font-semibold text-sm text-foreground mt-0.5 whitespace-nowrap tabular-nums'>
                         {new Date(inv.expirationDate).toLocaleDateString('en-GB', {
                           day: 'numeric',
                           month: 'short',

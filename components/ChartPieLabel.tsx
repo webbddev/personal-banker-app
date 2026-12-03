@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { Pie, PieChart, Label, Cell, Sector } from 'recharts';
+import { PieChart as PieChartIcon } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -70,9 +71,12 @@ export function ChartPieLabel({ data }: { data: ConvertedTypeData[] }) {
 
   if (chartData.length === 0) {
     return (
-      <Card className='flex flex-col h-full'>
+      <Card className='flex flex-col h-full border border-border bg-card shadow-none rounded-lg'>
         <CardHeader className='items-start pb-0'>
-          <CardTitle>Investments by Type</CardTitle>
+          <CardTitle className='flex items-center justify-between w-full text-lg font-semibold tracking-tight'>
+            <span>Investments by Type</span>
+            <PieChartIcon className='h-5 w-5 text-muted-foreground' />
+          </CardTitle>
           <CardDescription>Portfolio distribution in MDL</CardDescription>
         </CardHeader>
         <CardContent className='flex-1 flex items-center justify-center p-6'>
@@ -83,10 +87,16 @@ export function ChartPieLabel({ data }: { data: ConvertedTypeData[] }) {
   }
 
   return (
-    <Card data-chart={id} className='flex flex-col h-full'>
+    <Card
+      data-chart={id}
+      className='flex flex-col h-full border border-border bg-card shadow-none rounded-lg'
+    >
       <ChartStyle id={id} config={dynamicChartConfig} />
       <CardHeader className='items-start pb-0'>
-        <CardTitle>Investments by Type</CardTitle>
+        <CardTitle className='flex items-center justify-between w-full text-lg font-semibold tracking-tight'>
+          <span>Investments by Type</span>
+          <PieChartIcon className='h-5 w-5 text-muted-foreground' />
+        </CardTitle>
         <CardDescription>
           Portfolio distribution in MDL equivalent
         </CardDescription>
@@ -112,7 +122,7 @@ export function ChartPieLabel({ data }: { data: ConvertedTypeData[] }) {
                 onMouseEnter={(_, index) => setActiveIndex(index)}
                 onMouseLeave={() => setActiveIndex(null)}
                 activeShape={({ outerRadius = 0, ...props }: any) => (
-                  <g style={{ filter: 'drop-shadow(0 0 8px rgba(0,0,0,0.2))' }}>
+                  <g>
                     <Sector {...props} outerRadius={outerRadius * 1.03} />
                   </g>
                 )}
@@ -214,12 +224,12 @@ export function ChartPieLabel({ data }: { data: ConvertedTypeData[] }) {
             return (
               <div
                 key={item.type}
-                className={`group flex flex-col gap-2 p-4 rounded-xl border transition-all duration-200 ${
+                className={`group flex flex-col gap-2 p-4 rounded-lg border border-border transition-colors duration-200 ${
                   isHovered
-                    ? 'bg-muted/80 shadow-sm border-primary/20'
+                    ? 'bg-muted/60 border-border'
                     : isFaded
-                      ? 'opacity-40 bg-background'
-                      : 'bg-background hover:bg-muted/40'
+                      ? 'opacity-40 bg-card'
+                      : 'bg-card hover:bg-muted/30'
                 }`}
                 onMouseEnter={() => setActiveIndex(index)}
                 onMouseLeave={() => setActiveIndex(null)}

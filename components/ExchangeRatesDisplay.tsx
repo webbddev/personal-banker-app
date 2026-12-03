@@ -17,9 +17,11 @@ export async function ExchangeRatesDisplay() {
   ]);
 
   return (
-    <Card className='h-full flex flex-col'>
+    <Card className='h-full flex flex-col border border-border bg-card shadow-none rounded-lg'>
       <CardHeader className='pb-3'>
-        <CardTitle>Live Exchange Rates</CardTitle>
+        <CardTitle className='text-lg font-semibold tracking-tight'>
+          Live Exchange Rates
+        </CardTitle>
         <CardDescription className='flex items-center gap-2'>
           Base currency:{' '}
           <Image src='/flags/md.svg' alt='MDL flag' width={20} height={15} />
@@ -32,8 +34,8 @@ export async function ExchangeRatesDisplay() {
 
       {/* 3. Display the National Base Rate */}
       {baseRate !== null && (
-        <div className='p-4 pt-1 mt-auto border-t border-border/50'>
-          <div className='flex items-center justify-between rounded-md p-3 bg-muted/40 border border-transparent hover:border-border transition-colors'>
+        <div className='p-4 pt-3 mt-auto border-t border-border/60'>
+          <div className='flex items-center justify-between rounded-lg p-3 bg-card border border-border/60'>
             <div className='flex items-center gap-4'>
               {/* Use the MD flag icon here similar to currencies but for BNM */}
               <div className='relative h-10 w-10 shrink-0'>
@@ -41,11 +43,11 @@ export async function ExchangeRatesDisplay() {
                   src='/flags/md.svg'
                   alt='MDL flag'
                   fill
-                  className='rounded-full object-cover shadow-sm bg-white p-0.5'
+                  className='rounded-full object-cover border border-border/60 bg-white p-0.5'
                 />
               </div>
               <div className='min-w-0'>
-                <p className='font-bold text-md truncate text-primary/90'>
+                <p className='font-semibold text-sm truncate text-foreground'>
                   BNM Base Rate
                 </p>
                 <p className='text-xs text-muted-foreground truncate'>
@@ -54,7 +56,7 @@ export async function ExchangeRatesDisplay() {
               </div>
             </div>
             <div className='text-right shrink-0'>
-              <p className='text-lg font-bold text-primary'>
+              <p className='text-lg font-semibold tabular-nums text-foreground'>
                 {baseRate.toFixed(2)}%
               </p>
               <p className='text-[10px] text-muted-foreground uppercase tracking-wider'>

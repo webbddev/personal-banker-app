@@ -45,7 +45,7 @@ const columns: ColumnDef<typeof auctionsFeatures, BondAuction>[] = [
     accessorKey: 'title',
     header: 'Title',
     cell: ({ row }) => (
-      <span className='text-sky-400/90 font-medium text-xs sm:text-sm leading-tight block max-w-[280px] truncate'>
+      <span className='text-foreground font-medium text-xs sm:text-sm leading-tight block max-w-[280px] truncate'>
         {row.original.title}
       </span>
     ),
@@ -57,8 +57,8 @@ const columns: ColumnDef<typeof auctionsFeatures, BondAuction>[] = [
       const date = new Date(row.original.auctionDate);
       return (
         <div className='flex items-center gap-2 text-muted-foreground'>
-          <CalendarDays className='h-3.5 w-3.5 flex-shrink-0 opacity-50' />
-          <span className='text-xs sm:text-sm font-mono whitespace-nowrap'>
+          <CalendarDays className='h-3.5 w-3.5 flex-shrink-0 opacity-60' />
+          <span className='text-xs sm:text-sm tabular-nums whitespace-nowrap'>
             {date.toLocaleDateString('en-GB', {
               day: '2-digit',
               month: 'short',
@@ -74,16 +74,10 @@ const columns: ColumnDef<typeof auctionsFeatures, BondAuction>[] = [
     header: 'Type of GS',
     cell: ({ row }) => {
       const gsType = row.original.gsType;
-      const isBill = gsType.toLowerCase().includes('bill');
       return (
         <span
           title={gsType}
-          className={cn(
-            'inline-block px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-bold uppercase tracking-wider truncate max-w-[140px] align-middle',
-            isBill
-              ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-              : 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20',
-          )}
+          className='inline-block text-xs font-medium text-muted-foreground truncate max-w-[140px] align-middle'
         >
           {gsType}
         </span>
@@ -94,7 +88,7 @@ const columns: ColumnDef<typeof auctionsFeatures, BondAuction>[] = [
     accessorKey: 'maturity',
     header: 'Maturity',
     cell: ({ row }) => (
-      <span className='text-xs sm:text-sm text-muted-foreground font-mono'>
+      <span className='text-xs sm:text-sm text-muted-foreground tabular-nums'>
         {row.original.maturity}
       </span>
     ),
@@ -111,8 +105,8 @@ const columns: ColumnDef<typeof auctionsFeatures, BondAuction>[] = [
       }
       return (
         <div className='flex items-center gap-1.5'>
-          <TrendingUp className='h-3.5 w-3.5 text-emerald-400 flex-shrink-0' />
-          <span className='text-sm font-mono font-bold text-emerald-400'>
+          <TrendingUp className='h-3.5 w-3.5 text-teal-600 dark:text-teal-400 flex-shrink-0' />
+          <span className='text-sm font-semibold tabular-nums text-teal-600 dark:text-teal-400'>
             {rate.toFixed(2)}%
           </span>
         </div>
@@ -170,24 +164,22 @@ export function AuctionsTable() {
   });
 
   return (
-    <Card className='flex flex-col h-full'>
+    <Card className='flex flex-col h-full border border-border bg-card shadow-none rounded-lg'>
       <CardHeader>
-        <CardTitle className='flex items-center gap-3 text-xl sm:text-2xl font-black tracking-tight'>
-          <div className='p-2 bg-sky-500/10 rounded-lg'>
-            <Landmark className='h-6 w-6 text-sky-400' />
-          </div>
-          GS Auction Results
+        <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
+          <span>GS Auction Results</span>
+          <Landmark className='h-5 w-5 text-muted-foreground' />
         </CardTitle>
-        <CardDescription className='text-sm sm:text-base font-medium text-muted-foreground'>
+        <CardDescription>
           Latest State Securities (VMS) auctions from the Ministry of Finance
         </CardDescription>
       </CardHeader>
 
       <CardContent className='flex-1'>
-        <div className='rounded-md border overflow-hidden'>
+        <div className='rounded-lg border border-border bg-card overflow-hidden'>
           {loading ? (
             <div className='h-[400px] flex flex-col items-center justify-center gap-4'>
-              <Loader2 className='h-8 w-8 animate-spin text-sky-500' />
+              <Loader2 className='h-8 w-8 animate-spin text-muted-foreground' />
               <p className='text-sm text-muted-foreground font-medium'>
                 Loading auction data...
               </p>
@@ -195,7 +187,7 @@ export function AuctionsTable() {
           ) : error ? (
             <div className='h-[400px] flex flex-col items-center justify-center gap-2 text-center px-4'>
               <AlertCircle className='h-8 w-8 text-destructive/80 mb-2' />
-              <p className='text-sm text-destructive font-bold uppercase tracking-wider'>
+              <p className='text-sm text-destructive font-semibold uppercase tracking-wider'>
                 Failed to load auctions
               </p>
               <p className='text-xs text-muted-foreground font-medium'>
@@ -204,7 +196,7 @@ export function AuctionsTable() {
             </div>
           ) : data.length === 0 ? (
             <div className='h-[400px] flex flex-col items-center justify-center gap-2 text-center px-4'>
-              <p className='text-sm text-muted-foreground font-bold uppercase tracking-wider'>
+              <p className='text-sm text-muted-foreground font-semibold uppercase tracking-wider'>
                 No auctions available
               </p>
               <p className='text-xs text-muted-foreground/60'>
@@ -214,16 +206,16 @@ export function AuctionsTable() {
           ) : (
             <div className='overflow-x-auto'>
               <Table className='w-full min-w-[700px]'>
-                <TableHeader>
+                <TableHeader className='bg-muted/30'>
                   {table.getHeaderGroups().map((headerGroup) => (
                     <TableRow
                       key={headerGroup.id}
-                      className='border-b hover:bg-transparent'
+                      className='border-b border-border hover:bg-transparent'
                     >
                       {headerGroup.headers.map((header) => (
                         <TableHead
                           key={header.id}
-                          className='text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground/70 py-3 px-4 first:pl-6 last:pr-6'
+                          className='h-8 text-[11px] font-medium uppercase tracking-wider text-muted-foreground px-3 first:pl-4 last:pr-4'
                         >
                           {header.isPlaceholder
                             ? null
@@ -240,12 +232,12 @@ export function AuctionsTable() {
                   {table.getRowModel().rows.map((row) => (
                     <TableRow
                       key={row.id}
-                      className='border-b hover:bg-muted/5 transition-colors duration-200'
+                      className='border-b border-border/60 hover:bg-muted/40 transition-colors'
                     >
                       {row.getAllCells().map((cell) => (
                         <TableCell
                           key={cell.id}
-                          className='py-3 px-4 first:pl-6 last:pr-6'
+                          className='py-2.5 px-3 first:pl-4 last:pr-4 text-sm tabular-nums'
                         >
                           {flexRender(
                             cell.column.columnDef.cell,
@@ -264,10 +256,10 @@ export function AuctionsTable() {
 
       {/* ─── Footer ─── */}
       {!loading && !error && data.length > 0 && (
-        <CardFooter className='flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/40 pt-6 mt-auto'>
+        <CardFooter className='flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60 pt-4 mt-auto'>
           <div className='flex items-center gap-2'>
-            <div className='h-1.5 w-1.5 rounded-full bg-sky-400 animate-ping' />
-            <p className='text-[10px] sm:text-[11px] font-bold text-muted-foreground uppercase tracking-wider'>
+            <div className='h-1.5 w-1.5 rounded-full bg-teal-500' />
+            <p className='text-[11px] font-medium text-muted-foreground uppercase tracking-wider'>
               Showing {data.length} most recent auctions
             </p>
           </div>

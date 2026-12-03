@@ -9,14 +9,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
-import {
   TrendingUp,
   AlertTriangle,
   PieChart,
@@ -66,12 +58,12 @@ const getInvestmentTypeLabel = (typeValue: string) => {
 
 // Colors for our distribution chart
 const CHART_COLORS = [
-  { bg: 'bg-blue-500', text: 'text-blue-500' },
-  { bg: 'bg-emerald-500', text: 'text-emerald-500' },
-  { bg: 'bg-violet-500', text: 'text-violet-500' },
-  { bg: 'bg-amber-500', text: 'text-amber-500' },
-  { bg: 'bg-rose-500', text: 'text-rose-500' },
-  { bg: 'bg-cyan-500', text: 'text-cyan-500' },
+  { bg: 'bg-teal-600', text: 'text-teal-600 dark:text-teal-400' },
+  { bg: 'bg-amber-600', text: 'text-amber-600 dark:text-amber-400' },
+  { bg: 'bg-stone-500', text: 'text-stone-600 dark:text-stone-400' },
+  { bg: 'bg-yellow-600', text: 'text-yellow-600 dark:text-yellow-400' },
+  { bg: 'bg-rose-500', text: 'text-rose-500 dark:text-rose-400' },
+  { bg: 'bg-cyan-600', text: 'text-cyan-600 dark:text-cyan-400' },
 ];
 
 export function SectionCards({
@@ -124,10 +116,7 @@ export function SectionCards({
       new Date(b.expirationDate).getTime(),
   );
 
-  const cardClassName =
-    'group relative overflow-hidden hover:shadow-lg transition-shadow duration-300';
-  const hoverEffect =
-    'absolute inset-0 bg-gradient-to-r from-blue-100 to-blue-200 dark:from-purple-600 dark:to-indigo-600 opacity-0 group-hover:opacity-10 transition-opacity duration-300 pointer-events-none';
+  const cardClassName = 'border border-border bg-card shadow-none rounded-lg';
 
   // Pre-calculate breakdown data for the unified chart
   const sortedBreakdownData = Object.entries(
@@ -142,38 +131,34 @@ export function SectionCards({
       <Card
         className={`${cardClassName} md:col-span-2 xl:col-span-4 h-full flex flex-col`}
       >
-        <div className={hoverEffect} />
         <CardHeader>
-          <CardTitle className='flex items-center justify-between text-xl lg:text-2xl'>
+          <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
             <span>Monthly Revenue</span>
-            <TrendingUp className='h-6 w-6 text-[#2F7A4D] dark:text-green-500' />
+            <TrendingUp className='h-5 w-5 text-teal-600 dark:text-teal-400' />
           </CardTitle>
-          <CardDescription className='lg:text-base'>
-            Total earnings this month
-          </CardDescription>
+          <CardDescription>Total earnings this month</CardDescription>
         </CardHeader>
         <CardContent className='space-y-4'>
           <div>
-            <p className='text-xs lg:text-sm text-gray-500 uppercase mb-1 lg:mb-3'>
+            <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-1'>
               Total (MDL Equivalent)
             </p>
-            <p className='text-2xl lg:text-3xl font-bold'>
+            <p className='text-2xl lg:text-3xl font-semibold tracking-tight tabular-nums text-foreground'>
               {formatAmount(totalMonthlyRevenue, 'MDL')}
             </p>
-            <div className='flex flex-wrap items-center gap-2 mt-3.5'>
-              <span className='text-[10px] uppercase tracking-wider text-gray-400 font-semibold'>
-                Equivalents:
-              </span>
-              <div className='flex flex-wrap gap-1.5'>
+            <div className='mt-4 pt-3 border-t border-border/60'>
+              <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-1.5'>
+                Equivalents
+              </p>
+              <div className='flex flex-wrap gap-x-3 gap-y-1'>
                 {(['EUR', 'USD', 'GBP'] as const).map((currency) => (
-                  <div
+                  <span
                     key={currency}
-                    className='inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-[10px] text-gray-500 font-medium border border-gray-200/60 dark:border-gray-700/60'
+                    className='text-[11px] tabular-nums text-muted-foreground'
                     title={`${currency} Equivalent`}
                   >
-                    <span>{currency}</span>
-                    <span className='text-gray-400'>≈</span>
-                    <span className='text-gray-800 dark:text-gray-200 font-semibold'>
+                    <span className='opacity-70 mr-1'>{currency}</span>
+                    <span className='font-medium text-foreground/80'>
                       {formatAmount(
                         convertCurrency(
                           totalMonthlyRevenue,
@@ -184,38 +169,45 @@ export function SectionCards({
                         currency,
                       )}
                     </span>
-                  </div>
+                  </span>
                 ))}
               </div>
             </div>
           </div>
-          <div className='space-y-1'>
-            {Object.entries(monthlyReturns)
-              .filter(([, amount]) => amount > 0)
-              .map(([currency, amount]) => (
-                <div
-                  key={currency}
-                  className='flex justify-between items-center'
-                >
-                  <span className='text-sm text-muted-foreground'>{`Returns in ${currency}`}</span>
-                  <span className='text-sm font-semibold tracking-tight text-[#2F7A4D] dark:text-green-400'>
-                    + {formatAmount(amount, currency)}
-                  </span>
-                </div>
-              ))}
+          <div className='pt-3 border-t border-border/60 flex items-start justify-between gap-3'>
+            <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground pt-0.5'>
+              Returns by Currency
+            </p>
+            <div className='flex flex-col items-end gap-1 shrink-0'>
+              {Object.entries(monthlyReturns)
+                .filter(([, amount]) => amount > 0)
+                .map(([currency, amount]) => (
+                  <div
+                    key={currency}
+                    className='flex items-baseline justify-end gap-2.5 tabular-nums'
+                  >
+                    <span className='text-[10px] font-medium uppercase tracking-wider text-muted-foreground'>
+                      {currency}
+                    </span>
+                    <span className='min-w-[88px] text-right text-sm font-semibold tracking-tight text-teal-600 dark:text-teal-400'>
+                      +{formatAmount(amount, currency)}
+                    </span>
+                  </div>
+                ))}
+            </div>
           </div>
 
           {/* OPTION 3: Circular Progress Rings UI */}
           {sortedBreakdownData.length > 0 && (
-            <div className='mt-3 pt-3 border-t border-gray-100 dark:border-gray-800/50'>
+            <div className='mt-3 pt-3 border-t border-border/60'>
               <div className='flex items-center justify-between mb-2'>
-                <p className='text-xs uppercase tracking-wider text-gray-500 font-semibold'>
+                <p className='text-[11px] uppercase tracking-wider text-muted-foreground font-medium'>
                   Returns Distribution
                 </p>
-                <PieChart className='h-3.5 w-3.5 text-gray-400' />
+                <PieChart className='h-3.5 w-3.5 text-muted-foreground' />
               </div>
 
-              <div className='space-y-1'>
+              <div className='divide-y divide-border/60'>
                 {sortedBreakdownData.map(([type, data], i) => {
                   const percentage =
                     totalMonthlyRevenue > 0
@@ -234,7 +226,10 @@ export function SectionCards({
                     circumference - (percentage / 100) * circumference;
 
                   return (
-                    <div key={type} className='flex items-start gap-3'>
+                    <div
+                      key={type}
+                      className='flex items-start gap-3 py-2.5 first:pt-0 last:pb-0'
+                    >
                       {/* Circular Progress Indicator */}
                       <div className='relative flex items-center justify-center shrink-0 w-10 h-10'>
                         <svg className='w-10 h-10 transform -rotate-90'>
@@ -245,7 +240,7 @@ export function SectionCards({
                             stroke='currentColor'
                             strokeWidth='3'
                             fill='transparent'
-                            className='text-gray-100 dark:text-gray-800'
+                            className='text-muted'
                           />
                           <circle
                             cx='20'
@@ -260,40 +255,32 @@ export function SectionCards({
                             className={`${colors.text} transition-all duration-1000 ease-out`}
                           />
                         </svg>
-                        <span className='absolute text-[9px] font-bold text-gray-700 dark:text-gray-300'>
+                        <span className='absolute text-[9px] font-semibold tabular-nums text-foreground'>
                           {percentage}%
                         </span>
                       </div>
 
                       {/* Content */}
-                      <div className='flex-1 flex flex-col justify-center min-h-[40px] gap-0.5'>
-                        {breakdownEntries.map(([currency, amount], index) => (
-                          <div
-                            key={`${type}-${currency}`}
-                            className='flex items-center justify-between'
-                          >
-                            <div className='flex items-center gap-2'>
-                              <span
-                                className={`text-sm ${index === 0 ? 'text-gray-800 dark:text-gray-200 font-medium' : 'text-gray-400'}`}
-                              >
-                                {index === 0
-                                  ? getInvestmentTypeLabel(type)
-                                  : '↳'}
-                              </span>
-                              {breakdownEntries.length > 1 && (
-                                <span className='rounded border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 px-1 py-0.5 text-[9px] font-medium text-gray-500'>
-                                  {currency}
-                                </span>
-                              )}
-                            </div>
+                      <div className='flex-1 flex items-start justify-between gap-3 min-h-[40px] pt-2'>
+                        <span className='text-sm font-medium text-foreground leading-tight'>
+                          {getInvestmentTypeLabel(type)}
+                        </span>
 
-                            <span
-                              className={`text-sm tracking-tight ${index === 0 ? 'font-semibold text-[#2F7A4D] dark:text-green-400' : 'font-medium text-[#3A7A52] dark:text-green-400/80'}`}
+                        <div className='flex flex-col items-end gap-1 shrink-0'>
+                          {breakdownEntries.map(([currency, amount]) => (
+                            <div
+                              key={`${type}-${currency}`}
+                              className='flex items-baseline justify-end gap-2.5 tabular-nums'
                             >
-                              +{formatAmount(amount, currency)}
-                            </span>
-                          </div>
-                        ))}
+                              <span className='text-[10px] font-medium uppercase tracking-wider text-muted-foreground'>
+                                {currency}
+                              </span>
+                              <span className='min-w-[88px] text-right text-sm font-semibold tracking-tight text-teal-600 dark:text-teal-400'>
+                                +{formatAmount(amount, currency)}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   );
@@ -308,46 +295,44 @@ export function SectionCards({
       <Card
         className={`${cardClassName} md:col-span-1 xl:col-span-4 h-full flex flex-col`}
       >
-        <div className={hoverEffect} />
         <CardHeader>
-          <CardTitle className='text-xl lg:text-2xl'>
-            Upcoming Maturities
+          <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
+            <span>Upcoming Maturities</span>
+            <CalendarClock className='h-5 w-5 text-muted-foreground' />
           </CardTitle>
-          <CardDescription className='lg:text-base'>
-            Current portfolio status
-          </CardDescription>
+          <CardDescription>Current portfolio status</CardDescription>
         </CardHeader>
 
         <CardContent className='space-y-4 flex-1 flex flex-col'>
-          <div className='grid grid-cols-2 gap-3 border-b border-gray-200 pb-4 dark:border-gray-800'>
+          <div className='grid grid-cols-2 gap-3 border-b border-border/60 pb-4'>
             <div className='min-w-0'>
-              <p className='text-xs lg:text-sm text-gray-500 uppercase mb-1 lg:mb-3'>
+              <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-1'>
                 Total investments
               </p>
-              <p className='text-2xl lg:text-3xl font-bold'>
+              <p className='text-2xl lg:text-3xl font-semibold tracking-tight tabular-nums text-foreground'>
                 {totalInvestments}
               </p>
             </div>
             <div className='min-w-0'>
-              <p className='text-xs lg:text-sm text-gray-500 uppercase mb-1 lg:mb-3 flex items-center gap-2'>
-                <CalendarClock className='h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400' />
+              <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1.5'>
+                <CalendarClock className='h-3.5 w-3.5 shrink-0 text-yellow-700 dark:text-yellow-400' />
                 <span>Expiring in 30 days</span>
               </p>
-              <p className='text-2xl lg:text-3xl font-bold'>
+              <p className='text-2xl lg:text-3xl font-semibold tracking-tight tabular-nums text-foreground'>
                 {upcomingInvestments.length}
               </p>
             </div>
           </div>
 
           <div>
-            <div className='grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-1 border-b border-gray-200 px-1 text-xs lg:text-sm font-medium text-muted-foreground dark:border-gray-800'>
+            <div className='grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-1 border-b border-border/60 px-2 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground'>
               <span>Instrument</span>
               <span className='text-right'>Principal</span>
               <span className='text-right'>Maturity</span>
             </div>
 
             {upcomingInvestments.length > 0 ? (
-              <div className='overflow-hidden rounded-b-lg'>
+              <div className='overflow-hidden rounded-b-lg border-x border-b border-border/60'>
                 {upcomingInvestments.map((investment, index) => {
                   const daysUntilMaturity = mounted
                     ? Math.max(
@@ -355,32 +340,52 @@ export function SectionCards({
                         calculateDaysUntilExpiration(investment.expirationDate),
                       )
                     : null;
+                  const isUrgent7Days =
+                    daysUntilMaturity !== null
+                      ? daysUntilMaturity <= 7
+                      : current7Days.some((item) => item.id === investment.id);
 
                   return (
                     <div
                       key={investment.id}
-                      className={`grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-1 px-1 py-2 ${
-                        index % 2 === 0
-                          ? 'bg-emerald-50/70 dark:bg-emerald-950/35'
-                          : 'bg-emerald-50/40 dark:bg-emerald-950/20'
-                      } ${index > 0 ? 'border-t border-emerald-100 dark:border-emerald-900/50' : ''}`}
+                      className={`grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-1 px-2 py-2 ${
+                        isUrgent7Days
+                          ? index % 2 === 0
+                            ? 'bg-yellow-50/80 dark:bg-yellow-950/25'
+                            : 'bg-yellow-50/40 dark:bg-yellow-950/15'
+                          : index % 2 === 0
+                            ? 'bg-emerald-50/70 dark:bg-emerald-950/25'
+                            : 'bg-emerald-50/40 dark:bg-emerald-950/15'
+                      } ${
+                        index > 0
+                          ? isUrgent7Days
+                            ? 'border-t border-yellow-200/60 dark:border-yellow-900/40'
+                            : 'border-t border-emerald-200/60 dark:border-emerald-900/40'
+                          : ''
+                      }`}
                     >
                       <div className='min-w-0'>
-                        <p className='break-words text-xs lg:text-sm font-medium'>
+                        <p className='break-words text-xs lg:text-sm font-medium text-foreground'>
                           {investment.organisationName}
                         </p>
-                        <p className='break-words text-xs lg:text-sm text-muted-foreground'>
+                        <p className='break-words text-xs text-muted-foreground'>
                           {getInvestmentTypeLabel(investment.investmentType)}
                         </p>
                       </div>
-                      <p className='min-w-0 break-words text-right text-xs lg:text-sm'>
+                      <p className='min-w-0 break-words text-right text-xs lg:text-sm font-medium tabular-nums text-foreground'>
                         {formatAmount(
                           investment.investmentAmount,
                           investment.currency,
                         )}
                       </p>
                       <div className='min-w-0 text-right'>
-                        <p className='flex items-start justify-end gap-1 break-words text-xs lg:text-sm text-emerald-700 dark:text-emerald-400'>
+                        <p
+                          className={`flex items-start justify-end gap-1 break-words text-xs lg:text-sm font-medium tabular-nums ${
+                            isUrgent7Days
+                              ? 'text-yellow-800 dark:text-yellow-300'
+                              : 'text-emerald-700 dark:text-emerald-400'
+                          }`}
+                        >
                           <CalendarCheck2 className='mt-0.5 h-3 w-3 shrink-0' />
                           <span>
                             {mounted
@@ -391,7 +396,13 @@ export function SectionCards({
                           </span>
                         </p>
                         {daysUntilMaturity !== null && (
-                          <p className='text-xs lg:text-sm text-emerald-600 dark:text-emerald-400'>
+                          <p
+                            className={`text-xs tabular-nums ${
+                              isUrgent7Days
+                                ? 'text-yellow-700 dark:text-yellow-400'
+                                : 'text-emerald-600 dark:text-emerald-400'
+                            }`}
+                          >
                             {daysUntilMaturity}d left
                           </p>
                         )}
@@ -401,24 +412,24 @@ export function SectionCards({
                 })}
               </div>
             ) : (
-              <p className='rounded-b-lg bg-slate-50 px-2 py-4 text-gray-500 lg:text-base dark:bg-slate-800 dark:text-slate-300'>
+              <p className='rounded-b-lg bg-muted/30 px-3 py-4 text-sm text-muted-foreground'>
                 All clear. No instruments are maturing in the next 30 days.
               </p>
             )}
           </div>
 
           {sortedExpired.length > 0 && (
-            <details className='group rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-700'>
-              <summary className='flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-red-600 lg:text-base'>
-                <AlertTriangle className='h-3 w-3 shrink-0' />
+            <details className='group rounded-lg border border-border px-3 py-2 bg-card'>
+              <summary className='flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-destructive'>
+                <AlertTriangle className='h-3.5 w-3.5 shrink-0' />
                 <span>Expired instruments</span>
-                <span className='ml-auto text-sm font-semibold lg:text-base'>
+                <span className='ml-auto text-sm font-semibold tabular-nums'>
                   {sortedExpired.length}
                 </span>
-                <ChevronDown className='h-3 w-3 shrink-0 transition-transform group-open:rotate-180' />
+                <ChevronDown className='h-3.5 w-3.5 shrink-0 transition-transform group-open:rotate-180' />
               </summary>
               <div className='mt-2 space-y-2'>
-                <div className='grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] gap-1 border-b border-slate-100 pb-2 text-xs lg:text-sm dark:border-slate-700'>
+                <div className='grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] gap-1 border-b border-border/60 pb-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground'>
                   <span>Instrument</span>
                   <span className='text-right'>Principal</span>
                   <span className='text-right'>Maturity</span>
@@ -426,7 +437,7 @@ export function SectionCards({
                 {sortedExpired.map((investment) => (
                   <div
                     key={investment.id}
-                    className='grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-1 border-t border-slate-100 pt-2 text-xs lg:text-sm dark:border-slate-700'
+                    className='grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-1 border-t border-border/60 pt-2 text-xs lg:text-sm'
                   >
                     <div className='min-w-0'>
                       <p className='break-words font-medium'>
@@ -436,13 +447,13 @@ export function SectionCards({
                         {getInvestmentTypeLabel(investment.investmentType)}
                       </p>
                     </div>
-                    <p className='min-w-0 break-words text-right'>
+                    <p className='min-w-0 break-words text-right tabular-nums'>
                       {formatAmount(
                         investment.investmentAmount,
                         investment.currency,
                       )}
                     </p>
-                    <p className='break-words text-right text-muted-foreground'>
+                    <p className='break-words text-right tabular-nums text-muted-foreground'>
                       {mounted
                         ? new Date(
                             investment.expirationDate,
@@ -456,7 +467,7 @@ export function SectionCards({
           )}
 
           {upcomingInvestments.length > 0 && (
-            <div className='mt-auto flex flex-col gap-2 border-t border-gray-200 pt-4 dark:border-gray-800 [&_button]:w-full'>
+            <div className='mt-auto flex flex-col gap-2 border-t border-border/60 pt-4 [&_button]:w-full'>
               <SendEmailReminderButton />
               <SendTelegramReminderButton />
             </div>
@@ -467,20 +478,28 @@ export function SectionCards({
       <Card
         className={`${cardClassName} md:col-span-1 xl:col-span-4 h-full flex flex-col`}
       >
-        <div className={hoverEffect} />
         <CardHeader>
-          <CardTitle className='flex items-center justify-between text-xl lg:text-2xl'>
+          <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
             <span>Revenue by Type</span>
-            <PieChart className='h-6 w-6 text-yellow-500' />
+            <PieChart className='h-5 w-5 text-muted-foreground' />
           </CardTitle>
-          <CardDescription className='lg:text-base'>
+          <CardDescription>
             Monthly income from different investment types
           </CardDescription>
         </CardHeader>
         <CardContent>
           {Object.keys(monthlyReturnsByType).length > 0 ? (
-            <div className='flex flex-col space-y-4'>
+            <div className='divide-y divide-border/60'>
               {(() => {
+                // Accent color per type, cycled if there are more types than colors
+                const TYPE_COLORS = [
+                  'hsl(174 72% 40%)', // teal
+                  'hsl(217 91% 60%)', // blue
+                  'hsl(262 83% 65%)', // violet
+                  'hsl(24 95% 55%)', // orange
+                  'hsl(330 80% 60%)', // pink
+                ];
+
                 // Merge keys from both totalInvestedByType and monthlyReturnsByType
                 // so real estate with investmentAmount=0 still shows returns
                 const allTypes = Array.from(
@@ -489,7 +508,7 @@ export function SectionCards({
                     ...Object.keys(monthlyReturnsByType),
                   ]),
                 );
-                return allTypes.map((type) => {
+                return allTypes.map((type, index) => {
                   const investedTotals = totalInvestedByType[type] || {
                     MDL: 0,
                     EUR: 0,
@@ -518,76 +537,87 @@ export function SectionCards({
                     (investment) => investment.investmentType === type,
                   ).length;
                   return (
-                    <div
-                      key={type}
-                      className='space-y-2 border-b border-gray-800/30 pb-4 last:border-0 last:pb-0'
-                    >
-                      <div className='flex items-end justify-between'>
-                        <h3 className='text-sm lg:text-base font-semibold text-gray-400'>
-                          {getInvestmentTypeLabel(type)}
-                        </h3>
-                        <span className='text-sm lg:text-base text-gray-400'>
+                    <div key={type} className='py-3 first:pt-0 last:pb-0'>
+                      {/* Type header: color dot + label + position count */}
+                      <div className='flex items-baseline justify-between gap-2'>
+                        <div className='flex items-center gap-2'>
+                          <span
+                            className='h-1.5 w-1.5 shrink-0 rounded-full'
+                            style={{
+                              background:
+                                TYPE_COLORS[index % TYPE_COLORS.length],
+                            }}
+                          />
+                          <h3 className='text-sm font-medium text-foreground'>
+                            {getInvestmentTypeLabel(type)}
+                          </h3>
+                        </div>
+                        <span className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground tabular-nums'>
                           {positionCount}{' '}
                           {positionCount === 1 ? 'position' : 'positions'}
                         </span>
                       </div>
-                      <Table>
-                        <TableBody>
-                          {allCurrencies.map((currency) => {
-                            const investedAmount =
-                              (investedTotals as any)[currency] || 0;
-                            const returnAmount =
-                              (returnTotals as any)[currency] || 0;
-                            return (
-                              <React.Fragment key={currency}>
+
+                      {/* Currency rows */}
+                      <div className='mt-2 ml-5 space-y-1.5'>
+                        {allCurrencies.map((currency) => {
+                          const investedAmount =
+                            (investedTotals as any)[currency] || 0;
+                          const returnAmount =
+                            (returnTotals as any)[currency] || 0;
+                          const avgRate =
+                            averageInterestRatesByType[type]?.[currency];
+                          return (
+                            <div
+                              key={currency}
+                              className='flex items-start gap-3'
+                            >
+                              {/* Currency shown once, as a leading row label */}
+                              <span className='mt-0.5 w-9 shrink-0 text-[10px] font-medium uppercase tracking-wider text-muted-foreground'>
+                                {currency}
+                              </span>
+
+                              <div className='min-w-0 flex-1 space-y-1'>
                                 {/* Total Invested Row — only if invested > 0 */}
                                 {investedAmount > 0 && (
-                                  <TableRow className='border-b-0 hover:bg-transparent'>
-                                    <TableCell className='text-xs lg:text-sm text-gray-500 py-1 px-0'>
-                                      Total Invested ({currency})
-                                    </TableCell>
-                                    <TableCell className='text-xs lg:text-sm font-bold py-1 px-0 text-right'>
+                                  <div className='flex items-baseline justify-between gap-3'>
+                                    <span className='text-[11px] font-medium uppercase tracking-wide text-muted-foreground'>
+                                      Invested
+                                    </span>
+                                    <span className='min-w-[88px] text-right text-sm font-semibold tracking-tight text-foreground tabular-nums'>
                                       {formatAmount(investedAmount, currency)}
-                                    </TableCell>
-                                  </TableRow>
+                                    </span>
+                                  </div>
                                 )}
 
-                                {/* Returns Row (if applicable) */}
+                                {/* Yield Row (if applicable) */}
                                 {returnAmount > 0 && (
-                                  <TableRow className='border-b-0 hover:bg-transparent'>
-                                    <TableCell className='text-sm text-muted-foreground py-0 px-0 pl-3'>
-                                      <div className='flex items-center gap-2'>
-                                        <span>Returns</span>
-                                        {averageInterestRatesByType[type]?.[
-                                          currency
-                                        ] !== undefined && (
-                                          <span className='inline-flex items-center px-1.5 py-0.5 rounded bg-amber-100/80 text-[#7A4A00] border border-amber-300/70 dark:bg-yellow-500/10 dark:text-yellow-500 dark:border-yellow-500/20 text-[10px] font-medium'>
-                                            avg.{' '}
-                                            {averageInterestRatesByType[type][
-                                              currency
-                                            ].toFixed(2)}
-                                            %
-                                          </span>
-                                        )}
-                                      </div>
-                                    </TableCell>
-                                    <TableCell className='text-sm font-semibold tracking-tight text-[#2F7A4D] dark:text-green-400 py-0 px-0 text-right'>
-                                      + {formatAmount(returnAmount, currency)}
-                                    </TableCell>
-                                  </TableRow>
+                                  <div className='flex items-baseline justify-between gap-3'>
+                                    <span className='flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground'>
+                                      Yield
+                                      {avgRate !== undefined && (
+                                        <span className='text-teal-600 tabular-nums dark:text-teal-400'>
+                                          · avg {avgRate.toFixed(2)}%
+                                        </span>
+                                      )}
+                                    </span>
+                                    <span className='min-w-[88px] text-right text-sm font-semibold tracking-tight text-teal-600 tabular-nums dark:text-teal-400'>
+                                      +{formatAmount(returnAmount, currency)}
+                                    </span>
+                                  </div>
                                 )}
-                              </React.Fragment>
-                            );
-                          })}
-                        </TableBody>
-                      </Table>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   );
                 });
               })()}
             </div>
           ) : (
-            <p className='text-center text-gray-500 lg:text-base'>
+            <p className='text-center text-sm text-muted-foreground'>
               No revenue data by type
             </p>
           )}

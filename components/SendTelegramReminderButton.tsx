@@ -47,7 +47,7 @@ export function SendTelegramReminderButton() {
       onClick={handleSendReminder}
       disabled={isLoading}
       variant='outline'
-      className='w-full gap-2 rounded-xl border-slate-200 bg-white py-5 text-sm font-normal text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-card dark:text-slate-100 dark:hover:bg-slate-800 sm:w-auto sm:text-base [&_svg]:text-blue-600'
+      className='w-full gap-2 rounded-lg border-border bg-card py-5 text-sm font-normal text-foreground hover:bg-muted/40 shadow-none sm:w-auto sm:text-base [&_svg]:text-teal-600 dark:[&_svg]:text-teal-400'
     >
       {isLoading ? (
         <>

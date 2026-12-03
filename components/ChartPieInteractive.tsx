@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Image from 'next/image';
 import { Label, Pie, PieChart, Cell, Sector } from 'recharts';
+import { Globe2 } from 'lucide-react';
 import { PieSectorDataItem } from 'recharts/types/polar/Pie';
 import {
   Card,
@@ -90,14 +91,13 @@ export function ChartPieInteractive({
 
   if (chartData.length === 0) {
     return (
-      <Card className='flex flex-col h-full'>
+      <Card className='flex flex-col h-full border border-border bg-card shadow-none rounded-lg'>
         <CardHeader className='items-start pb-0'>
-          <CardTitle className='text-xl lg:text-2xl'>
-            Currency Exposure
+          <CardTitle className='flex items-center justify-between w-full text-lg font-semibold tracking-tight'>
+            <span>Currency Exposure</span>
+            <Globe2 className='h-5 w-5 text-muted-foreground' />
           </CardTitle>
-          <CardDescription className='lg:text-base'>
-            No currency data available.
-          </CardDescription>
+          <CardDescription>No currency data available.</CardDescription>
         </CardHeader>
         <CardContent className='flex-1 flex items-center justify-center'>
           <p className='text-muted-foreground'>
@@ -111,14 +111,15 @@ export function ChartPieInteractive({
   return (
     <Card
       data-chart={id}
-      className='flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-md'
+      className='flex flex-col h-full overflow-hidden border border-border bg-card shadow-none rounded-lg'
     >
       <ChartStyle id={id} config={dynamicChartConfig} />
       <CardHeader className='items-start pb-0'>
-        <CardTitle className='text-xl lg:text-2xl'>Currency Exposure</CardTitle>
-        <CardDescription className='lg:text-base'>
-          Unified portfolio weight by currency
-        </CardDescription>
+        <CardTitle className='flex items-center justify-between w-full text-lg font-semibold tracking-tight'>
+          <span>Currency Exposure</span>
+          <Globe2 className='h-5 w-5 text-muted-foreground' />
+        </CardTitle>
+        <CardDescription>Unified portfolio weight by currency</CardDescription>
       </CardHeader>
       <CardContent className='flex-1 flex flex-col 2xl:flex-row items-center justify-center gap-8 2xl:gap-12 p-6'>
         <div className='w-full 2xl:w-[500px] flex justify-center'>
@@ -145,7 +146,7 @@ export function ChartPieInteractive({
                   outerRadius = 0,
                   ...props
                 }: PieSectorDataItem) => (
-                  <g style={{ filter: 'drop-shadow(0 0 8px rgba(0,0,0,0.2))' }}>
+                  <g>
                     <Sector {...props} outerRadius={outerRadius * 1.03} />
                   </g>
                 )}
@@ -248,12 +249,12 @@ export function ChartPieInteractive({
             return (
               <div
                 key={item.currency}
-                className={`flex flex-col gap-2 p-3 rounded-lg border transition-all duration-200 ${
+                className={`flex flex-col gap-2 p-3 rounded-lg border border-border transition-colors duration-200 ${
                   isHovered
-                    ? 'bg-muted shadow-sm scale-[1.02]'
+                    ? 'bg-muted/60'
                     : isFaded
-                      ? 'opacity-40 bg-background'
-                      : 'bg-background'
+                      ? 'opacity-40 bg-card'
+                      : 'bg-card hover:bg-muted/30'
                 }`}
                 onMouseEnter={() => setActiveIndex(index)}
                 onMouseLeave={() => setActiveIndex(null)}
