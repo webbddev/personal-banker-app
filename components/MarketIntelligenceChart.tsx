@@ -206,13 +206,13 @@ function SectionHeader({
 }) {
   return (
     <div className='flex items-center gap-2 mb-2'>
-      <Icon className={`h-4 w-4 ${colorClass}`} />
+      <Icon className={`h-3.5 w-3.5 ${colorClass}`} />
       <span
-        className={`text-[11px] font-black uppercase tracking-[0.15em] ${colorClass}`}
+        className={`text-[11px] font-medium uppercase tracking-wider ${colorClass}`}
       >
         {label}
       </span>
-      <span className='h-px flex-1 bg-border dark:bg-slate-800/80' />
+      <span className='h-px flex-1 bg-border/60' />
     </div>
   );
 }
@@ -241,26 +241,18 @@ function DataSummaryTable({
       ? depositVal - inflationVal
       : null;
 
-  const portfolioMetrics = [
+  const portfolioRows = [
     {
-      label: 'MDL Gov. Bonds Avg.',
-      value: govBondVal,
+      label: 'MDL Gov. Bonds',
       color: COLORS.mdlGovBondAvg,
+      nominal: govBondVal,
+      realRate: realRateBonds,
     },
     {
-      label: 'MDL Deposits Avg.',
-      value: depositVal,
+      label: 'MDL Deposits',
       color: COLORS.mdlDepositAvg,
-    },
-    {
-      label: 'Real Rate (Bonds)',
-      value: realRateBonds,
-      isRealRate: true,
-    },
-    {
-      label: 'Real Rate (Deposits)',
-      value: realRateDeposits,
-      isRealRate: true,
+      nominal: depositVal,
+      realRate: realRateDeposits,
     },
   ];
 
@@ -280,112 +272,119 @@ function DataSummaryTable({
   return (
     <div className='w-full space-y-4'>
       {/* Period label */}
-      <p className='text-xs font-semibold text-muted-foreground mb-4 uppercase tracking-[0.2em] flex items-center gap-2'>
-        <span className='h-px flex-1 bg-border dark:bg-slate-800' />
+      <p className='text-[11px] font-medium text-muted-foreground uppercase tracking-wider flex items-center gap-2'>
+        <span className='h-px flex-1 bg-border/60' />
         {dateLabel}
-        <span className='h-px flex-1 bg-border dark:bg-slate-800' />
+        <span className='h-px flex-1 bg-border/60' />
       </p>
 
-      {/* ─── YOUR PORTFOLIO ─── */}
-      <div>
+      {/* ─── MARKET BENCHMARKS ─── */}
+      <div className='max-w-[540px]'>
         <SectionHeader
-          icon={Wallet}
-          label='Your Portfolio'
-          colorClass='text-teal-600 dark:text-teal-400'
+          icon={Landmark}
+          label='Market Benchmarks'
+          colorClass='text-muted-foreground'
         />
-        <div className='grid grid-cols-[repeat(auto-fit,_minmax(140px,_1fr))] gap-2'>
-          {portfolioMetrics.map((m) => (
+        <div className='md:ml-20 rounded-lg border border-border bg-card grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-border/60'>
+          {marketMetrics.map((m) => (
             <div
               key={m.label}
-              className={cn(
-                'flex flex-col items-start gap-1 rounded-lg border bg-card p-3 transition-colors hover:bg-muted/30',
-                m.isRealRate
-                  ? 'border-l-4 border-l-teal-500/70 border-border'
-                  : 'border-border',
-              )}
+              className='flex items-center justify-between gap-3 px-3.5 py-2.5'
             >
-              <span className='text-[10px] sm:text-[11px] text-muted-foreground font-medium uppercase tracking-wider whitespace-normal break-words leading-tight min-h-[2.2em] flex items-start w-full'>
-                {m.label}
-              </span>
+              <div className='flex items-center gap-2'>
+                <span
+                  className='h-2.5 w-2.5 rounded-full shrink-0'
+                  style={{ backgroundColor: m.color }}
+                />
+                <span className='text-sm font-medium text-muted-foreground'>
+                  {m.label}
+                </span>
+              </div>
               {m.value != null ? (
-                <div className='flex items-center'>
-                  {m.isRealRate ? (
-                    <span
-                      className={cn(
-                        'text-lg sm:text-xl font-mono font-semibold tabular-nums',
-                        m.value >= 0
-                          ? 'text-teal-600 dark:text-teal-400'
-                          : 'text-rose-500',
-                      )}
-                    >
-                      {m.value >= 0 ? '+' : ''}
-                      {m.value.toFixed(2)}%
-                    </span>
-                  ) : (
-                    <span
-                      className='text-lg sm:text-xl font-mono font-semibold tabular-nums'
-                      style={{ color: m.color }}
-                    >
-                      {m.value.toFixed(2)}%
-                    </span>
-                  )}
-                </div>
+                <span className='text-sm font-semibold tabular-nums text-foreground'>
+                  {m.value.toFixed(2)}%
+                </span>
               ) : (
-                <div className='flex flex-col'>
-                  <span className='text-lg sm:text-xl font-mono text-muted-foreground/30'>
-                    —
-                  </span>
-                  <span className='text-[9px] text-muted-foreground/50 italic font-medium -mt-1 uppercase'>
-                    No Data
-                  </span>
-                </div>
+                <span className='text-sm tabular-nums text-muted-foreground/40'>
+                  —
+                </span>
               )}
             </div>
           ))}
         </div>
       </div>
 
-      {/* ─── MARKET BENCHMARKS ─── */}
-      <div>
+      {/* ─── YOUR PORTFOLIO ─── */}
+      <div className='max-w-[540px]'>
         <SectionHeader
-          icon={Landmark}
-          label='Market Benchmarks'
+          icon={Wallet}
+          label='Your Portfolio'
           colorClass='text-muted-foreground'
         />
-        <div className='grid grid-cols-2 gap-2 sm:flex sm:flex-wrap'>
-          {marketMetrics.map((m) => (
-            <div
-              key={m.label}
-              className='flex flex-col items-start gap-1 rounded-lg border border-border bg-card p-3 transition-colors hover:bg-muted/30 sm:w-fit sm:min-w-[160px]'
-            >
-              <div className='flex items-start gap-2 w-full sm:w-auto'>
-                <span
-                  className='h-2.5 w-2.5 rounded-full flex-shrink-0 mt-1'
-                  style={{ backgroundColor: m.color }}
-                />
-                <span className='text-[10px] sm:text-[11px] text-muted-foreground font-medium uppercase tracking-wider whitespace-normal break-words sm:whitespace-nowrap leading-tight min-h-[2.2em] sm:min-h-0 flex items-start'>
-                  {m.label}
-                </span>
-              </div>
-              {m.value != null ? (
-                <span
-                  className='text-lg sm:text-xl font-mono font-semibold tabular-nums'
-                  style={{ color: m.color }}
-                >
-                  {m.value.toFixed(2)}%
-                </span>
-              ) : (
-                <div className='flex flex-col'>
-                  <span className='text-lg sm:text-xl font-mono text-muted-foreground/30'>
-                    —
-                  </span>
-                  <span className='text-[9px] text-muted-foreground/50 italic font-medium -mt-1 uppercase'>
-                    No Data
+        <div className=' md:ml-20 rounded-lg border border-border bg-card overflow-hidden'>
+          <div className='hidden sm:grid grid-cols-[1fr_auto_auto] items-center gap-4 bg-muted/30 px-3.5 py-2 border-b border-border text-[11px] font-medium uppercase tracking-wider text-muted-foreground'>
+            <span>Instrument</span>
+            <span className='w-[76px] text-right'>Avg. Yield</span>
+            <span className='w-[76px] text-right'>Real Rate</span>
+          </div>
+          <div className='divide-y divide-border/60'>
+            {portfolioRows.map((row) => (
+              <div
+                key={row.label}
+                className='flex flex-col gap-2 sm:grid sm:grid-cols-[1fr_auto_auto] sm:items-center sm:gap-4 px-3.5 py-2.5'
+              >
+                <div className='flex items-center gap-2 min-w-0'>
+                  <span
+                    className='h-2.5 w-2.5 rounded-full shrink-0'
+                    style={{ backgroundColor: row.color }}
+                  />
+                  <span className='text-sm font-medium text-foreground'>
+                    {row.label}
                   </span>
                 </div>
-              )}
-            </div>
-          ))}
+
+                <div className='grid grid-cols-2 gap-3 pl-4.5 sm:contents'>
+                  <div className='flex items-baseline justify-between gap-2 sm:block sm:w-[76px] sm:text-right'>
+                    <span className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground sm:hidden'>
+                      Avg. Yield
+                    </span>
+                    {row.nominal != null ? (
+                      <span className='text-sm font-semibold tabular-nums text-foreground'>
+                        {row.nominal.toFixed(2)}%
+                      </span>
+                    ) : (
+                      <span className='text-sm tabular-nums text-muted-foreground/40'>
+                        —
+                      </span>
+                    )}
+                  </div>
+
+                  <div className='flex items-baseline justify-between gap-2 sm:block sm:w-[76px] sm:text-right'>
+                    <span className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground sm:hidden'>
+                      Real Rate
+                    </span>
+                    {row.realRate != null ? (
+                      <span
+                        className={cn(
+                          'text-sm font-semibold tabular-nums',
+                          row.realRate >= 0
+                            ? 'text-teal-600 dark:text-teal-400'
+                            : 'text-rose-500',
+                        )}
+                      >
+                        {row.realRate >= 0 ? '+' : ''}
+                        {row.realRate.toFixed(2)}%
+                      </span>
+                    ) : (
+                      <span className='text-sm tabular-nums text-muted-foreground/40'>
+                        —
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
