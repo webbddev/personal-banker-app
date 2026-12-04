@@ -75,18 +75,18 @@ interface AIChatBoxProps {
 
 // Define available llm models using LobeHub Icon components
 const models = [
-  {
-    name: 'Gemini Flash 3',
-    shortName: 'Gemini Flash',
-    value: 'google/gemini-3-flash',
-    Icon: Gemini.Color,
-  },
-  {
-    name: 'Grok 4.1 Fast',
-    shortName: 'Grok 4.1',
-    value: 'xai/grok-4.1-fast-non-reasoning',
-    Icon: Grok,
-  },
+  // {
+  //   name: 'Gemini Flash',
+  //   shortName: 'Gemini Flash',
+  //   value: 'google/gemini-3-flash',
+  //   Icon: Gemini.Color,
+  // },
+  // {
+  //   name: 'Grok 4.1 Fast',
+  //   shortName: 'Grok 4.1',
+  //   value: 'xai/grok-4.1-fast-non-reasoning',
+  //   Icon: Grok,
+  // },
   {
     name: 'Perplexity Sonar',
     shortName: 'Perplexity',
@@ -100,17 +100,23 @@ const models = [
     Icon: OpenAI,
   },
   {
+    name: 'GPT 5 Mini Fast',
+    shortName: 'GPT 5 Mini Fast',
+    value: 'openai/gpt-5-mini-fast',
+    Icon: OpenAI,
+  },
+  {
     name: 'Deepseek R1',
     shortName: 'Deepseek R1',
     value: 'deepseek/deepseek-r1',
     Icon: DeepSeek.Color,
   },
-  {
-    name: 'Deepseek V3.2',
-    shortName: 'Deepseek V3.2',
-    value: 'deepseek/deepseek-v3.2',
-    Icon: DeepSeek.Color,
-  },
+  // {
+  //   name: 'Deepseek V3.2',
+  //   shortName: 'Deepseek V3.2',
+  //   value: 'deepseek/deepseek-v3.2',
+  //   Icon: DeepSeek.Color,
+  // },
 ];
 
 export function AIChatBox({ onClose }: AIChatBoxProps) {
@@ -313,6 +319,15 @@ export function AIChatBox({ onClose }: AIChatBoxProps) {
                 </div>
               ))}
               {status === 'submitted' || (status === 'streaming' && <Loader />)}
+              {error && (
+                <div className='border-destructive/40 bg-destructive/10 text-destructive mx-auto mt-2 w-full max-w-4xl rounded-lg border p-3'>
+                  <p className='text-sm font-medium'>Something went wrong.</p>
+                  <p className='mt-1 text-xs break-words opacity-90'>
+                    {error.message ||
+                      'The assistant could not respond. Please try again.'}
+                  </p>
+                </div>
+              )}
             </ConversationContent>
             <ConversationScrollButton />
           </Conversation>
