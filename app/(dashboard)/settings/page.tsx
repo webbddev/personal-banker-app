@@ -7,14 +7,14 @@ export default function SettingsPage() {
   return (
     <SidebarInset className='w-full'>
       <SiteHeader title='Settings' />
-      <div className='flex flex-1 flex-col w-full min-h-[101vh]'>
-        <div className='p-8 max-w-4xl mx-auto w-full'>
-          <div className='mb-8'>
-            <h1 className='text-3xl font-bold mb-2 flex items-center gap-3'>
-              <Settings className='h-8 w-8' />
+      <div className='flex flex-1 flex-col w-full'>
+        <div className='py-6 px-4 lg:px-8 max-w-4xl mx-auto w-full space-y-6'>
+          <div>
+            <h1 className='text-lg font-semibold tracking-tight flex items-center gap-2'>
+              <Settings className='h-5 w-5 text-muted-foreground' />
               Settings
             </h1>
-            <p className='text-muted-foreground'>
+            <p className='text-sm text-muted-foreground mt-1'>
               Manage your account preferences and notification channels.
             </p>
           </div>

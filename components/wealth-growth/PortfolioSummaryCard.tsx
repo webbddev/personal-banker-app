@@ -1,12 +1,13 @@
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { 
-  TrendingUp, 
-  Briefcase, 
-  ArrowRightLeft,
-  Coins
-} from 'lucide-react';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Briefcase } from 'lucide-react';
 import { 
   formatAmount, 
   convertCurrency, 
@@ -53,90 +54,121 @@ export function PortfolioSummaryCard({
     .map(([code, amount]) => ({ code: code as SupportedCurrencyCode, amount }));
 
   return (
-    <Card className="h-full border-primary/20 shadow-md bg-gradient-to-br from-card to-muted/30 transition-all hover:shadow-lg">
-      <CardHeader className="pb-2">
-        <CardTitle className="text-md flex items-center gap-2">
-          <Briefcase className="w-4 h-4 text-primary" />
-          Current Portfolio
+    <Card className='h-full border border-border bg-card shadow-none rounded-lg'>
+      <CardHeader>
+        <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
+          <span>Current Portfolio</span>
+          <Briefcase className='h-5 w-5 text-muted-foreground' />
         </CardTitle>
+        <CardDescription>
+          Baseline earnings and invested capital
+        </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-6 pt-2">
+      <CardContent className='space-y-6'>
         {/* Monthly Revenue Section */}
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex flex-col">
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">Monthly Revenue</span>
-              <span className="text-xl font-bold text-green-600">
-                {formatAmount(monthlyRevenueMDL, 'MDL')}
-              </span>
-            </div>
-            <TrendingUp className="w-8 h-8 opacity-10 text-green-600" />
-          </div>
-          
-          <div className="pt-1 space-y-1">
-            {activeReturns.map((ret) => (
-              <div key={ret.code} className="flex justify-between items-center text-xs">
-                <span className="text-muted-foreground">Returns in {ret.code}</span>
-                <span className="text-green-600/80 font-medium">
-                  + {formatAmount(ret.amount, ret.code)}
-                </span>
-              </div>
-            ))}
-          </div>
-          
-          <div className="pt-2 border-t border-border/50">
-            <span className="text-[9px] uppercase tracking-tighter text-muted-foreground flex items-center gap-1 mb-2">
-              <ArrowRightLeft className="w-2.5 h-2.5" />
+        <div>
+          <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-1'>
+            Monthly Revenue (MDL Equivalent)
+          </p>
+          <p className='text-2xl lg:text-3xl font-semibold tracking-tight tabular-nums text-foreground'>
+            {formatAmount(monthlyRevenueMDL, 'MDL')}
+          </p>
+
+          <div className='mt-4 pt-3 border-t border-border/60'>
+            <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-1.5'>
               Equivalents
-            </span>
-            <div className="grid grid-cols-1 gap-1">
+            </p>
+            <div className='flex flex-wrap gap-x-3 gap-y-1'>
               {revenueEquivalents.map((eq) => (
-                <div key={eq.code} className="flex justify-between items-center text-xs">
-                  <span className="text-muted-foreground">{eq.code}</span>
-                  <span className="font-medium">{formatAmount(eq.value, eq.code)}</span>
-                </div>
+                <span
+                  key={eq.code}
+                  className='text-[11px] tabular-nums text-muted-foreground'
+                  title={`${eq.code} Equivalent`}
+                >
+                  <span className='opacity-70 mr-1'>{eq.code}</span>
+                  <span className='font-medium text-foreground/80'>
+                    {formatAmount(eq.value, eq.code)}
+                  </span>
+                </span>
               ))}
             </div>
           </div>
+
+          {activeReturns.length > 0 && (
+            <div className='mt-4 pt-3 border-t border-border/60 flex items-start justify-between gap-3'>
+              <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground pt-0.5'>
+                Returns by Currency
+              </p>
+              <div className='flex flex-col items-end gap-1 shrink-0'>
+                {activeReturns.map((ret) => (
+                  <div
+                    key={ret.code}
+                    className='flex items-baseline justify-end gap-2.5 tabular-nums'
+                  >
+                    <span className='text-[10px] font-medium uppercase tracking-wider text-muted-foreground'>
+                      {ret.code}
+                    </span>
+                    <span className='min-w-[88px] text-right text-sm font-semibold tracking-tight text-teal-600 dark:text-teal-400'>
+                      +{formatAmount(ret.amount, ret.code)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Investment Totals Section */}
-        <div className="space-y-3 pt-2">
-          <div className="flex items-center justify-between">
-            <div className="flex flex-col">
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">Total Investments</span>
-              <span className="text-xl font-bold text-primary">
-                {formatAmount(totalCapitalMDL, 'MDL')}
-              </span>
-            </div>
-            <Coins className="w-8 h-8 opacity-10 text-primary" />
-          </div>
+        <div className='pt-5 border-t border-border'>
+          <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-1'>
+            Total Investments (MDL Equivalent)
+          </p>
+          <p className='text-2xl lg:text-3xl font-semibold tracking-tight tabular-nums text-foreground'>
+            {formatAmount(totalCapitalMDL, 'MDL')}
+          </p>
 
-          <div className="pt-1 space-y-1">
-            {activeCapital.map((cap) => (
-              <div key={cap.code} className="flex justify-between items-center text-xs">
-                <span className="text-muted-foreground">Total in {cap.code}</span>
-                <span className="text-primary/80 font-medium">
-                  {formatAmount(cap.amount, cap.code)}
-                </span>
-              </div>
-            ))}
-          </div>
-          
-          <div className="pt-2 border-t border-border/50">
-            <span className="text-[9px] uppercase tracking-tighter text-muted-foreground flex items-center gap-1 mb-2">
-              <ArrowRightLeft className="w-2.5 h-2.5" />
+          <div className='mt-4 pt-3 border-t border-border/60'>
+            <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-1.5'>
               Equivalents
-            </span>
-            <div className="grid grid-cols-1 gap-1">
+            </p>
+            <div className='flex flex-wrap gap-x-3 gap-y-1'>
               {capitalEquivalents.map((eq) => (
-                <div key={eq.code} className="flex justify-between items-center text-xs">
-                  <span className="text-muted-foreground">{eq.code}</span>
-                  <span className="font-medium">{formatAmount(eq.value, eq.code)}</span>
-                </div>
+                <span
+                  key={eq.code}
+                  className='text-[11px] tabular-nums text-muted-foreground'
+                  title={`${eq.code} Equivalent`}
+                >
+                  <span className='opacity-70 mr-1'>{eq.code}</span>
+                  <span className='font-medium text-foreground/80'>
+                    {formatAmount(eq.value, eq.code)}
+                  </span>
+                </span>
               ))}
             </div>
           </div>
+
+          {activeCapital.length > 0 && (
+            <div className='mt-4 pt-3 border-t border-border/60 flex items-start justify-between gap-3'>
+              <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground pt-0.5'>
+                Invested by Currency
+              </p>
+              <div className='flex flex-col items-end gap-1 shrink-0'>
+                {activeCapital.map((cap) => (
+                  <div
+                    key={cap.code}
+                    className='flex items-baseline justify-end gap-2.5 tabular-nums'
+                  >
+                    <span className='text-[10px] font-medium uppercase tracking-wider text-muted-foreground'>
+                      {cap.code}
+                    </span>
+                    <span className='min-w-[88px] text-right text-sm font-semibold tracking-tight text-foreground'>
+                      {formatAmount(cap.amount, cap.code)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>

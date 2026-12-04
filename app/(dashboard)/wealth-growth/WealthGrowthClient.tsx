@@ -74,7 +74,7 @@ export default function WealthGrowthClient({
   return (
     <SidebarInset className='w-full'>
       <SiteHeader title='Wealth Growth Simulator' />
-      <div className='flex flex-1 flex-col p-4 lg:p-6 space-y-6'>
+      <div className='flex flex-1 flex-col py-6 px-4 lg:px-8 w-full max-w-[1680px] mx-auto space-y-6'>
         {/* Top Section: Portfolio Summary & Parameters Side-by-Side on MD+ screens */}
         <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
           <PortfolioSummaryCard
@@ -100,39 +100,36 @@ export default function WealthGrowthClient({
         {/* Main Visuals Section */}
         <div className='space-y-6'>
           <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
-            <div className='p-6 bg-card rounded-xl border shadow-sm relative overflow-hidden'>
-              <Wallet className='absolute right-[-10px] top-[-10px] w-16 h-16 opacity-5 text-primary' />
-              <div className='flex items-center gap-2 mb-1'>
-                <Wallet className='w-4 h-4 text-primary' />
-                <p className='text-sm text-muted-foreground'>
+            <div className='p-5 bg-card rounded-lg border border-border'>
+              <div className='flex items-center justify-between mb-2'>
+                <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground'>
                   Projected Total (Nominal)
                 </p>
+                <Wallet className='w-4 h-4 text-muted-foreground' />
               </div>
-              <p className='text-2xl font-bold'>
+              <p className='text-2xl font-semibold tracking-tight tabular-nums text-foreground'>
                 {formatValue(finalPoint.nominalTotal)}
               </p>
             </div>
-            <div className='p-6 bg-card rounded-xl border shadow-sm relative overflow-hidden'>
-              <PiggyBank className='absolute right-[-10px] top-[-10px] w-16 h-16 opacity-5 text-primary' />
-              <div className='flex items-center gap-2 mb-1'>
-                <PiggyBank className='w-4 h-4 text-primary' />
-                <p className='text-sm text-muted-foreground'>
+            <div className='p-5 bg-card rounded-lg border border-border'>
+              <div className='flex items-center justify-between mb-2'>
+                <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground'>
                   Adjusted for Inflation
                 </p>
+                <PiggyBank className='w-4 h-4 text-muted-foreground' />
               </div>
-              <p className='text-2xl font-bold text-primary'>
+              <p className='text-2xl font-semibold tracking-tight tabular-nums text-foreground'>
                 {formatValue(finalPoint.realTotal)}
               </p>
             </div>
-            <div className='p-6 bg-card rounded-xl border shadow-sm relative overflow-hidden'>
-              <TrendingUp className='absolute right-[-10px] top-[-10px] w-16 h-16 opacity-5 text-green-600' />
-              <div className='flex items-center gap-2 mb-1'>
-                <TrendingUp className='w-4 h-4 text-green-600' />
-                <p className='text-sm text-muted-foreground'>
+            <div className='p-5 bg-card rounded-lg border border-border'>
+              <div className='flex items-center justify-between mb-2'>
+                <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground'>
                   Final Monthly Passive Income
                 </p>
+                <TrendingUp className='w-4 h-4 text-teal-600 dark:text-teal-400' />
               </div>
-              <p className='text-2xl font-bold text-green-600'>
+              <p className='text-2xl font-semibold tracking-tight tabular-nums text-teal-600 dark:text-teal-400'>
                 {formatValue(finalPoint.passiveIncome)}
               </p>
             </div>

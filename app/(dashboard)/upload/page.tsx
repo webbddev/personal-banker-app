@@ -215,18 +215,19 @@ export default function UploadPage() {
   return (
     <SidebarInset className='w-full'>
       <SiteHeader title='Documents' />
-      <div className='flex flex-1 flex-col w-full min-h-[101vh]'>
+      <div className='flex flex-1 flex-col w-full'>
         <div className='flex flex-1 flex-col gap-2 w-full'>
           {/* Constrained width container for better large screen experience */}
-          <div className='w-full max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-6 space-y-6'>
+          <div className='w-full max-w-[1400px] mx-auto px-4 lg:px-8 py-6 space-y-6'>
             {/* Header Stats */}
             <div className='flex items-center justify-between'>
               <div>
-                <h2 className='text-2xl font-semibold tracking-tight'>
+                <h2 className='text-lg font-semibold tracking-tight'>
                   File Storage
                 </h2>
-                <p className='text-sm text-muted-foreground mt-1'>
-                  {completedFiles.length} {completedFiles.length === 1 ? 'file' : 'files'} stored
+                <p className='text-xs text-muted-foreground mt-0.5 tabular-nums'>
+                  {completedFiles.length}{' '}
+                  {completedFiles.length === 1 ? 'file' : 'files'} stored
                 </p>
               </div>
               <Button onClick={openFileDialog} size='sm'>
@@ -235,13 +236,13 @@ export default function UploadPage() {
               </Button>
             </div>
 
-            {/* Dropzone - Modern card style */}
+            {/* Dropzone - Hairline card style */}
             <div
               className={cn(
-                'relative rounded-xl border-2 border-dashed p-16 text-center transition-all cursor-pointer group',
-                'hover:border-primary/50 hover:bg-accent/5',
+                'relative rounded-lg border border-dashed p-12 text-center transition-colors cursor-pointer group bg-card',
+                'hover:border-foreground/30 hover:bg-muted/20',
                 isDragging
-                  ? 'border-primary bg-primary/5 scale-[0.99]'
+                  ? 'border-teal-500 bg-teal-500/5'
                   : 'border-border'
               )}
               onDragEnter={handleDragEnter}
@@ -251,21 +252,21 @@ export default function UploadPage() {
               onClick={openFileDialog}
             >
               <input {...getInputProps()} className='hidden' />
-              <div className='flex flex-col items-center gap-4'>
-                <div className='p-4 rounded-full bg-primary/10 group-hover:bg-primary/15 transition-colors'>
-                  <CloudUpload className='h-8 w-8 text-primary' />
+              <div className='flex flex-col items-center gap-3'>
+                <div className='p-3.5 rounded-full border border-border bg-muted/30 group-hover:bg-muted/50 transition-colors'>
+                  <CloudUpload className='h-6 w-6 text-muted-foreground' />
                 </div>
-                <div className='space-y-2'>
-                  <p className='text-base font-medium'>
+                <div className='space-y-1'>
+                  <p className='text-sm font-medium text-foreground'>
                     Drag and drop files here
                   </p>
-                  <p className='text-sm text-muted-foreground'>
+                  <p className='text-xs text-muted-foreground'>
                     or click to browse your computer
                   </p>
                 </div>
-                <div className='flex items-center gap-4 text-xs text-muted-foreground'>
+                <div className='flex items-center gap-3 text-[11px] uppercase tracking-wider text-muted-foreground'>
                   <span>PDF, Images, Archives</span>
-                  <span>•</span>
+                  <span>·</span>
                   <span>Max 50MB</span>
                 </div>
               </div>
@@ -273,15 +274,15 @@ export default function UploadPage() {
 
             {/* Active Uploads */}
             {uploadingFiles.length > 0 && (
-              <div className='space-y-3'>
-                <h3 className='text-sm font-medium text-muted-foreground'>
+              <div className='space-y-2.5'>
+                <h3 className='text-xs font-medium uppercase tracking-wider text-muted-foreground'>
                   Uploading ({uploadingFiles.length})
                 </h3>
                 <div className='space-y-2'>
                   {uploadingFiles.map((file) => (
                     <div
                       key={file.id}
-                      className='flex items-center gap-4 p-4 rounded-lg border bg-card'
+                      className='flex items-center gap-4 p-4 rounded-lg border border-border bg-card'
                     >
                       <div className='flex-shrink-0'>
                         {getIcon(file.file.type)}
@@ -291,13 +292,13 @@ export default function UploadPage() {
                           <p className='text-sm font-medium truncate'>
                             {file.file.name}
                           </p>
-                          <span className='text-xs text-muted-foreground ml-2'>
+                          <span className='text-xs text-muted-foreground tabular-nums ml-2'>
                             {Math.round(file.progress)}%
                           </span>
                         </div>
                         <div className='h-1.5 bg-secondary rounded-full overflow-hidden'>
                           <div
-                            className='h-full bg-primary transition-all duration-300 ease-out'
+                            className='h-full bg-teal-600 dark:bg-teal-400 transition-all duration-300 ease-out'
                             style={{ width: `${file.progress}%` }}
                           />
                         </div>
@@ -310,45 +311,54 @@ export default function UploadPage() {
 
             {/* Files Table */}
             {isSyncing ? (
-              <div className='flex items-center justify-center py-16'>
+              <div className='flex items-center justify-center py-14 rounded-lg border border-border bg-card'>
                 <div className='flex flex-col items-center gap-3'>
-                  <div className='h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent' />
+                  <div className='h-7 w-7 animate-spin rounded-full border-2 border-teal-600 dark:border-teal-400 border-t-transparent' />
                   <p className='text-sm text-muted-foreground'>
                     Loading your files...
                   </p>
                 </div>
               </div>
             ) : completedFiles.length === 0 ? (
-              <div className='flex flex-col items-center justify-center py-16 text-center'>
-                <div className='p-4 rounded-full bg-muted mb-4'>
-                  <FolderOpen className='h-8 w-8 text-muted-foreground' />
+              <div className='flex flex-col items-center justify-center py-14 text-center rounded-lg border border-dashed border-border bg-card/50'>
+                <div className='p-3.5 rounded-full border border-border bg-muted/30 mb-3'>
+                  <FolderOpen className='h-6 w-6 text-muted-foreground' />
                 </div>
-                <h3 className='text-lg font-medium mb-1'>No files yet</h3>
+                <h3 className='text-base font-medium mb-1'>No files yet</h3>
                 <p className='text-sm text-muted-foreground max-w-sm'>
                   Upload your first file by dragging and dropping or clicking the upload button
                 </p>
               </div>
             ) : (
-              <div className='space-y-3'>
-                <h3 className='text-sm font-medium text-muted-foreground'>
+              <div className='space-y-2.5'>
+                <h3 className='text-xs font-medium uppercase tracking-wider text-muted-foreground tabular-nums'>
                   All Files ({completedFiles.length})
                 </h3>
-                <div className='border rounded-lg overflow-hidden bg-card'>
+                <div className='rounded-lg border border-border bg-card overflow-hidden'>
                   <Table>
-                    <TableHeader>
-                      <TableRow className='hover:bg-transparent'>
-                        <TableHead className='w-[50%]'>Name</TableHead>
-                        <TableHead className='w-[15%]'>Size</TableHead>
-                        <TableHead className='w-[20%]'>Status</TableHead>
-                        <TableHead className='w-[15%] text-right'>
+                    <TableHeader className='bg-muted/30'>
+                      <TableRow className='border-b border-border hover:bg-transparent'>
+                        <TableHead className='w-[50%] h-8 px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground'>
+                          Name
+                        </TableHead>
+                        <TableHead className='w-[15%] h-8 px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground'>
+                          Size
+                        </TableHead>
+                        <TableHead className='w-[20%] h-8 px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground'>
+                          Status
+                        </TableHead>
+                        <TableHead className='w-[15%] h-8 px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground text-right'>
                           Actions
                         </TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {completedFiles.map((file) => (
-                        <TableRow key={file.id} className='group'>
-                          <TableCell>
+                        <TableRow
+                          key={file.id}
+                          className='group border-b border-border/60 hover:bg-muted/40 transition-colors'
+                        >
+                          <TableCell className='px-3 py-2 text-sm'>
                             <div className='flex items-center gap-3'>
                               {getIcon(file.file.type)}
                               <span className='font-medium truncate max-w-md'>
@@ -356,14 +366,14 @@ export default function UploadPage() {
                               </span>
                             </div>
                           </TableCell>
-                          <TableCell className='text-sm text-muted-foreground'>
+                          <TableCell className='px-3 py-2 text-sm tabular-nums text-muted-foreground'>
                             {formatBytes(file.file.size)}
                           </TableCell>
-                          <TableCell>
+                          <TableCell className='px-3 py-2'>
                             {file.status === 'completed' ? (
                               <Badge
                                 variant='secondary'
-                                className='bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 border-0'
+                                className='bg-teal-500/10 text-teal-700 dark:text-teal-300 hover:bg-teal-500/15 border-0 font-medium'
                               >
                                 Uploaded
                               </Badge>
@@ -375,7 +385,7 @@ export default function UploadPage() {
                               </Badge>
                             )}
                           </TableCell>
-                          <TableCell className='text-right'>
+                          <TableCell className='px-3 py-2 text-right'>
                             <div className='flex justify-end gap-1'>
                               {file.preview && (
                                 <Button

@@ -87,12 +87,12 @@ export function SimulatorSidebar({
   };
 
   return (
-    <Card className='h-full border-primary/20 shadow-md transition-all duration-300 hover:shadow-lg'>
+    <Card className='h-full border border-border bg-card shadow-none rounded-lg'>
       <CardHeader className='pb-4'>
-        <CardTitle className='flex items-center justify-between'>
+        <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
           <div className='flex items-center gap-2'>
-            <Settings2 className='w-5 h-5 text-primary' />
-            <span className='text-lg'>Simulator</span>
+            <Settings2 className='w-5 h-5 text-muted-foreground' />
+            <span>Simulator</span>
           </div>
           <Tabs
             value={displayCurrency}
@@ -209,15 +209,15 @@ export function SimulatorSidebar({
             <div className='space-y-2'>
               <Label
                 htmlFor='monthlyExpenses'
-                className='flex items-center gap-2 text-rose-500/80'
+                className='flex items-center gap-2 text-muted-foreground'
               >
-                <TrendingUp className='w-3.5 h-3.5 rotate-180' />
+                <TrendingUp className='w-3.5 h-3.5 rotate-180 text-rose-500' />
                 Monthly Expenses
               </Label>
               <Input
                 id='monthlyExpenses'
                 type='number'
-                className='focus-visible:ring-rose-200'
+                className='focus-visible:ring-ring'
                 value={toDisplay(params.monthlyExpenses)}
                 onChange={(e) =>
                   handleChange(
@@ -233,12 +233,12 @@ export function SimulatorSidebar({
               <div className='flex justify-between items-center'>
                 <Label
                   htmlFor='incomeGrowthRate'
-                  className='flex items-center gap-2 text-green-600/80'
+                  className='flex items-center gap-2'
                 >
-                  <TrendingUp className='w-3.5 h-3.5' />
+                  <TrendingUp className='w-3.5 h-3.5 text-teal-600 dark:text-teal-400' />
                   Annual Income Growth
                 </Label>
-                <span className='text-xs font-bold px-2 py-0.5 bg-green-100 text-green-600 rounded-full'>
+                <span className='text-xs font-semibold tabular-nums text-teal-600 dark:text-teal-400'>
                   {params.incomeGrowthRate}%
                 </span>
               </div>
@@ -249,7 +249,7 @@ export function SimulatorSidebar({
                   min='0'
                   max='15'
                   step='0.5'
-                  className='w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-green-500'
+                  className='w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-teal-600 dark:accent-teal-400'
                   value={params.incomeGrowthRate}
                   onChange={(e) =>
                     setParams({
@@ -261,7 +261,7 @@ export function SimulatorSidebar({
               </div>
             </div>
 
-            <div className='h-px bg-border my-2' />
+            <div className='h-px bg-border/60 my-2' />
 
             {/* Annual Return Rate */}
             <div className='space-y-3'>
@@ -273,7 +273,7 @@ export function SimulatorSidebar({
                   <Percent className='w-3.5 h-3.5 text-muted-foreground' />
                   Yearly Return
                 </Label>
-                <span className='text-xs font-bold px-2 py-0.5 bg-primary/10 text-primary rounded-full'>
+                <span className='text-xs font-semibold tabular-nums text-teal-600 dark:text-teal-400'>
                   {params.annualReturnRate}%
                 </span>
               </div>
@@ -284,7 +284,7 @@ export function SimulatorSidebar({
                   min='0'
                   max='30'
                   step='0.1'
-                  className='w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary'
+                  className='w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-teal-600 dark:accent-teal-400'
                   value={params.annualReturnRate}
                   onChange={(e) =>
                     setParams({
@@ -300,10 +300,10 @@ export function SimulatorSidebar({
             <div className='space-y-3'>
               <div className='flex justify-between items-center'>
                 <Label htmlFor='taxRate' className='flex items-center gap-2'>
-                  <Percent className='w-3.5 h-3.5 text-red-500' />
+                  <Percent className='w-3.5 h-3.5 text-rose-500' />
                   Tax on Returns
                 </Label>
-                <span className='text-xs font-bold px-2 py-0.5 bg-red-100 text-red-600 rounded-full'>
+                <span className='text-xs font-semibold tabular-nums text-rose-500'>
                   {params.taxRate}%
                 </span>
               </div>
@@ -314,7 +314,7 @@ export function SimulatorSidebar({
                   min='0'
                   max='40'
                   step='1'
-                  className='w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-red-500'
+                  className='w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-rose-500'
                   value={params.taxRate}
                   onChange={(e) =>
                     setParams({
@@ -336,7 +336,7 @@ export function SimulatorSidebar({
                   <ArrowRight className='w-3.5 h-3.5 text-muted-foreground' />
                   Inflation
                 </Label>
-                <span className='text-xs font-bold px-2 py-0.5 bg-orange-100 text-orange-600 rounded-full'>
+                <span className='text-xs font-semibold tabular-nums text-foreground'>
                   {params.inflationRate}%
                 </span>
               </div>
@@ -347,7 +347,7 @@ export function SimulatorSidebar({
                   min='0'
                   max='20'
                   step='0.1'
-                  className='w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-orange-500'
+                  className='w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-foreground'
                   value={params.inflationRate}
                   onChange={(e) =>
                     setParams({
@@ -366,7 +366,7 @@ export function SimulatorSidebar({
                   <Calendar className='w-3.5 h-3.5 text-muted-foreground' />
                   Horizon
                 </Label>
-                <span className='text-xs font-bold px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full'>
+                <span className='text-xs font-semibold tabular-nums text-foreground'>
                   {params.years} Yrs
                 </span>
               </div>
@@ -377,7 +377,7 @@ export function SimulatorSidebar({
                   min='1'
                   max='50'
                   step='1'
-                  className='w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-blue-500'
+                  className='w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-foreground'
                   value={params.years}
                   onChange={(e) =>
                     setParams({ ...params, years: parseInt(e.target.value) })

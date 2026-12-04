@@ -97,7 +97,7 @@ export function TelegramSettings() {
 
   if (loading) {
     return (
-      <Card>
+      <Card className='border border-border bg-card shadow-none rounded-lg'>
         <CardContent className='flex items-center justify-center py-10'>
           <Loader2 className='h-6 w-6 animate-spin text-muted-foreground' />
         </CardContent>
@@ -106,11 +106,11 @@ export function TelegramSettings() {
   }
 
   return (
-    <Card>
+    <Card className='border border-border bg-card shadow-none rounded-lg'>
       <CardHeader>
-        <CardTitle className='flex items-center gap-2'>
-          <Send className='h-5 w-5 text-blue-500' />
-          Telegram Notifications
+        <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
+          <span>Telegram Notifications</span>
+          <Send className='h-5 w-5 text-muted-foreground' />
         </CardTitle>
         <CardDescription>
           Link your Telegram account to receive investment reminders directly on
@@ -119,12 +119,10 @@ export function TelegramSettings() {
       </CardHeader>
       <CardContent className='space-y-4'>
         {/* Status indicator */}
-        <div className='flex items-center gap-3 rounded-lg border p-4'>
+        <div className='flex items-center gap-3 rounded-lg border border-border bg-card p-4'>
           <div
-            className={`h-3 w-3 rounded-full ${
-              linked
-                ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]'
-                : 'bg-zinc-400'
+            className={`h-2.5 w-2.5 rounded-full ${
+              linked ? 'bg-teal-500' : 'bg-muted-foreground/40'
             }`}
           />
           <div className='flex-1'>
@@ -138,7 +136,7 @@ export function TelegramSettings() {
             </p>
           </div>
           {linked && (
-            <CheckCircle2 className='h-5 w-5 text-emerald-500 shrink-0' />
+            <CheckCircle2 className='h-5 w-5 text-teal-600 dark:text-teal-400 shrink-0' />
           )}
         </div>
 
@@ -174,7 +172,7 @@ export function TelegramSettings() {
               </Button>
             ) : (
               <div className='space-y-3'>
-                <div className='rounded-lg border border-blue-500/20 bg-blue-500/5 p-4'>
+                <div className='rounded-lg border border-border bg-muted/30 p-4'>
                   <p className='mb-3 text-sm font-medium'>
                     Click the button below to open Telegram and link your
                     account:
@@ -197,7 +195,7 @@ export function TelegramSettings() {
                       className='shrink-0'
                     >
                       {copied ? (
-                        <Check className='h-4 w-4 text-emerald-500' />
+                        <Check className='h-4 w-4 text-teal-600 dark:text-teal-400' />
                       ) : (
                         <Copy className='h-4 w-4' />
                       )}
@@ -214,7 +212,7 @@ export function TelegramSettings() {
         )}
 
         {/* How it works */}
-        <div className='rounded-lg bg-muted/30 p-4'>
+        <div className='rounded-lg border border-border/60 bg-muted/20 p-4'>
           <p className='mb-2 text-sm font-medium'>How it works</p>
           <ol className='list-inside list-decimal space-y-1 text-xs text-muted-foreground'>
             <li>
