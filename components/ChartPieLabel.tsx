@@ -272,15 +272,6 @@ export function ChartPieLabel({ data }: { data: ConvertedTypeData[] }) {
                         </span>
                       </div>
                     ))}
-
-                  <div className='flex justify-between items-center text-sm'>
-                    <span className='text-muted-foreground'>
-                      MDL Equivalent
-                    </span>
-                    <span className='font-medium text-foreground'>
-                      {formatAmount(item.value, 'MDL')}
-                    </span>
-                  </div>
                 </div>
               </div>
             );

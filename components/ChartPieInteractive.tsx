@@ -297,13 +297,6 @@ export function ChartPieInteractive({
                     )}
                   </span>
                 </div>
-
-                <div className='flex justify-between items-center text-sm'>
-                  <span className='text-muted-foreground'>MDL Equiv.</span>
-                  <span className='font-medium'>
-                    {formatAmount(item.valueInMDL, 'MDL')}
-                  </span>
-                </div>
               </div>
             );
           })}

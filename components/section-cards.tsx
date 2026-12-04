@@ -508,7 +508,28 @@ export function SectionCards({
                     ...Object.keys(monthlyReturnsByType),
                   ]),
                 );
-                return allTypes.map((type, index) => {
+                const totalsByCurrency: CurrencyTotals = {
+                  MDL: 0,
+                  EUR: 0,
+                  GBP: 0,
+                  USD: 0,
+                };
+                allTypes.forEach((type) => {
+                  const investedTotals = totalInvestedByType[type];
+                  if (!investedTotals) return;
+                  (
+                    Object.keys(totalsByCurrency) as (keyof CurrencyTotals)[]
+                  ).forEach((currency) => {
+                    totalsByCurrency[currency] += investedTotals[currency] || 0;
+                  });
+                });
+                const totalCurrencies = Object.entries(totalsByCurrency).filter(
+                  ([, amount]) => amount > 0,
+                );
+
+                return (
+                  <>
+                    {allTypes.map((type, index) => {
                   const investedTotals = totalInvestedByType[type] || {
                     MDL: 0,
                     EUR: 0,
@@ -613,7 +634,31 @@ export function SectionCards({
                       </div>
                     </div>
                   );
-                });
+                    })}
+                    {totalCurrencies.length > 0 && (
+                      <div className='flex items-baseline justify-between gap-3 pt-3'>
+                        <span className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground'>
+                          Total Investments
+                        </span>
+                        <div className='flex flex-col items-end gap-1 tabular-nums'>
+                          {totalCurrencies.map(([currency, amount]) => (
+                            <div
+                              key={currency}
+                              className='flex items-baseline justify-end gap-2.5'
+                            >
+                              <span className='text-[10px] font-medium uppercase tracking-wider text-muted-foreground'>
+                                {currency}
+                              </span>
+                              <span className='min-w-[88px] text-right text-sm font-semibold tracking-tight text-foreground'>
+                                {formatAmount(amount, currency)}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                );
               })()}
             </div>
           ) : (
