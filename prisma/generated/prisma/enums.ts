@@ -28,7 +28,6 @@ export type ExpirationStatus = (typeof ExpirationStatus)[keyof typeof Expiration
 
 
 export const InvestmentType = {
-  deposit: 'deposit',
   bankDeposit: 'bankDeposit',
   governmentBond: 'governmentBond',
   corporateBond: 'corporateBond',

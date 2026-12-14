@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.5.0
- * Query Engine version: 280c870be64f457428992c43c1f6d557fab6e29e
+ * Prisma Client JS version: 7.10.1
+ * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.5.0",
-  engine: "280c870be64f457428992c43c1f6d557fab6e29e"
+  client: "7.10.1",
+  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8"
 }
 
 /**
@@ -156,6 +156,19 @@ export type Subset<T, U> = {
 };
 
 /**
+ * Resolved type of the argument passed to the `PrismaClient` constructor.
+ *
+ * When called without a narrower options type (the common case), this resolves
+ * to `PrismaClientOptions` directly, which produces a clear TypeScript error
+ * message (`not assignable to parameter of type 'PrismaClientOptions'`) when
+ * the argument is missing or incomplete. When the user supplies a narrower
+ * options type (e.g. via a literal), it falls back to `Subset` to keep
+ * filtering out unknown properties.
+ */
+export type PrismaClientConstructorArgs<Options extends PrismaClientOptions> =
+  [PrismaClientOptions] extends [Options] ? PrismaClientOptions : Subset<Options, PrismaClientOptions>;
+
+/**
  * SelectSubset
  * @desc From `T` pick properties that exist in `U`. Simple version of Intersection.
  * Additionally, it validates, if both select and include are present. If the case, it errors.
@@ -187,7 +200,7 @@ type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never };
 export type XOR<T, U> =
   T extends object ?
   U extends object ?
-    (Without<T, U> & U) | (Without<U, T> & T)
+    ((Without<T, U> & U) | (Without<U, T> & T)) & object
   : U : T
 
 
@@ -389,7 +402,11 @@ export const ModelName = {
   Investment: 'Investment',
   BnmBaseRate: 'BnmBaseRate',
   MarketIndicator: 'MarketIndicator',
-  BondAuction: 'BondAuction'
+  BondAuction: 'BondAuction',
+  MonthlySpending: 'MonthlySpending',
+  InflationAssumption: 'InflationAssumption',
+  MonthlyPortfolioSnapshot: 'MonthlyPortfolioSnapshot',
+  RealCapitalSettings: 'RealCapitalSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -405,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "document" | "investment" | "bnmBaseRate" | "marketIndicator" | "bondAuction"
+    modelProps: "user" | "document" | "investment" | "bnmBaseRate" | "marketIndicator" | "bondAuction" | "monthlySpending" | "inflationAssumption" | "monthlyPortfolioSnapshot" | "realCapitalSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -853,6 +870,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MonthlySpending: {
+      payload: Prisma.$MonthlySpendingPayload<ExtArgs>
+      fields: Prisma.MonthlySpendingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MonthlySpendingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlySpendingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MonthlySpendingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlySpendingPayload>
+        }
+        findFirst: {
+          args: Prisma.MonthlySpendingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlySpendingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MonthlySpendingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlySpendingPayload>
+        }
+        findMany: {
+          args: Prisma.MonthlySpendingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlySpendingPayload>[]
+        }
+        create: {
+          args: Prisma.MonthlySpendingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlySpendingPayload>
+        }
+        createMany: {
+          args: Prisma.MonthlySpendingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MonthlySpendingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlySpendingPayload>[]
+        }
+        delete: {
+          args: Prisma.MonthlySpendingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlySpendingPayload>
+        }
+        update: {
+          args: Prisma.MonthlySpendingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlySpendingPayload>
+        }
+        deleteMany: {
+          args: Prisma.MonthlySpendingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MonthlySpendingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MonthlySpendingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlySpendingPayload>[]
+        }
+        upsert: {
+          args: Prisma.MonthlySpendingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlySpendingPayload>
+        }
+        aggregate: {
+          args: Prisma.MonthlySpendingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMonthlySpending>
+        }
+        groupBy: {
+          args: Prisma.MonthlySpendingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonthlySpendingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MonthlySpendingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonthlySpendingCountAggregateOutputType> | number
+        }
+      }
+    }
+    InflationAssumption: {
+      payload: Prisma.$InflationAssumptionPayload<ExtArgs>
+      fields: Prisma.InflationAssumptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InflationAssumptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InflationAssumptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InflationAssumptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InflationAssumptionPayload>
+        }
+        findFirst: {
+          args: Prisma.InflationAssumptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InflationAssumptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InflationAssumptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InflationAssumptionPayload>
+        }
+        findMany: {
+          args: Prisma.InflationAssumptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InflationAssumptionPayload>[]
+        }
+        create: {
+          args: Prisma.InflationAssumptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InflationAssumptionPayload>
+        }
+        createMany: {
+          args: Prisma.InflationAssumptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InflationAssumptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InflationAssumptionPayload>[]
+        }
+        delete: {
+          args: Prisma.InflationAssumptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InflationAssumptionPayload>
+        }
+        update: {
+          args: Prisma.InflationAssumptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InflationAssumptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.InflationAssumptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InflationAssumptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InflationAssumptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InflationAssumptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.InflationAssumptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InflationAssumptionPayload>
+        }
+        aggregate: {
+          args: Prisma.InflationAssumptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInflationAssumption>
+        }
+        groupBy: {
+          args: Prisma.InflationAssumptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InflationAssumptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InflationAssumptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InflationAssumptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    MonthlyPortfolioSnapshot: {
+      payload: Prisma.$MonthlyPortfolioSnapshotPayload<ExtArgs>
+      fields: Prisma.MonthlyPortfolioSnapshotFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MonthlyPortfolioSnapshotFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyPortfolioSnapshotPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MonthlyPortfolioSnapshotFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyPortfolioSnapshotPayload>
+        }
+        findFirst: {
+          args: Prisma.MonthlyPortfolioSnapshotFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyPortfolioSnapshotPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MonthlyPortfolioSnapshotFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyPortfolioSnapshotPayload>
+        }
+        findMany: {
+          args: Prisma.MonthlyPortfolioSnapshotFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyPortfolioSnapshotPayload>[]
+        }
+        create: {
+          args: Prisma.MonthlyPortfolioSnapshotCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyPortfolioSnapshotPayload>
+        }
+        createMany: {
+          args: Prisma.MonthlyPortfolioSnapshotCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MonthlyPortfolioSnapshotCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyPortfolioSnapshotPayload>[]
+        }
+        delete: {
+          args: Prisma.MonthlyPortfolioSnapshotDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyPortfolioSnapshotPayload>
+        }
+        update: {
+          args: Prisma.MonthlyPortfolioSnapshotUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyPortfolioSnapshotPayload>
+        }
+        deleteMany: {
+          args: Prisma.MonthlyPortfolioSnapshotDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MonthlyPortfolioSnapshotUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MonthlyPortfolioSnapshotUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyPortfolioSnapshotPayload>[]
+        }
+        upsert: {
+          args: Prisma.MonthlyPortfolioSnapshotUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyPortfolioSnapshotPayload>
+        }
+        aggregate: {
+          args: Prisma.MonthlyPortfolioSnapshotAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMonthlyPortfolioSnapshot>
+        }
+        groupBy: {
+          args: Prisma.MonthlyPortfolioSnapshotGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonthlyPortfolioSnapshotGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MonthlyPortfolioSnapshotCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonthlyPortfolioSnapshotCountAggregateOutputType> | number
+        }
+      }
+    }
+    RealCapitalSettings: {
+      payload: Prisma.$RealCapitalSettingsPayload<ExtArgs>
+      fields: Prisma.RealCapitalSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RealCapitalSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RealCapitalSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.RealCapitalSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RealCapitalSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.RealCapitalSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.RealCapitalSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.RealCapitalSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RealCapitalSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.RealCapitalSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalSettingsPayload>
+        }
+        update: {
+          args: Prisma.RealCapitalSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.RealCapitalSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RealCapitalSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RealCapitalSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.RealCapitalSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.RealCapitalSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRealCapitalSettings>
+        }
+        groupBy: {
+          args: Prisma.RealCapitalSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RealCapitalSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RealCapitalSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RealCapitalSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -975,6 +1288,68 @@ export const BondAuctionScalarFieldEnum = {
 export type BondAuctionScalarFieldEnum = (typeof BondAuctionScalarFieldEnum)[keyof typeof BondAuctionScalarFieldEnum]
 
 
+export const MonthlySpendingScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  month: 'month',
+  spentTotalMDL: 'spentTotalMDL',
+  spentEssentialMDL: 'spentEssentialMDL',
+  spentDiscretionaryMDL: 'spentDiscretionaryMDL',
+  note: 'note',
+  inflationConfirmed: 'inflationConfirmed',
+  inflationOverridePct: 'inflationOverridePct',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MonthlySpendingScalarFieldEnum = (typeof MonthlySpendingScalarFieldEnum)[keyof typeof MonthlySpendingScalarFieldEnum]
+
+
+export const InflationAssumptionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  valuePct: 'valuePct',
+  validFromMonth: 'validFromMonth',
+  validToMonth: 'validToMonth',
+  source: 'source',
+  createdAt: 'createdAt'
+} as const
+
+export type InflationAssumptionScalarFieldEnum = (typeof InflationAssumptionScalarFieldEnum)[keyof typeof InflationAssumptionScalarFieldEnum]
+
+
+export const MonthlyPortfolioSnapshotScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  month: 'month',
+  totalPrincipalMDL: 'totalPrincipalMDL',
+  autoMonthlyIncomeMDL: 'autoMonthlyIncomeMDL',
+  extraIncomeMDL: 'extraIncomeMDL',
+  extraIncomeNote: 'extraIncomeNote',
+  cashIncomeMDL: 'cashIncomeMDL',
+  accruedIncomeMDL: 'accruedIncomeMDL',
+  govBondsYieldPct: 'govBondsYieldPct',
+  depositsYieldPct: 'depositsYieldPct',
+  bnmBaseRatePct: 'bnmBaseRatePct',
+  isManualOverride: 'isManualOverride',
+  createdAt: 'createdAt'
+} as const
+
+export type MonthlyPortfolioSnapshotScalarFieldEnum = (typeof MonthlyPortfolioSnapshotScalarFieldEnum)[keyof typeof MonthlyPortfolioSnapshotScalarFieldEnum]
+
+
+export const RealCapitalSettingsScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  expectedInflationAnnual: 'expectedInflationAnnual',
+  baselineMonth: 'baselineMonth',
+  baselinePrincipalMDL: 'baselinePrincipalMDL',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RealCapitalSettingsScalarFieldEnum = (typeof RealCapitalSettingsScalarFieldEnum)[keyof typeof RealCapitalSettingsScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1088,6 +1463,13 @@ export type EnumMarketIndicatorNameFieldRefInput<$PrismaModel> = FieldRefInputTy
 export type ListEnumMarketIndicatorNameFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MarketIndicatorName[]'>
     
 
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -1098,19 +1480,10 @@ export type BatchPayload = {
 export const defineExtension = runtime.Extensions.defineExtension as unknown as runtime.Types.Extensions.ExtendsHook<"define", TypeMapCb, runtime.Types.Extensions.DefaultArgs>
 export type DefaultPrismaClient = PrismaClient
 export type ErrorFormat = 'pretty' | 'colorless' | 'minimal'
-export type PrismaClientOptions = ({
-  /**
-   * Instance of a Driver Adapter, e.g., like one provided by `@prisma/adapter-pg`.
-   */
-  adapter: runtime.SqlDriverAdapterFactory
-  accelerateUrl?: never
-} | {
-  /**
-   * Prisma Accelerate URL allowing the client to connect through Accelerate instead of a direct database.
-   */
-  accelerateUrl: string
-  adapter?: never
-}) & {
+/**
+ * Options common to all variants of `PrismaClientOptions`, regardless of whether you connect to your database through a driver adapter or through Prisma Accelerate.
+ */
+export interface PrismaClientBaseOptions {
   /**
    * @default "colorless"
    */
@@ -1181,7 +1554,72 @@ export type PrismaClientOptions = ({
    * ```
    */
   comments?: runtime.SqlCommenterPlugin[]
+  /**
+   * Optional maximum size for the query plan cache. If not provided, a default size will be used.
+   * A value of `0` can be used to disable the cache entirely. A higher cache size can improve
+   * performance for applications that execute a large number of unique queries, while a smaller
+   * cache size can reduce memory usage.
+   * 
+   * @example
+   * ```
+   * const prisma = new PrismaClient({
+   *   adapter,
+   *   queryPlanCacheMaxSize: 100,
+   * })
+   * ```
+   */
+  queryPlanCacheMaxSize?: number
 }
+
+/**
+ * `PrismaClient` options for connecting to your database through Prisma Accelerate instead of a driver adapter.
+ * 
+ * Learn more: https://pris.ly/d/accelerate
+ */
+export interface PrismaClientOptionsWithAccelerateUrl extends PrismaClientBaseOptions {
+  /**
+   * The Prisma Accelerate connection URL. Use this option to connect to your database through Prisma Accelerate instead of using a driver adapter to connect directly.
+   * 
+   * Learn more: https://pris.ly/d/accelerate
+   */
+  accelerateUrl: string
+  adapter?: never
+}
+
+/**
+ * `PrismaClient` options for connecting to your database through a driver adapter. This is the common case in Prisma 7.
+ * 
+ * Learn more: https://pris.ly/d/driver-adapters
+ */
+export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions {
+  /**
+   * A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by `@prisma/adapter-pg`, `@prisma/adapter-libsql`, `@prisma/adapter-planetscale`, etc.
+   * 
+   * A driver adapter is **required** unless you connect to your database through Prisma Accelerate (in which case use `accelerateUrl` instead).
+   * 
+   * Learn more: https://pris.ly/d/driver-adapters
+   * 
+   * @example
+   * ```ts
+   * import { PrismaPg } from '@prisma/adapter-pg'
+   * import { PrismaClient } from './generated/prisma/client'
+   * 
+   * const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * const prisma = new PrismaClient({ adapter })
+   * ```
+   */
+  adapter: runtime.SqlDriverAdapterFactory
+  accelerateUrl?: never
+}
+
+/**
+ * Options passed to the `PrismaClient` constructor.
+ * 
+ * A driver adapter (or, alternatively, a Prisma Accelerate URL) is **required**. See {@link PrismaClientOptionsWithAdapter} and {@link PrismaClientOptionsWithAccelerateUrl} for the two variants. All other properties live in {@link PrismaClientBaseOptions} and are optional.
+ * 
+ * Learn more about driver adapters: https://pris.ly/d/driver-adapters
+ */
+export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   document?: Prisma.DocumentOmit
@@ -1189,6 +1627,10 @@ export type GlobalOmitConfig = {
   bnmBaseRate?: Prisma.BnmBaseRateOmit
   marketIndicator?: Prisma.MarketIndicatorOmit
   bondAuction?: Prisma.BondAuctionOmit
+  monthlySpending?: Prisma.MonthlySpendingOmit
+  inflationAssumption?: Prisma.InflationAssumptionOmit
+  monthlyPortfolioSnapshot?: Prisma.MonthlyPortfolioSnapshotOmit
+  realCapitalSettings?: Prisma.RealCapitalSettingsOmit
 }
 
 /* Types for Logging */

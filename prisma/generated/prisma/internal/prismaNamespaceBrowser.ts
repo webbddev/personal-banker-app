@@ -56,7 +56,11 @@ export const ModelName = {
   Investment: 'Investment',
   BnmBaseRate: 'BnmBaseRate',
   MarketIndicator: 'MarketIndicator',
-  BondAuction: 'BondAuction'
+  BondAuction: 'BondAuction',
+  MonthlySpending: 'MonthlySpending',
+  InflationAssumption: 'InflationAssumption',
+  MonthlyPortfolioSnapshot: 'MonthlyPortfolioSnapshot',
+  RealCapitalSettings: 'RealCapitalSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -156,6 +160,68 @@ export const BondAuctionScalarFieldEnum = {
 } as const
 
 export type BondAuctionScalarFieldEnum = (typeof BondAuctionScalarFieldEnum)[keyof typeof BondAuctionScalarFieldEnum]
+
+
+export const MonthlySpendingScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  month: 'month',
+  spentTotalMDL: 'spentTotalMDL',
+  spentEssentialMDL: 'spentEssentialMDL',
+  spentDiscretionaryMDL: 'spentDiscretionaryMDL',
+  note: 'note',
+  inflationConfirmed: 'inflationConfirmed',
+  inflationOverridePct: 'inflationOverridePct',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MonthlySpendingScalarFieldEnum = (typeof MonthlySpendingScalarFieldEnum)[keyof typeof MonthlySpendingScalarFieldEnum]
+
+
+export const InflationAssumptionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  valuePct: 'valuePct',
+  validFromMonth: 'validFromMonth',
+  validToMonth: 'validToMonth',
+  source: 'source',
+  createdAt: 'createdAt'
+} as const
+
+export type InflationAssumptionScalarFieldEnum = (typeof InflationAssumptionScalarFieldEnum)[keyof typeof InflationAssumptionScalarFieldEnum]
+
+
+export const MonthlyPortfolioSnapshotScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  month: 'month',
+  totalPrincipalMDL: 'totalPrincipalMDL',
+  autoMonthlyIncomeMDL: 'autoMonthlyIncomeMDL',
+  extraIncomeMDL: 'extraIncomeMDL',
+  extraIncomeNote: 'extraIncomeNote',
+  cashIncomeMDL: 'cashIncomeMDL',
+  accruedIncomeMDL: 'accruedIncomeMDL',
+  govBondsYieldPct: 'govBondsYieldPct',
+  depositsYieldPct: 'depositsYieldPct',
+  bnmBaseRatePct: 'bnmBaseRatePct',
+  isManualOverride: 'isManualOverride',
+  createdAt: 'createdAt'
+} as const
+
+export type MonthlyPortfolioSnapshotScalarFieldEnum = (typeof MonthlyPortfolioSnapshotScalarFieldEnum)[keyof typeof MonthlyPortfolioSnapshotScalarFieldEnum]
+
+
+export const RealCapitalSettingsScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  expectedInflationAnnual: 'expectedInflationAnnual',
+  baselineMonth: 'baselineMonth',
+  baselinePrincipalMDL: 'baselinePrincipalMDL',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RealCapitalSettingsScalarFieldEnum = (typeof RealCapitalSettingsScalarFieldEnum)[keyof typeof RealCapitalSettingsScalarFieldEnum]
 
 
 export const SortOrder = {

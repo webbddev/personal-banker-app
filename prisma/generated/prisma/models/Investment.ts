@@ -281,7 +281,7 @@ export type InvestmentGroupByOutputType = {
   _max: InvestmentMaxAggregateOutputType | null
 }
 
-type GetInvestmentGroupByPayload<T extends InvestmentGroupByArgs> = Prisma.PrismaPromise<
+export type GetInvestmentGroupByPayload<T extends InvestmentGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<InvestmentGroupByOutputType, T['by']> &
       {

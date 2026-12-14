@@ -203,6 +203,7 @@ export function getExpiredInvestments(
 // Calculate monthly returns by currency
 export function calculateMonthlyReturns(
   investments: FinancialInstrument[],
+  referenceDate: Date = new Date(),
 ): CurrencyTotals {
   return investments.reduce(
     (totals, investment) => {
@@ -210,7 +211,7 @@ export function calculateMonthlyReturns(
         Number(investment.investmentAmount),
         Number(investment.interestRate),
         Number(investment.incomeTax),
-        new Date(),
+        referenceDate,
         {
           investmentType: investment.investmentType,
           monthlyRent: investment.monthlyRent ?? undefined,
@@ -242,6 +243,7 @@ export type MonthlyReturnsByInvestmentType = Record<string, CurrencyTotals>;
 
 export function calculateMonthlyReturnsByInvestmentType(
   investments: FinancialInstrument[],
+  referenceDate: Date = new Date(),
 ): MonthlyReturnsByInvestmentType {
   return investments.reduce((acc, investment) => {
     const { investmentType, currency } = investment;
@@ -249,7 +251,7 @@ export function calculateMonthlyReturnsByInvestmentType(
       Number(investment.investmentAmount),
       Number(investment.interestRate),
       Number(investment.incomeTax),
-      new Date(),
+      referenceDate,
       {
         investmentType: investment.investmentType,
         monthlyRent: investment.monthlyRent ?? undefined,

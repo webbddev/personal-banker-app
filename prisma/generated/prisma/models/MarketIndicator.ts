@@ -192,7 +192,7 @@ export type MarketIndicatorGroupByOutputType = {
   _max: MarketIndicatorMaxAggregateOutputType | null
 }
 
-type GetMarketIndicatorGroupByPayload<T extends MarketIndicatorGroupByArgs> = Prisma.PrismaPromise<
+export type GetMarketIndicatorGroupByPayload<T extends MarketIndicatorGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<MarketIndicatorGroupByOutputType, T['by']> &
       {

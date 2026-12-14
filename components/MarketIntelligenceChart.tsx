@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
 import {
   LineChart,
   Line,
@@ -726,6 +727,14 @@ export function MarketIntelligenceChart({
           </div>
           <p className='text-[10px] text-muted-foreground font-medium uppercase tracking-widest opacity-60 text-center'>
             Use arrows or click the chart to step through historical performance
+          </p>
+          <p className='text-xs text-muted-foreground text-center'>
+            <Link
+              href='/real-capital'
+              className='hover:text-teal-600 dark:hover:text-teal-400 transition-colors underline-offset-4 hover:underline'
+            >
+              See your Real Balance →
+            </Link>
           </p>
         </div>
       </CardContent>
