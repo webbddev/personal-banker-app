@@ -1,0 +1,128 @@
+BACKGROUND CONTEXT FOR ANTIGRAVITY IDE - READ BEFORE IMPLEMENTING
+Feature: Real Capital Preservation + Monthly Spending Tracking
+App: Personal Banker (personal-banker-niko.vercel.app)
+Date of screenshots: December 2026, current month
+Purpose of this file: Explain WHY this feature exists, what discussions led to it, and what numbers from December 2026 screenshots are authoritative. Do NOT implement from this file alone. Implement from the main prompt. Use this file to understand intent and to resolve contradictions.
+
+================================================================
+
+1. THE USER AND THE PROBLEM IN ONE SENTENCE
+================================================================
+The user lives on investment income, reinvests principal from Moldovan Government Bonds (VMS) into new issues, and needs a monthly honest answer to one question:
+"Taking into account a monthly inflation rate, am I preserving my principal in real terms after spending, or am I slowly eating it?"
+Nominal balance growing does NOT answer this. Only Real Balance does.
+
+# ================================================================
+2. THEORETICAL BACKGROUND THAT LED TO THE FEATURE
+
+- Consequence for this app: the question is not "how many lei did I earn nominally", but "how much purchasing power remains after inflation".
+- Real vs nominal: If prices rise faster than income, a person gets poorer even when the bank balance in lei rises. This is the central illusion the feature must kill.
+- Inflation is not one number: there is trailing YoY inflation (history) and average forecast inflation (planning). They must never be mixed.
+    - Trailing YoY Oct 2026 = 10.77% (shown in Market Intelligence card). This is history.
+    - NBM average forecast = 7.3% for 2026, 6.9% for 2027, target 5.0%. This is for planning.
+    - The feature MUST use forecast 7.3% (manual field, default), NOT trailing 10.77%.
+
+# ================================================================
+3. WHY MONTHLY SPENDING LINE WAS DECIDED
+
+Before this feature, the user had three disconnected pictures:
+
+1. Market Intelligence: Inflation 10.77%, Base Rate 9.00% / 11.00%, Gov Bonds 9.90%, Deposits 6.76% - macro, no personal data.
+2. Monthly Revenue: Income 57,427 L - looks large, but without subtracting inflation, it lies.
+3. Head: Spending ~20,000 L per month - approximate, not recorded.
+
+No screen answered: "Did I preserve purchasing power this month?"
+The decision: add ONE input per month (Spent Total), let the app compute the rest. No 20-category budgeting. Minimalism is a requirement, not a preference.
+The user enters spending at start of next month for previous month (e.g. 1-7 Jan for December), or backfills past months.
+
+# ================================================================
+4. DATA TIMING - WHY REAL BALANCE CANNOT LIVE ON DASHBOARD
+
+This is a key correction to the first draft of the prompt. The user pointed it out.
+
+- Inflation data for previous month is published by BNS / NBM around the 10th of the current month.
+- Spending for previous month is entered by user on 1-7th of current month.
+- Income for previous month is known at month close.
+
+Therefore Real Balance for month M CANNOT be final in the same month M.
+Example: December 2026 Real Balance cannot be final in December. In December, the Dashboard shows December income 57,427 L, but December inflation is not yet published and December spending is not yet entered. December Real Balance becomes final only around 10-15 January, after both inputs exist.
+
+Consequence:
+
+- DO NOT put Real Balance card on Monthly Revenue / Dashboard card. Leave Dashboard / Monthly Revenue exactly as is. Do not touch it.
+- DO NOT put a Real Balance card with numbers on Market Intelligence either. Only a text link (see Section 6).
+- ALL Real Balance logic, numbers, charts, history live ONLY on the separate page "Real Capital Preservation" / "Real Capital", where we can show status Preliminary vs Final.
+- On that page, for the current open month, show badge "Preliminary - waiting for inflation data (around 10th) and spending". For closed months, show badge "Final".
+
+This timing rule is mandatory. Do not show a Real Balance number for a month as if it were final when inflation or spending is still missing.
+
+# ================================================================
+5. KEY FINANCIAL MECHANICS THE FEATURE MUST RESPECT
+
+- Current VMS reinvestment investment approach: Principal from maturing Gov Bonds is reinvested into new issues, NOT spent. Only bank deposit income + rent are cash-available in a normal month. In December, 334,890 L returns (235,000 + 99,890), but this is principal return, not income. The feature must NOT count maturing principal as income. Income is only the monthly yield (31,449.61 L for bonds), not the maturing 334,890 L.
+- Cash illusion: Cash income 25,979 L covers spending 20,000 L, so it feels like "I have surplus". But total income 57,427 L minus inflation need 43,419 L leaves only 14,008 L sustainable. Cash covering spending does NOT mean principal is preserved. The feature must show BOTH: Cash Coverage AND Real Balance, separately, to kill this illusion.
+- Larger body needs larger absolute reinvestment: Same 7.3% on larger principal = more lei per month. This is not an "endless race" - in percent it is constant. The feature must show Required in lei AND in percent, so user does not panic at growing absolute number.
+- Target Principal: Baseline principal must be grown by inflation to stay real. Target = Baseline * (1 + inflation) ^ (months / 12). Gap = Actual - Target. Negative gap = erosion, even if nominal principal grew.
+
+# ================================================================
+6. MONTHLY INCOME - AUTO-SAVED SNAPSHOT WITH MANUAL OVERRIDE
+
+Monthly income is calculated separately for the current month. For December 2026 it is 57,427.05 L. It varies slightly from month to month, mainly because of FX (EUR, GBP) and because of new deposits / maturities / rate changes.
+
+It MUST be saved as a frozen snapshot for that month, with a possibility of manual correction:
+
+1. If income is recalculated later with a new FX rate, past months will be rewritten. History must not rewrite itself.
+2. The user may have one-off extra income outside the portfolio (sale, bonus, side work). This must be visible separately, not mixed into portfolio income.
+
+How it works:
+
+- autoMonthlyIncomeMDL: auto-calculated from current portfolio at month close, NOT editable. Example December: 57,427.05 L.
+- extraIncomeMDL: editable by user, default 0. Example: 5,000 L if user sold something.
+- extraIncomeNote: optional, e.g. "sold bike".
+- totalMonthlyIncomeMDL = autoMonthlyIncomeMDL + extraIncomeMDL. This total is used in ALL formulas (Required, Sustainable, RealBalance).
+- Keep original auto value even when extra is added, for audit.
+
+Rules for extra income:
+
+- Extra income improves Real Balance for THAT month only.
+- Extra income must NOT increase Sustainable Spending for future months.
+- Projection and 3-month average must use auto income only, otherwise one-off income will inflate future sustainable spending.
+- In History table, if extraIncomeMDL > 0, show badge "incl. extra" and second line: "Real Balance without extra: X L".
+
+UI for this: In Add Spending modal, show block "Income for [Month]":
+
+- Line 1: Auto income from portfolio: 57,427.05 L (read-only, grey)
+- Line 2: + Extra income: [input, default 0] + Note [input, optional]
+- Line 3: Total income used: 57,427.05 L (bold)
+- Help: "Auto income is calculated from your portfolio. Add extra only if you had one-off income outside portfolio."
+
+Why this matters for dynamics: Spending varies every month, income is almost stable. The ratio Income / Spending, Coverage, Real Balance become meaningful only if BOTH numbers are frozen for that month. If income floats with FX, the monthly dynamics are meaningless.
+
+# ================================================================
+7. KEY PRODUCT DECISIONS ALREADY MADE (DO NOT RE-OPEN)
+
+- Separate page "Real Capital Preservation", short sidebar label "Real Capital". NOT inside Market Intelligence. NOT on Dashboard.
+- Dashboard / Monthly Revenue card: DO NOT MODIFY AT ALL. Leave exactly as is.
+- Market Intelligence: DO NOT add a card. Add only ONE line of text with a link to the new page (see prompt Section G). No numbers in that link.
+- Sidebar: new item "Real Capital" goes between "Investments" and "Documents". See prompt Section H for exact order and route.
+- Expected Inflation is MANUAL, default 7.30%, with presets 5.0% / 7.3% / 6.9%, helper line explaining NBM forecast vs trailing 10.77%. NO auto-fetch.
+- Database: 3 collections - MonthlySpending, InflationAssumption VERSIONED (never overwrite, close old and create new), MonthlyPortfolioSnapshot FROZEN (never recalculate past from current portfolio). History must not rewrite itself when setting changes.
+- Monthly income is part of MonthlyPortfolioSnapshot, with auto + extra split as described in Section 6.
+- Timing: Real Balance for month M is Preliminary until inflation (around 10th next month) + spending are both entered, then it becomes Final.
+
+# ================================================================
+8. WHAT SUCCESS LOOKS LIKE FOR THE USER
+
+After adding December spending in January, user opens the Real Capital page and should see (December example, with typical spending 20,000 L):
+
+- "December: Real Balance -5,992 L, Coverage 143%, Eroding principal - Final"
+- "Cash covers spending: YES, but Real Balance is negative - you are spending cash that should have been reinvested for inflation"
+- "Sustainable: 14,008 L, You spent: 20,000 L"
+- "Income: Auto 57,427 L + Extra 0 L = Total 57,427 L"
+
+If extra income was added, e.g. 5,000 L, user should see:
+
+- "Real Balance: -992 L (with extra)"
+- "Real Balance without extra: -5,992 L"
+
+This file is context, not a spec. If numbers here and in main prompt differ by a few lei due to FX, December screenshots win.

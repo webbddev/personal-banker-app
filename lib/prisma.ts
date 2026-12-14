@@ -20,7 +20,11 @@ const adapter = new PrismaPg(pool);
 // The global object remains the same to handle Next.js hot-reloads
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 
-// 3. INSTANTIATION CHANGE: Pass the adapter to the new PrismaClient constructor
-export const prisma = globalForPrisma.prisma || new PrismaClient({ adapter });
+// 3. INSTANTIATION CHANGE: Re-instantiate if cached dev singleton predates newly generated models
+const cachedPrisma = globalForPrisma.prisma;
+export const prisma =
+  cachedPrisma && 'realCapitalSettings' in cachedPrisma
+    ? cachedPrisma
+    : new PrismaClient({ adapter });
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;

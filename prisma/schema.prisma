@@ -10,17 +10,21 @@ datasource db {
 }
 
 model User {
-  id                      String       @id @default(cuid())
-  clerkUserId             String       @unique
-  email                   String       @unique
+  id                      String                     @id @default(cuid())
+  clerkUserId             String                     @unique
+  email                   String                     @unique
   name                    String?
   imageUrl                String?
-  telegramChatId          String?      @unique @map("telegram_chat_id")
-  telegramConnectionCode  String?      @unique @map("telegram_connection_code")
-  createdAt               DateTime     @default(now()) @map("created_at")
-  updatedAt               DateTime     @updatedAt @map("updated_at")
+  telegramChatId          String?                    @unique @map("telegram_chat_id")
+  telegramConnectionCode  String?                    @unique @map("telegram_connection_code")
+  createdAt               DateTime                   @default(now()) @map("created_at")
+  updatedAt               DateTime                   @updatedAt @map("updated_at")
   documents               Document[]
   investments             Investment[]
+  monthlySpendings        MonthlySpending[]
+  inflationAssumptions    InflationAssumption[]
+  portfolioSnapshots      MonthlyPortfolioSnapshot[]
+  realCapitalSettings     RealCapitalSettings?
 }
 
 model Document {
@@ -101,10 +105,71 @@ enum ExpirationStatus {
 }
 
 enum InvestmentType {
-  deposit
   bankDeposit
   governmentBond
   corporateBond
   eVMS
   realEstate
+}
+
+model MonthlySpending {
+  id                    String   @id @default(cuid())
+  userId                String
+  month                 String
+  spentTotalMDL         Float
+  spentEssentialMDL     Float    @default(0)
+  spentDiscretionaryMDL Float    @default(0)
+  note                  String?  @db.VarChar(200)
+  inflationConfirmed    Boolean  @default(false)
+  inflationOverridePct  Float?
+  createdAt             DateTime @default(now()) @map("created_at")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+  user                  User     @relation(fields: [userId], references: [clerkUserId], onDelete: Cascade)
+
+  @@unique([userId, month])
+  @@index([userId, month])
+}
+
+model InflationAssumption {
+  id             String   @id @default(cuid())
+  userId         String
+  valuePct       Float
+  validFromMonth String
+  validToMonth   String?
+  source         String
+  createdAt      DateTime @default(now()) @map("created_at")
+  user           User     @relation(fields: [userId], references: [clerkUserId], onDelete: Cascade)
+
+  @@index([userId, validFromMonth])
+}
+
+model MonthlyPortfolioSnapshot {
+  id                   String   @id @default(cuid())
+  userId               String
+  month                String
+  totalPrincipalMDL    Float
+  autoMonthlyIncomeMDL Float
+  extraIncomeMDL       Float    @default(0)
+  extraIncomeNote      String?  @db.VarChar(200)
+  cashIncomeMDL        Float
+  accruedIncomeMDL     Float
+  govBondsYieldPct     Float
+  depositsYieldPct     Float
+  bnmBaseRatePct       Float?
+  isManualOverride     Boolean  @default(false)
+  createdAt            DateTime @default(now()) @map("created_at")
+  user                 User     @relation(fields: [userId], references: [clerkUserId], onDelete: Cascade)
+
+  @@unique([userId, month])
+  @@index([userId, month])
+}
+
+model RealCapitalSettings {
+  id                      String   @id @default(cuid())
+  userId                  String   @unique
+  expectedInflationAnnual Float    @default(7.3)
+  baselineMonth           String?
+  baselinePrincipalMDL    Float?
+  updatedAt               DateTime @updatedAt @map("updated_at")
+  user                    User     @relation(fields: [userId], references: [clerkUserId], onDelete: Cascade)
 }

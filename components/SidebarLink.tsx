@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useSidebar } from './ui/sidebar';
+import { usePathname, useRouter } from 'next/navigation';
+import { SidebarMenuButton, useSidebar } from './ui/sidebar';
 
 interface SidebarLinkProps {
   href: string;
@@ -26,5 +26,22 @@ export function SidebarLink({ href, children, className }: SidebarLinkProps) {
     <Link href={href} onClick={handleClick} className={className}>
       {children}
     </Link>
+  );
+}
+
+interface SidebarNavButtonProps {
+  href: string;
+  children: React.ReactNode;
+}
+
+export function SidebarNavButton({ href, children }: SidebarNavButtonProps) {
+  const pathname = usePathname();
+  const isActive =
+    pathname === href || (href !== '/' && pathname?.startsWith(`${href}/`));
+
+  return (
+    <SidebarMenuButton asChild isActive={isActive}>
+      <SidebarLink href={href}>{children}</SidebarLink>
+    </SidebarMenuButton>
   );
 }

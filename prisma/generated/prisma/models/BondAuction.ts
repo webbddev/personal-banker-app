@@ -206,7 +206,7 @@ export type BondAuctionGroupByOutputType = {
   _max: BondAuctionMaxAggregateOutputType | null
 }
 
-type GetBondAuctionGroupByPayload<T extends BondAuctionGroupByArgs> = Prisma.PrismaPromise<
+export type GetBondAuctionGroupByPayload<T extends BondAuctionGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<BondAuctionGroupByOutputType, T['by']> &
       {

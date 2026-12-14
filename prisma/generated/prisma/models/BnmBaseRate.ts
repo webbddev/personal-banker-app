@@ -178,7 +178,7 @@ export type BnmBaseRateGroupByOutputType = {
   _max: BnmBaseRateMaxAggregateOutputType | null
 }
 
-type GetBnmBaseRateGroupByPayload<T extends BnmBaseRateGroupByArgs> = Prisma.PrismaPromise<
+export type GetBnmBaseRateGroupByPayload<T extends BnmBaseRateGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<BnmBaseRateGroupByOutputType, T['by']> &
       {

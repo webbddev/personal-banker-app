@@ -3,6 +3,7 @@ import {
   Sparkle,
   FileText,
   Coins,
+  ShieldCheck,
   User,
   CreditCard,
   Settings,
@@ -26,7 +27,7 @@ import {
 } from './ui/sidebar';
 import Image from 'next/image';
 import { ModeToggle } from './ModeToggle';
-import { SidebarLink } from './SidebarLink';
+import { SidebarLink, SidebarNavButton } from './SidebarLink';
 import { NavUser } from './NavUser';
 import { WorldClock } from './WorldClock';
 
@@ -41,6 +42,11 @@ const suggestionItems = [
     title: 'Investments',
     url: '/investments',
     icon: Coins,
+  },
+  {
+    title: 'Real Capital',
+    url: '/real-capital',
+    icon: ShieldCheck,
   },
   {
     title: 'Documents',
@@ -127,12 +133,10 @@ const AppSidebar = async () => {
             <SidebarMenu>
               {suggestionItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <SidebarLink href={item.url}>
-                      <item.icon />
-                      <span className='lg:text-base'>{item.title}</span>
-                    </SidebarLink>
-                  </SidebarMenuButton>
+                  <SidebarNavButton href={item.url}>
+                    <item.icon />
+                    <span className='lg:text-base'>{item.title}</span>
+                  </SidebarNavButton>
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>

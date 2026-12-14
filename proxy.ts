@@ -4,6 +4,7 @@ import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 const isProtectedRoute = createRouteMatcher([
   '/dashboard(.*)',
   '/investments(.*)',
+  '/real-capital(.*)',
   '/api((?!/notifications).*)', // Protect all /api except notifications
 ]);
 

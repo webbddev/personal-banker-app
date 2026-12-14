@@ -71,3 +71,23 @@ export type MarketIndicator = Prisma.MarketIndicatorModel
  * 
  */
 export type BondAuction = Prisma.BondAuctionModel
+/**
+ * Model MonthlySpending
+ * 
+ */
+export type MonthlySpending = Prisma.MonthlySpendingModel
+/**
+ * Model InflationAssumption
+ * 
+ */
+export type InflationAssumption = Prisma.InflationAssumptionModel
+/**
+ * Model MonthlyPortfolioSnapshot
+ * 
+ */
+export type MonthlyPortfolioSnapshot = Prisma.MonthlyPortfolioSnapshotModel
+/**
+ * Model RealCapitalSettings
+ * 
+ */
+export type RealCapitalSettings = Prisma.RealCapitalSettingsModel

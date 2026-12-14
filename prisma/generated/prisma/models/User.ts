@@ -186,7 +186,7 @@ export type UserGroupByOutputType = {
   _max: UserMaxAggregateOutputType | null
 }
 
-type GetUserGroupByPayload<T extends UserGroupByArgs> = Prisma.PrismaPromise<
+export type GetUserGroupByPayload<T extends UserGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<UserGroupByOutputType, T['by']> &
       {
@@ -216,6 +216,10 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   documents?: Prisma.DocumentListRelationFilter
   investments?: Prisma.InvestmentListRelationFilter
+  monthlySpendings?: Prisma.MonthlySpendingListRelationFilter
+  inflationAssumptions?: Prisma.InflationAssumptionListRelationFilter
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotListRelationFilter
+  realCapitalSettings?: Prisma.XOR<Prisma.RealCapitalSettingsNullableScalarRelationFilter, Prisma.RealCapitalSettingsWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -230,6 +234,10 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   documents?: Prisma.DocumentOrderByRelationAggregateInput
   investments?: Prisma.InvestmentOrderByRelationAggregateInput
+  monthlySpendings?: Prisma.MonthlySpendingOrderByRelationAggregateInput
+  inflationAssumptions?: Prisma.InflationAssumptionOrderByRelationAggregateInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotOrderByRelationAggregateInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -247,6 +255,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   documents?: Prisma.DocumentListRelationFilter
   investments?: Prisma.InvestmentListRelationFilter
+  monthlySpendings?: Prisma.MonthlySpendingListRelationFilter
+  inflationAssumptions?: Prisma.InflationAssumptionListRelationFilter
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotListRelationFilter
+  realCapitalSettings?: Prisma.XOR<Prisma.RealCapitalSettingsNullableScalarRelationFilter, Prisma.RealCapitalSettingsWhereInput> | null
 }, "id" | "clerkUserId" | "email" | "telegramChatId" | "telegramConnectionCode">
 
 export type UserOrderByWithAggregationInput = {
@@ -291,6 +303,10 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
   investments?: Prisma.InvestmentCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -305,6 +321,10 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
   investments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -319,6 +339,10 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
   investments?: Prisma.InvestmentUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -333,6 +357,10 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
   investments?: Prisma.InvestmentUncheckedUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -452,6 +480,62 @@ export type UserUpdateOneRequiredWithoutInvestmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInvestmentsInput, Prisma.UserUpdateWithoutInvestmentsInput>, Prisma.UserUncheckedUpdateWithoutInvestmentsInput>
 }
 
+export type UserCreateNestedOneWithoutMonthlySpendingsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMonthlySpendingsInput, Prisma.UserUncheckedCreateWithoutMonthlySpendingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMonthlySpendingsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMonthlySpendingsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMonthlySpendingsInput, Prisma.UserUncheckedCreateWithoutMonthlySpendingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMonthlySpendingsInput
+  upsert?: Prisma.UserUpsertWithoutMonthlySpendingsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMonthlySpendingsInput, Prisma.UserUpdateWithoutMonthlySpendingsInput>, Prisma.UserUncheckedUpdateWithoutMonthlySpendingsInput>
+}
+
+export type UserCreateNestedOneWithoutInflationAssumptionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInflationAssumptionsInput, Prisma.UserUncheckedCreateWithoutInflationAssumptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInflationAssumptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutInflationAssumptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInflationAssumptionsInput, Prisma.UserUncheckedCreateWithoutInflationAssumptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInflationAssumptionsInput
+  upsert?: Prisma.UserUpsertWithoutInflationAssumptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInflationAssumptionsInput, Prisma.UserUpdateWithoutInflationAssumptionsInput>, Prisma.UserUncheckedUpdateWithoutInflationAssumptionsInput>
+}
+
+export type UserCreateNestedOneWithoutPortfolioSnapshotsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPortfolioSnapshotsInput, Prisma.UserUncheckedCreateWithoutPortfolioSnapshotsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPortfolioSnapshotsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPortfolioSnapshotsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPortfolioSnapshotsInput, Prisma.UserUncheckedCreateWithoutPortfolioSnapshotsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPortfolioSnapshotsInput
+  upsert?: Prisma.UserUpsertWithoutPortfolioSnapshotsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPortfolioSnapshotsInput, Prisma.UserUpdateWithoutPortfolioSnapshotsInput>, Prisma.UserUncheckedUpdateWithoutPortfolioSnapshotsInput>
+}
+
+export type UserCreateNestedOneWithoutRealCapitalSettingsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRealCapitalSettingsInput, Prisma.UserUncheckedCreateWithoutRealCapitalSettingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRealCapitalSettingsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRealCapitalSettingsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRealCapitalSettingsInput, Prisma.UserUncheckedCreateWithoutRealCapitalSettingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRealCapitalSettingsInput
+  upsert?: Prisma.UserUpsertWithoutRealCapitalSettingsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRealCapitalSettingsInput, Prisma.UserUpdateWithoutRealCapitalSettingsInput>, Prisma.UserUncheckedUpdateWithoutRealCapitalSettingsInput>
+}
+
 export type UserCreateWithoutDocumentsInput = {
   id?: string
   clerkUserId: string
@@ -463,6 +547,10 @@ export type UserCreateWithoutDocumentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   investments?: Prisma.InvestmentCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDocumentsInput = {
@@ -476,6 +564,10 @@ export type UserUncheckedCreateWithoutDocumentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   investments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDocumentsInput = {
@@ -505,6 +597,10 @@ export type UserUpdateWithoutDocumentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   investments?: Prisma.InvestmentUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDocumentsInput = {
@@ -518,6 +614,10 @@ export type UserUncheckedUpdateWithoutDocumentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   investments?: Prisma.InvestmentUncheckedUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInvestmentsInput = {
@@ -531,6 +631,10 @@ export type UserCreateWithoutInvestmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInvestmentsInput = {
@@ -544,6 +648,10 @@ export type UserUncheckedCreateWithoutInvestmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInvestmentsInput = {
@@ -573,6 +681,10 @@ export type UserUpdateWithoutInvestmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvestmentsInput = {
@@ -586,6 +698,346 @@ export type UserUncheckedUpdateWithoutInvestmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutMonthlySpendingsInput = {
+  id?: string
+  clerkUserId: string
+  email: string
+  name?: string | null
+  imageUrl?: string | null
+  telegramChatId?: string | null
+  telegramConnectionCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  investments?: Prisma.InvestmentCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutMonthlySpendingsInput = {
+  id?: string
+  clerkUserId: string
+  email: string
+  name?: string | null
+  imageUrl?: string | null
+  telegramChatId?: string | null
+  telegramConnectionCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  investments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutMonthlySpendingsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMonthlySpendingsInput, Prisma.UserUncheckedCreateWithoutMonthlySpendingsInput>
+}
+
+export type UserUpsertWithoutMonthlySpendingsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMonthlySpendingsInput, Prisma.UserUncheckedUpdateWithoutMonthlySpendingsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMonthlySpendingsInput, Prisma.UserUncheckedCreateWithoutMonthlySpendingsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMonthlySpendingsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMonthlySpendingsInput, Prisma.UserUncheckedUpdateWithoutMonthlySpendingsInput>
+}
+
+export type UserUpdateWithoutMonthlySpendingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramConnectionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  investments?: Prisma.InvestmentUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMonthlySpendingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramConnectionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  investments?: Prisma.InvestmentUncheckedUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutInflationAssumptionsInput = {
+  id?: string
+  clerkUserId: string
+  email: string
+  name?: string | null
+  imageUrl?: string | null
+  telegramChatId?: string | null
+  telegramConnectionCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  investments?: Prisma.InvestmentCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutInflationAssumptionsInput = {
+  id?: string
+  clerkUserId: string
+  email: string
+  name?: string | null
+  imageUrl?: string | null
+  telegramChatId?: string | null
+  telegramConnectionCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  investments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutInflationAssumptionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutInflationAssumptionsInput, Prisma.UserUncheckedCreateWithoutInflationAssumptionsInput>
+}
+
+export type UserUpsertWithoutInflationAssumptionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutInflationAssumptionsInput, Prisma.UserUncheckedUpdateWithoutInflationAssumptionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutInflationAssumptionsInput, Prisma.UserUncheckedCreateWithoutInflationAssumptionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutInflationAssumptionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutInflationAssumptionsInput, Prisma.UserUncheckedUpdateWithoutInflationAssumptionsInput>
+}
+
+export type UserUpdateWithoutInflationAssumptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramConnectionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  investments?: Prisma.InvestmentUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutInflationAssumptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramConnectionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  investments?: Prisma.InvestmentUncheckedUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPortfolioSnapshotsInput = {
+  id?: string
+  clerkUserId: string
+  email: string
+  name?: string | null
+  imageUrl?: string | null
+  telegramChatId?: string | null
+  telegramConnectionCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  investments?: Prisma.InvestmentCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPortfolioSnapshotsInput = {
+  id?: string
+  clerkUserId: string
+  email: string
+  name?: string | null
+  imageUrl?: string | null
+  telegramChatId?: string | null
+  telegramConnectionCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  investments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPortfolioSnapshotsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPortfolioSnapshotsInput, Prisma.UserUncheckedCreateWithoutPortfolioSnapshotsInput>
+}
+
+export type UserUpsertWithoutPortfolioSnapshotsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPortfolioSnapshotsInput, Prisma.UserUncheckedUpdateWithoutPortfolioSnapshotsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPortfolioSnapshotsInput, Prisma.UserUncheckedCreateWithoutPortfolioSnapshotsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPortfolioSnapshotsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPortfolioSnapshotsInput, Prisma.UserUncheckedUpdateWithoutPortfolioSnapshotsInput>
+}
+
+export type UserUpdateWithoutPortfolioSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramConnectionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  investments?: Prisma.InvestmentUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPortfolioSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramConnectionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  investments?: Prisma.InvestmentUncheckedUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutRealCapitalSettingsInput = {
+  id?: string
+  clerkUserId: string
+  email: string
+  name?: string | null
+  imageUrl?: string | null
+  telegramChatId?: string | null
+  telegramConnectionCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  investments?: Prisma.InvestmentCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutRealCapitalSettingsInput = {
+  id?: string
+  clerkUserId: string
+  email: string
+  name?: string | null
+  imageUrl?: string | null
+  telegramChatId?: string | null
+  telegramConnectionCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  investments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutRealCapitalSettingsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRealCapitalSettingsInput, Prisma.UserUncheckedCreateWithoutRealCapitalSettingsInput>
+}
+
+export type UserUpsertWithoutRealCapitalSettingsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRealCapitalSettingsInput, Prisma.UserUncheckedUpdateWithoutRealCapitalSettingsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRealCapitalSettingsInput, Prisma.UserUncheckedCreateWithoutRealCapitalSettingsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRealCapitalSettingsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRealCapitalSettingsInput, Prisma.UserUncheckedUpdateWithoutRealCapitalSettingsInput>
+}
+
+export type UserUpdateWithoutRealCapitalSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramConnectionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  investments?: Prisma.InvestmentUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRealCapitalSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramConnectionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  investments?: Prisma.InvestmentUncheckedUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -596,11 +1048,17 @@ export type UserUncheckedUpdateWithoutInvestmentsInput = {
 export type UserCountOutputType = {
   documents: number
   investments: number
+  monthlySpendings: number
+  inflationAssumptions: number
+  portfolioSnapshots: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   documents?: boolean | UserCountOutputTypeCountDocumentsArgs
   investments?: boolean | UserCountOutputTypeCountInvestmentsArgs
+  monthlySpendings?: boolean | UserCountOutputTypeCountMonthlySpendingsArgs
+  inflationAssumptions?: boolean | UserCountOutputTypeCountInflationAssumptionsArgs
+  portfolioSnapshots?: boolean | UserCountOutputTypeCountPortfolioSnapshotsArgs
 }
 
 /**
@@ -627,6 +1085,27 @@ export type UserCountOutputTypeCountInvestmentsArgs<ExtArgs extends runtime.Type
   where?: Prisma.InvestmentWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMonthlySpendingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MonthlySpendingWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountInflationAssumptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InflationAssumptionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPortfolioSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MonthlyPortfolioSnapshotWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -640,6 +1119,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   documents?: boolean | Prisma.User$documentsArgs<ExtArgs>
   investments?: boolean | Prisma.User$investmentsArgs<ExtArgs>
+  monthlySpendings?: boolean | Prisma.User$monthlySpendingsArgs<ExtArgs>
+  inflationAssumptions?: boolean | Prisma.User$inflationAssumptionsArgs<ExtArgs>
+  portfolioSnapshots?: boolean | Prisma.User$portfolioSnapshotsArgs<ExtArgs>
+  realCapitalSettings?: boolean | Prisma.User$realCapitalSettingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -683,6 +1166,10 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   documents?: boolean | Prisma.User$documentsArgs<ExtArgs>
   investments?: boolean | Prisma.User$investmentsArgs<ExtArgs>
+  monthlySpendings?: boolean | Prisma.User$monthlySpendingsArgs<ExtArgs>
+  inflationAssumptions?: boolean | Prisma.User$inflationAssumptionsArgs<ExtArgs>
+  portfolioSnapshots?: boolean | Prisma.User$portfolioSnapshotsArgs<ExtArgs>
+  realCapitalSettings?: boolean | Prisma.User$realCapitalSettingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -693,6 +1180,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     documents: Prisma.$DocumentPayload<ExtArgs>[]
     investments: Prisma.$InvestmentPayload<ExtArgs>[]
+    monthlySpendings: Prisma.$MonthlySpendingPayload<ExtArgs>[]
+    inflationAssumptions: Prisma.$InflationAssumptionPayload<ExtArgs>[]
+    portfolioSnapshots: Prisma.$MonthlyPortfolioSnapshotPayload<ExtArgs>[]
+    realCapitalSettings: Prisma.$RealCapitalSettingsPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1100,6 +1591,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   documents<T extends Prisma.User$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   investments<T extends Prisma.User$investmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$investmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvestmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  monthlySpendings<T extends Prisma.User$monthlySpendingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$monthlySpendingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MonthlySpendingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inflationAssumptions<T extends Prisma.User$inflationAssumptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$inflationAssumptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InflationAssumptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  portfolioSnapshots<T extends Prisma.User$portfolioSnapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$portfolioSnapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MonthlyPortfolioSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  realCapitalSettings<T extends Prisma.User$realCapitalSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$realCapitalSettingsArgs<ExtArgs>>): Prisma.Prisma__RealCapitalSettingsClient<runtime.Types.Result.GetResult<Prisma.$RealCapitalSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1576,6 +2071,97 @@ export type User$investmentsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.InvestmentScalarFieldEnum | Prisma.InvestmentScalarFieldEnum[]
+}
+
+/**
+ * User.monthlySpendings
+ */
+export type User$monthlySpendingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MonthlySpending
+   */
+  select?: Prisma.MonthlySpendingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MonthlySpending
+   */
+  omit?: Prisma.MonthlySpendingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MonthlySpendingInclude<ExtArgs> | null
+  where?: Prisma.MonthlySpendingWhereInput
+  orderBy?: Prisma.MonthlySpendingOrderByWithRelationInput | Prisma.MonthlySpendingOrderByWithRelationInput[]
+  cursor?: Prisma.MonthlySpendingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MonthlySpendingScalarFieldEnum | Prisma.MonthlySpendingScalarFieldEnum[]
+}
+
+/**
+ * User.inflationAssumptions
+ */
+export type User$inflationAssumptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InflationAssumption
+   */
+  select?: Prisma.InflationAssumptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InflationAssumption
+   */
+  omit?: Prisma.InflationAssumptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InflationAssumptionInclude<ExtArgs> | null
+  where?: Prisma.InflationAssumptionWhereInput
+  orderBy?: Prisma.InflationAssumptionOrderByWithRelationInput | Prisma.InflationAssumptionOrderByWithRelationInput[]
+  cursor?: Prisma.InflationAssumptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InflationAssumptionScalarFieldEnum | Prisma.InflationAssumptionScalarFieldEnum[]
+}
+
+/**
+ * User.portfolioSnapshots
+ */
+export type User$portfolioSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MonthlyPortfolioSnapshot
+   */
+  select?: Prisma.MonthlyPortfolioSnapshotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MonthlyPortfolioSnapshot
+   */
+  omit?: Prisma.MonthlyPortfolioSnapshotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MonthlyPortfolioSnapshotInclude<ExtArgs> | null
+  where?: Prisma.MonthlyPortfolioSnapshotWhereInput
+  orderBy?: Prisma.MonthlyPortfolioSnapshotOrderByWithRelationInput | Prisma.MonthlyPortfolioSnapshotOrderByWithRelationInput[]
+  cursor?: Prisma.MonthlyPortfolioSnapshotWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MonthlyPortfolioSnapshotScalarFieldEnum | Prisma.MonthlyPortfolioSnapshotScalarFieldEnum[]
+}
+
+/**
+ * User.realCapitalSettings
+ */
+export type User$realCapitalSettingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RealCapitalSettings
+   */
+  select?: Prisma.RealCapitalSettingsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RealCapitalSettings
+   */
+  omit?: Prisma.RealCapitalSettingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RealCapitalSettingsInclude<ExtArgs> | null
+  where?: Prisma.RealCapitalSettingsWhereInput
 }
 
 /**
