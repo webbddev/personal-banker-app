@@ -2,7 +2,14 @@
 
 import * as React from 'react';
 import { Pie, PieChart, Label, Cell, Sector } from 'recharts';
-import { PieChart as PieChartIcon } from 'lucide-react';
+import {
+  PieChart as PieChartIcon,
+  Landmark,
+  Home,
+  ShieldCheck,
+  Briefcase,
+  Coins,
+} from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -236,10 +243,24 @@ export function ChartPieLabel({ data }: { data: ConvertedTypeData[] }) {
               >
                 <div className='flex items-center justify-between'>
                   <div className='flex items-center gap-2.5'>
-                    <div
-                      className='w-3 h-3 rounded-full shrink-0'
-                      style={{ backgroundColor: item.fill }}
-                    />
+                    {(() => {
+                      const iconProps = {
+                        className: 'h-4 w-4 shrink-0',
+                        style: { color: item.fill },
+                      };
+                      switch (item.type) {
+                        case 'bankDeposit':
+                          return <Landmark {...iconProps} />;
+                        case 'realEstate':
+                          return <Home {...iconProps} />;
+                        case 'governmentBond':
+                          return <ShieldCheck {...iconProps} />;
+                        case 'corporateBond':
+                          return <Briefcase {...iconProps} />;
+                        default:
+                          return <Coins {...iconProps} />;
+                      }
+                    })()}
                     <span className='font-semibold text-sm'>{item.name}</span>
                   </div>
                   <span className='text-sm font-bold tabular-nums'>

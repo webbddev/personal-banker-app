@@ -7,6 +7,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Landmark,
+  Home,
+  ShieldCheck,
+  Briefcase,
+  Coins,
+  Wallet,
   Percent,
   Calendar,
   Clock,
@@ -266,7 +271,7 @@ export function ChartBarInteractive({
         {/* Selected Investment Detail Card — Sidebar Accent */}
         <div
           className={cn(
-            'mt-4 rounded-lg border border-border bg-card p-5 transition-all duration-300 border-l-4 max-w-[500px] mx-auto',
+            'mt-4 rounded-lg border border-border bg-card p-4 transition-all duration-300 border-l-4 max-w-[500px] mx-auto',
             activeIndex !== null
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-2 pointer-events-none h-0 p-0 overflow-hidden border-l-0',
@@ -280,25 +285,15 @@ export function ChartBarInteractive({
           )}
         >
           {activeIndex !== null && chartData[activeIndex] && (
-            <div className='flex flex-col gap-4'>
-              {/* Header */}
-              <div className='flex items-start justify-between gap-4'>
-                <div className='min-w-0 flex-1'>
-                  <p className='text-[11px] font-medium text-muted-foreground uppercase tracking-wider'>
-                    Selected Investment
-                  </p>
-                  <h3 className='text-lg font-semibold text-foreground mt-1 whitespace-nowrap'>
-                    {chartData[activeIndex].organisationName}
-                  </h3>
-                  {chartData[activeIndex].relatedData && (
-                    <p className='text-sm text-muted-foreground mt-0.5 whitespace-nowrap'>
-                      {chartData[activeIndex].relatedData}
-                    </p>
-                  )}
-                </div>
+            <div className='flex flex-col gap-3'>
+              {/* Top Row: Eyebrow + Expiry Badge */}
+              <div className='flex items-center justify-between gap-4'>
+                <p className='text-[11px] font-medium text-muted-foreground uppercase tracking-wider'>
+                  Selected Investment
+                </p>
                 <span
                   className={cn(
-                    'inline-flex items-center rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap tabular-nums',
+                    'inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium whitespace-nowrap tabular-nums',
                     daysLeft <= 0
                       ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
                       : isUrgent
@@ -314,91 +309,69 @@ export function ChartBarInteractive({
                 </span>
               </div>
 
-              {/* Metrics: Stacked List Rows */}
-              <div className='rounded-lg border border-border divide-y divide-border/60 overflow-hidden'>
-                {/* Amount */}
-                <div className='flex items-center justify-between gap-4 px-5 py-3.5 bg-muted/30'>
-                  <div className='flex items-center gap-2 text-muted-foreground min-w-0'>
-                    <Landmark className='h-4 w-4 text-teal-600 dark:text-teal-400 flex-shrink-0' />
-                    <span className='text-[11px] font-medium uppercase tracking-wider'>
+              {/* Bottom Split: Institution (left) + Metrics (right) */}
+              <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
+                <div className='min-w-0 flex-1'>
+                  <h3 className='text-lg font-semibold text-foreground whitespace-nowrap flex items-center gap-2'>
+                    {(() => {
+                      const iconProps = {
+                        className: 'h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400',
+                      };
+                      switch (chartData[activeIndex].investmentType) {
+                        case 'bankDeposit':
+                          return <Landmark {...iconProps} />;
+                        case 'realEstate':
+                          return <Home {...iconProps} />;
+                        case 'governmentBond':
+                          return <ShieldCheck {...iconProps} />;
+                        case 'corporateBond':
+                          return <Briefcase {...iconProps} />;
+                        default:
+                          return <Coins {...iconProps} />;
+                      }
+                    })()}
+                    <span>{chartData[activeIndex].organisationName}</span>
+                  </h3>
+                  {chartData[activeIndex].relatedData && (
+                    <p className='text-xs text-muted-foreground mt-0.5 whitespace-nowrap'>
+                      {chartData[activeIndex].relatedData}
+                    </p>
+                  )}
+                </div>
+
+                {/* Right: Compact Key-Value Stack */}
+                <div className='ml-auto sm:ml-0 w-fit sm:w-auto sm:border-l sm:border-border/60 sm:pl-4 space-y-1.5 text-sm sm:min-w-[180px]'>
+                  <div className='flex items-center justify-between gap-4'>
+                    <span className='flex items-center gap-1.5 text-xs text-muted-foreground shrink-0'>
+                      <Wallet className='h-3.5 w-3.5 text-teal-600 dark:text-teal-400' />
                       Amount
                     </span>
+                    <span className='font-semibold text-foreground tabular-nums whitespace-nowrap'>
+                      {formatAmount(
+                        Number(chartData[activeIndex].investmentAmount),
+                        chartData[activeIndex].currency as string,
+                      )}
+                    </span>
                   </div>
-                  <span className='text-lg font-semibold text-foreground tabular-nums whitespace-nowrap'>
-                    {formatAmount(
-                      Number(chartData[activeIndex].investmentAmount),
-                      chartData[activeIndex].currency as string,
-                    )}
-                  </span>
-                </div>
-
-                {/* Rate */}
-                <div className='flex items-center justify-between gap-4 px-5 py-3.5'>
-                  <div className='flex items-center gap-2 text-muted-foreground min-w-0'>
-                    <Percent className='h-4 w-4 text-muted-foreground flex-shrink-0' />
-                    <span className='text-[11px] font-medium uppercase tracking-wider'>
+                  <div className='flex items-center justify-between gap-4'>
+                    <span className='flex items-center gap-1.5 text-xs text-muted-foreground shrink-0'>
+                      <Percent className='h-3.5 w-3.5' />
                       Rate
                     </span>
+                    <span className='font-semibold text-foreground tabular-nums whitespace-nowrap'>
+                      {chartData[activeIndex].interestRate}%
+                    </span>
                   </div>
-                  <span className='text-base font-semibold tabular-nums text-foreground whitespace-nowrap'>
-                    {chartData[activeIndex].interestRate}%
-                  </span>
-                </div>
-
-                {/* Expires */}
-                <div className='flex items-center justify-between gap-4 px-5 py-3.5'>
-                  <div className='flex items-center gap-2 text-muted-foreground min-w-0'>
-                    <Calendar className='h-4 w-4 text-muted-foreground flex-shrink-0' />
-                    <span className='text-[11px] font-medium uppercase tracking-wider'>
+                  <div className='flex items-center justify-between gap-4'>
+                    <span className='flex items-center gap-1.5 text-xs text-muted-foreground shrink-0'>
+                      <Calendar className='h-3.5 w-3.5' />
                       Expires
                     </span>
-                  </div>
-                  <span className='text-base font-medium tabular-nums text-foreground whitespace-nowrap'>
-                    {chartData[activeIndex].expirationDateFormatted}
-                  </span>
-                </div>
-
-                {/* Days Left */}
-                {/* <div
-                  className={cn(
-                    'flex items-center justify-between gap-4 px-5 py-4',
-                    isUrgent
-                      ? 'bg-amber-500/10'
-                      : isSoon
-                        ? 'bg-emerald-500/10'
-                        : '',
-                  )}
-                >
-                  <div className='flex items-center gap-2 text-muted-foreground min-w-0'>
-                    <Clock
-                      className={cn(
-                        'h-4 w-4 flex-shrink-0',
-                        isUrgent
-                          ? 'text-amber-500'
-                          : isSoon
-                            ? 'text-emerald-500'
-                            : 'text-indigo-500',
-                      )}
-                    />
-                    <span className='text-[11px] font-medium uppercase tracking-wider'>
-                      Days left
+                    <span className='font-medium text-foreground tabular-nums whitespace-nowrap'>
+                      {chartData[activeIndex].expirationDateFormatted}
                     </span>
                   </div>
-                  <span
-                    className={cn(
-                      'text-base font-bold whitespace-nowrap',
-                      daysLeft <= 0
-                        ? 'text-red-600 dark:text-red-500'
-                        : isUrgent
-                          ? 'text-amber-600 dark:text-amber-500'
-                          : isSoon
-                            ? 'text-emerald-600 dark:text-emerald-500'
-                            : 'text-foreground',
-                    )}
-                  >
-                    {daysLeft <= 0 ? 0 : daysLeft} days
-                  </span>
-                </div> */}
+                </div>
               </div>
             </div>
           )}

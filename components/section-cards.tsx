@@ -15,6 +15,12 @@ import {
   CalendarClock,
   CalendarCheck2,
   ChevronDown,
+  Landmark,
+  Home,
+  ShieldCheck,
+  Briefcase,
+  Coins,
+  BarChart3,
 } from 'lucide-react';
 import {
   CurrencyTotals,
@@ -306,8 +312,9 @@ export function SectionCards({
         <CardContent className='space-y-4 flex-1 flex flex-col'>
           <div className='grid grid-cols-2 gap-3 border-b border-border/60 pb-4'>
             <div className='min-w-0'>
-              <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-1'>
-                Total investments
+              <p className='text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1.5'>
+                <BarChart3 className='h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400' />
+                <span>Total investments</span>
               </p>
               <p className='text-2xl lg:text-3xl font-semibold tracking-tight tabular-nums text-foreground'>
                 {totalInvestments}
@@ -559,16 +566,28 @@ export function SectionCards({
                   ).length;
                   return (
                     <div key={type} className='py-3 first:pt-0 last:pb-0'>
-                      {/* Type header: color dot + label + position count */}
+                      {/* Type header: icon + label + position count */}
                       <div className='flex items-baseline justify-between gap-2'>
                         <div className='flex items-center gap-2'>
-                          <span
-                            className='h-1.5 w-1.5 shrink-0 rounded-full'
-                            style={{
-                              background:
-                                TYPE_COLORS[index % TYPE_COLORS.length],
-                            }}
-                          />
+                          {(() => {
+                            const color = TYPE_COLORS[index % TYPE_COLORS.length];
+                            const iconProps = {
+                              className: 'h-4 w-4 shrink-0',
+                              style: { color },
+                            };
+                            switch (type) {
+                              case 'bankDeposit':
+                                return <Landmark {...iconProps} />;
+                              case 'realEstate':
+                                return <Home {...iconProps} />;
+                              case 'governmentBond':
+                                return <ShieldCheck {...iconProps} />;
+                              case 'corporateBond':
+                                return <Briefcase {...iconProps} />;
+                              default:
+                                return <Coins {...iconProps} />;
+                            }
+                          })()}
                           <h3 className='text-sm font-medium text-foreground'>
                             {getInvestmentTypeLabel(type)}
                           </h3>
