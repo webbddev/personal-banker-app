@@ -1,5 +1,5 @@
-import { UIMessage, convertToModelMessages, stepCountIs, streamText } from 'ai';
-import { experimental_createMCPClient as createMCPClient } from '@ai-sdk/mcp';
+import { UIMessage, convertToModelMessages, isStepCount, streamText } from 'ai';
+import { createMCPClient } from '@ai-sdk/mcp';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { NextRequest, NextResponse } from 'next/server.js';
 import { checkUser } from '@/lib/checkUser';
@@ -288,14 +288,14 @@ Current date: ${currentDate}
 - Always provide context about information sources
 - Maintain professional yet conversational tone`;
 
-    const result = await streamText({
+    const result = streamText({
       // model: model,
       model: webSearch ? 'perplexity/sonar' : model,
-      system: systemPrompt,
-      messages: convertToModelMessages(messages),
+      instructions: systemPrompt,
+      messages: await convertToModelMessages(messages),
       tools: tools,
-      stopWhen: stepCountIs(10),
-      onFinish: async () => {
+      stopWhen: isStepCount(10),
+      onEnd: async () => {
         if (mcpClient) {
           await mcpClient.close().catch(console.error);
         }

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   UIMessage,
   convertToModelMessages,
-  stepCountIs,
+  isStepCount,
   streamText,
   tool,
 } from 'ai';
@@ -271,11 +271,11 @@ Current date: ${currentDate}
       },
     });
 
-    const result = await streamText({
+    const result = streamText({
       // model: model,
       model: webSearch ? 'perplexity/sonar' : model,
-      system: systemPrompt,
-      messages: convertToModelMessages(messages),
+      instructions: systemPrompt,
+      messages: await convertToModelMessages(messages),
       providerOptions: {
         xai: {},
       },
@@ -283,7 +283,7 @@ Current date: ${currentDate}
         webSearch: webSearchTool,
         urlContext: urlContextTool,
       },
-      stopWhen: stepCountIs(10),
+      stopWhen: isStepCount(10),
     });
 
     // ✅ Logging AI tokens usage
