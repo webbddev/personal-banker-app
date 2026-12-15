@@ -220,6 +220,7 @@ export type UserWhereInput = {
   inflationAssumptions?: Prisma.InflationAssumptionListRelationFilter
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotListRelationFilter
   realCapitalSettings?: Prisma.XOR<Prisma.RealCapitalSettingsNullableScalarRelationFilter, Prisma.RealCapitalSettingsWhereInput> | null
+  realCapitalReports?: Prisma.RealCapitalReportListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -238,6 +239,7 @@ export type UserOrderByWithRelationInput = {
   inflationAssumptions?: Prisma.InflationAssumptionOrderByRelationAggregateInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotOrderByRelationAggregateInput
   realCapitalSettings?: Prisma.RealCapitalSettingsOrderByWithRelationInput
+  realCapitalReports?: Prisma.RealCapitalReportOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -259,6 +261,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   inflationAssumptions?: Prisma.InflationAssumptionListRelationFilter
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotListRelationFilter
   realCapitalSettings?: Prisma.XOR<Prisma.RealCapitalSettingsNullableScalarRelationFilter, Prisma.RealCapitalSettingsWhereInput> | null
+  realCapitalReports?: Prisma.RealCapitalReportListRelationFilter
 }, "id" | "clerkUserId" | "email" | "telegramChatId" | "telegramConnectionCode">
 
 export type UserOrderByWithAggregationInput = {
@@ -307,6 +310,7 @@ export type UserCreateInput = {
   inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -325,6 +329,7 @@ export type UserUncheckedCreateInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -343,6 +348,7 @@ export type UserUpdateInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -361,6 +367,7 @@ export type UserUncheckedUpdateInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -536,6 +543,20 @@ export type UserUpdateOneRequiredWithoutRealCapitalSettingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRealCapitalSettingsInput, Prisma.UserUpdateWithoutRealCapitalSettingsInput>, Prisma.UserUncheckedUpdateWithoutRealCapitalSettingsInput>
 }
 
+export type UserCreateNestedOneWithoutRealCapitalReportsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRealCapitalReportsInput, Prisma.UserUncheckedCreateWithoutRealCapitalReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRealCapitalReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRealCapitalReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRealCapitalReportsInput, Prisma.UserUncheckedCreateWithoutRealCapitalReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRealCapitalReportsInput
+  upsert?: Prisma.UserUpsertWithoutRealCapitalReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRealCapitalReportsInput, Prisma.UserUpdateWithoutRealCapitalReportsInput>, Prisma.UserUncheckedUpdateWithoutRealCapitalReportsInput>
+}
+
 export type UserCreateWithoutDocumentsInput = {
   id?: string
   clerkUserId: string
@@ -551,6 +572,7 @@ export type UserCreateWithoutDocumentsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDocumentsInput = {
@@ -568,6 +590,7 @@ export type UserUncheckedCreateWithoutDocumentsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDocumentsInput = {
@@ -601,6 +624,7 @@ export type UserUpdateWithoutDocumentsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDocumentsInput = {
@@ -618,6 +642,7 @@ export type UserUncheckedUpdateWithoutDocumentsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInvestmentsInput = {
@@ -635,6 +660,7 @@ export type UserCreateWithoutInvestmentsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInvestmentsInput = {
@@ -652,6 +678,7 @@ export type UserUncheckedCreateWithoutInvestmentsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInvestmentsInput = {
@@ -685,6 +712,7 @@ export type UserUpdateWithoutInvestmentsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvestmentsInput = {
@@ -702,6 +730,7 @@ export type UserUncheckedUpdateWithoutInvestmentsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMonthlySpendingsInput = {
@@ -719,6 +748,7 @@ export type UserCreateWithoutMonthlySpendingsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMonthlySpendingsInput = {
@@ -736,6 +766,7 @@ export type UserUncheckedCreateWithoutMonthlySpendingsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMonthlySpendingsInput = {
@@ -769,6 +800,7 @@ export type UserUpdateWithoutMonthlySpendingsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMonthlySpendingsInput = {
@@ -786,6 +818,7 @@ export type UserUncheckedUpdateWithoutMonthlySpendingsInput = {
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInflationAssumptionsInput = {
@@ -803,6 +836,7 @@ export type UserCreateWithoutInflationAssumptionsInput = {
   monthlySpendings?: Prisma.MonthlySpendingCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInflationAssumptionsInput = {
@@ -820,6 +854,7 @@ export type UserUncheckedCreateWithoutInflationAssumptionsInput = {
   monthlySpendings?: Prisma.MonthlySpendingUncheckedCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInflationAssumptionsInput = {
@@ -853,6 +888,7 @@ export type UserUpdateWithoutInflationAssumptionsInput = {
   monthlySpendings?: Prisma.MonthlySpendingUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInflationAssumptionsInput = {
@@ -870,6 +906,7 @@ export type UserUncheckedUpdateWithoutInflationAssumptionsInput = {
   monthlySpendings?: Prisma.MonthlySpendingUncheckedUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPortfolioSnapshotsInput = {
@@ -887,6 +924,7 @@ export type UserCreateWithoutPortfolioSnapshotsInput = {
   monthlySpendings?: Prisma.MonthlySpendingCreateNestedManyWithoutUserInput
   inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPortfolioSnapshotsInput = {
@@ -904,6 +942,7 @@ export type UserUncheckedCreateWithoutPortfolioSnapshotsInput = {
   monthlySpendings?: Prisma.MonthlySpendingUncheckedCreateNestedManyWithoutUserInput
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPortfolioSnapshotsInput = {
@@ -937,6 +976,7 @@ export type UserUpdateWithoutPortfolioSnapshotsInput = {
   monthlySpendings?: Prisma.MonthlySpendingUpdateManyWithoutUserNestedInput
   inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPortfolioSnapshotsInput = {
@@ -954,6 +994,7 @@ export type UserUncheckedUpdateWithoutPortfolioSnapshotsInput = {
   monthlySpendings?: Prisma.MonthlySpendingUncheckedUpdateManyWithoutUserNestedInput
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
   realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRealCapitalSettingsInput = {
@@ -971,6 +1012,7 @@ export type UserCreateWithoutRealCapitalSettingsInput = {
   monthlySpendings?: Prisma.MonthlySpendingCreateNestedManyWithoutUserInput
   inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRealCapitalSettingsInput = {
@@ -988,6 +1030,7 @@ export type UserUncheckedCreateWithoutRealCapitalSettingsInput = {
   monthlySpendings?: Prisma.MonthlySpendingUncheckedCreateNestedManyWithoutUserInput
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRealCapitalSettingsInput = {
@@ -1021,6 +1064,7 @@ export type UserUpdateWithoutRealCapitalSettingsInput = {
   monthlySpendings?: Prisma.MonthlySpendingUpdateManyWithoutUserNestedInput
   inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRealCapitalSettingsInput = {
@@ -1038,6 +1082,95 @@ export type UserUncheckedUpdateWithoutRealCapitalSettingsInput = {
   monthlySpendings?: Prisma.MonthlySpendingUncheckedUpdateManyWithoutUserNestedInput
   inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
   portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
+  realCapitalReports?: Prisma.RealCapitalReportUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutRealCapitalReportsInput = {
+  id?: string
+  clerkUserId: string
+  email: string
+  name?: string | null
+  imageUrl?: string | null
+  telegramChatId?: string | null
+  telegramConnectionCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  investments?: Prisma.InvestmentCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutRealCapitalReportsInput = {
+  id?: string
+  clerkUserId: string
+  email: string
+  name?: string | null
+  imageUrl?: string | null
+  telegramChatId?: string | null
+  telegramConnectionCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  investments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutUserInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedCreateNestedManyWithoutUserInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedCreateNestedManyWithoutUserInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedCreateNestedManyWithoutUserInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutRealCapitalReportsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRealCapitalReportsInput, Prisma.UserUncheckedCreateWithoutRealCapitalReportsInput>
+}
+
+export type UserUpsertWithoutRealCapitalReportsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRealCapitalReportsInput, Prisma.UserUncheckedUpdateWithoutRealCapitalReportsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRealCapitalReportsInput, Prisma.UserUncheckedCreateWithoutRealCapitalReportsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRealCapitalReportsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRealCapitalReportsInput, Prisma.UserUncheckedUpdateWithoutRealCapitalReportsInput>
+}
+
+export type UserUpdateWithoutRealCapitalReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramConnectionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  investments?: Prisma.InvestmentUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRealCapitalReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramConnectionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  investments?: Prisma.InvestmentUncheckedUpdateManyWithoutUserNestedInput
+  monthlySpendings?: Prisma.MonthlySpendingUncheckedUpdateManyWithoutUserNestedInput
+  inflationAssumptions?: Prisma.InflationAssumptionUncheckedUpdateManyWithoutUserNestedInput
+  portfolioSnapshots?: Prisma.MonthlyPortfolioSnapshotUncheckedUpdateManyWithoutUserNestedInput
+  realCapitalSettings?: Prisma.RealCapitalSettingsUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -1051,6 +1184,7 @@ export type UserCountOutputType = {
   monthlySpendings: number
   inflationAssumptions: number
   portfolioSnapshots: number
+  realCapitalReports: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1059,6 +1193,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   monthlySpendings?: boolean | UserCountOutputTypeCountMonthlySpendingsArgs
   inflationAssumptions?: boolean | UserCountOutputTypeCountInflationAssumptionsArgs
   portfolioSnapshots?: boolean | UserCountOutputTypeCountPortfolioSnapshotsArgs
+  realCapitalReports?: boolean | UserCountOutputTypeCountRealCapitalReportsArgs
 }
 
 /**
@@ -1106,6 +1241,13 @@ export type UserCountOutputTypeCountPortfolioSnapshotsArgs<ExtArgs extends runti
   where?: Prisma.MonthlyPortfolioSnapshotWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRealCapitalReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RealCapitalReportWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1123,6 +1265,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   inflationAssumptions?: boolean | Prisma.User$inflationAssumptionsArgs<ExtArgs>
   portfolioSnapshots?: boolean | Prisma.User$portfolioSnapshotsArgs<ExtArgs>
   realCapitalSettings?: boolean | Prisma.User$realCapitalSettingsArgs<ExtArgs>
+  realCapitalReports?: boolean | Prisma.User$realCapitalReportsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1170,6 +1313,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   inflationAssumptions?: boolean | Prisma.User$inflationAssumptionsArgs<ExtArgs>
   portfolioSnapshots?: boolean | Prisma.User$portfolioSnapshotsArgs<ExtArgs>
   realCapitalSettings?: boolean | Prisma.User$realCapitalSettingsArgs<ExtArgs>
+  realCapitalReports?: boolean | Prisma.User$realCapitalReportsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1184,6 +1328,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     inflationAssumptions: Prisma.$InflationAssumptionPayload<ExtArgs>[]
     portfolioSnapshots: Prisma.$MonthlyPortfolioSnapshotPayload<ExtArgs>[]
     realCapitalSettings: Prisma.$RealCapitalSettingsPayload<ExtArgs> | null
+    realCapitalReports: Prisma.$RealCapitalReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1595,6 +1740,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   inflationAssumptions<T extends Prisma.User$inflationAssumptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$inflationAssumptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InflationAssumptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   portfolioSnapshots<T extends Prisma.User$portfolioSnapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$portfolioSnapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MonthlyPortfolioSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   realCapitalSettings<T extends Prisma.User$realCapitalSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$realCapitalSettingsArgs<ExtArgs>>): Prisma.Prisma__RealCapitalSettingsClient<runtime.Types.Result.GetResult<Prisma.$RealCapitalSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  realCapitalReports<T extends Prisma.User$realCapitalReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$realCapitalReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RealCapitalReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2162,6 +2308,30 @@ export type User$realCapitalSettingsArgs<ExtArgs extends runtime.Types.Extension
    */
   include?: Prisma.RealCapitalSettingsInclude<ExtArgs> | null
   where?: Prisma.RealCapitalSettingsWhereInput
+}
+
+/**
+ * User.realCapitalReports
+ */
+export type User$realCapitalReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RealCapitalReport
+   */
+  select?: Prisma.RealCapitalReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RealCapitalReport
+   */
+  omit?: Prisma.RealCapitalReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RealCapitalReportInclude<ExtArgs> | null
+  where?: Prisma.RealCapitalReportWhereInput
+  orderBy?: Prisma.RealCapitalReportOrderByWithRelationInput | Prisma.RealCapitalReportOrderByWithRelationInput[]
+  cursor?: Prisma.RealCapitalReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RealCapitalReportScalarFieldEnum | Prisma.RealCapitalReportScalarFieldEnum[]
 }
 
 /**

@@ -406,7 +406,8 @@ export const ModelName = {
   MonthlySpending: 'MonthlySpending',
   InflationAssumption: 'InflationAssumption',
   MonthlyPortfolioSnapshot: 'MonthlyPortfolioSnapshot',
-  RealCapitalSettings: 'RealCapitalSettings'
+  RealCapitalSettings: 'RealCapitalSettings',
+  RealCapitalReport: 'RealCapitalReport'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "document" | "investment" | "bnmBaseRate" | "marketIndicator" | "bondAuction" | "monthlySpending" | "inflationAssumption" | "monthlyPortfolioSnapshot" | "realCapitalSettings"
+    modelProps: "user" | "document" | "investment" | "bnmBaseRate" | "marketIndicator" | "bondAuction" | "monthlySpending" | "inflationAssumption" | "monthlyPortfolioSnapshot" | "realCapitalSettings" | "realCapitalReport"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1166,6 +1167,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RealCapitalReport: {
+      payload: Prisma.$RealCapitalReportPayload<ExtArgs>
+      fields: Prisma.RealCapitalReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RealCapitalReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RealCapitalReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalReportPayload>
+        }
+        findFirst: {
+          args: Prisma.RealCapitalReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RealCapitalReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalReportPayload>
+        }
+        findMany: {
+          args: Prisma.RealCapitalReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalReportPayload>[]
+        }
+        create: {
+          args: Prisma.RealCapitalReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalReportPayload>
+        }
+        createMany: {
+          args: Prisma.RealCapitalReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RealCapitalReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalReportPayload>[]
+        }
+        delete: {
+          args: Prisma.RealCapitalReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalReportPayload>
+        }
+        update: {
+          args: Prisma.RealCapitalReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.RealCapitalReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RealCapitalReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RealCapitalReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.RealCapitalReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RealCapitalReportPayload>
+        }
+        aggregate: {
+          args: Prisma.RealCapitalReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRealCapitalReport>
+        }
+        groupBy: {
+          args: Prisma.RealCapitalReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RealCapitalReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RealCapitalReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RealCapitalReportCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1350,12 +1425,37 @@ export const RealCapitalSettingsScalarFieldEnum = {
 export type RealCapitalSettingsScalarFieldEnum = (typeof RealCapitalSettingsScalarFieldEnum)[keyof typeof RealCapitalSettingsScalarFieldEnum]
 
 
+export const RealCapitalReportScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  month: 'month',
+  lens: 'lens',
+  language: 'language',
+  monthStatus: 'monthStatus',
+  triggerType: 'triggerType',
+  modelId: 'modelId',
+  reportJson: 'reportJson',
+  contextJson: 'contextJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RealCapitalReportScalarFieldEnum = (typeof RealCapitalReportScalarFieldEnum)[keyof typeof RealCapitalReportScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1372,6 +1472,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1468,6 +1577,20 @@ export type ListEnumMarketIndicatorNameFieldRefInput<$PrismaModel> = FieldRefInp
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 /**
@@ -1631,6 +1754,7 @@ export type GlobalOmitConfig = {
   inflationAssumption?: Prisma.InflationAssumptionOmit
   monthlyPortfolioSnapshot?: Prisma.MonthlyPortfolioSnapshotOmit
   realCapitalSettings?: Prisma.RealCapitalSettingsOmit
+  realCapitalReport?: Prisma.RealCapitalReportOmit
 }
 
 /* Types for Logging */

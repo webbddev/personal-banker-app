@@ -317,15 +317,29 @@ export function RealCapitalInsights({
 
               <p className='text-xs text-muted-foreground border-t border-border/60 pt-3'>
                 At this pace,{' '}
-                <span className='font-semibold text-foreground tabular-nums'>
-                  {projection.remainingPctAfter30Years?.toFixed(1)}%
-                </span>{' '}
-                of your real principal remains after 30 years (annual erosion rate:{' '}
+                {projection.yearsUntilDepletion !== null &&
+                projection.yearsUntilDepletion !== undefined ? (
+                  <>
+                    real principal is depleted in{' '}
+                    <span className='font-semibold text-rose-500 tabular-nums'>
+                      {projection.yearsUntilDepletion}{' '}
+                      {projection.yearsUntilDepletion === 1 ? 'year' : 'years'}
+                    </span>{' '}
+                  </>
+                ) : (
+                  <>
+                    <span className='font-semibold text-foreground tabular-nums'>
+                      {projection.remainingPctAfter30Years?.toFixed(1)}%
+                    </span>{' '}
+                    of your real principal remains after 30 years{' '}
+                  </>
+                )}
+                (annual erosion rate:{' '}
                 <span className='font-medium text-rose-500 tabular-nums'>
                   {((projection.avgAutoErosionRateAnnual ?? 0) * 100).toFixed(2)}%
                 </span>
-                , calculated using auto income and{' '}
-                {projection.expectedInflationPct.toFixed(2)}% expected inflation).
+                , calculated using auto income, constant real spending, and{' '}
+                {projection.expectedInflationPct.toFixed(2)}% blended inflation).
               </p>
             </>
           )}

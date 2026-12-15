@@ -23,7 +23,7 @@ const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 // 3. INSTANTIATION CHANGE: Re-instantiate if cached dev singleton predates newly generated models
 const cachedPrisma = globalForPrisma.prisma;
 export const prisma =
-  cachedPrisma && 'realCapitalSettings' in cachedPrisma
+  cachedPrisma && 'realCapitalReport' in cachedPrisma
     ? cachedPrisma
     : new PrismaClient({ adapter });
 

@@ -1,12 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { SidebarInset } from '@/components/ui/sidebar';
 import { SiteHeader } from '@/components/site-header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Plus, CalendarClock, ShieldCheck } from 'lucide-react';
+import { Plus, CalendarClock, ShieldCheck, Sparkles } from 'lucide-react';
 import { RealCapitalDashboardData } from '@/app/actions/realCapitalActions';
+import {
+  listSavedRealCapitalReportBadges,
+  type SavedReportBadge,
+} from '@/app/actions/realCapitalReportActions';
 import {
   formatMonthLabel,
   RealCapitalMonthMetrics,
@@ -17,12 +21,18 @@ import { RealCapitalHistoryTable } from './RealCapitalHistoryTable';
 import { RealCapitalInsights } from './RealCapitalInsights';
 import { InflationSettingsCard } from './InflationSettingsCard';
 import { SpendingModal } from './SpendingModal';
+import { RealCapitalReportSheet } from './RealCapitalReportSheet';
+import type { ReportLens } from '@/lib/real-capital-report/schema';
 
 interface RealCapitalClientProps {
   data: RealCapitalDashboardData;
+  initialReportBadges?: SavedReportBadge[];
 }
 
-export function RealCapitalClient({ data }: RealCapitalClientProps) {
+export function RealCapitalClient({
+  data,
+  initialReportBadges = [],
+}: RealCapitalClientProps) {
   const [lens, setLens] = useState<'planning' | 'historical'>('planning');
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<'create' | 'edit'>('create');
@@ -31,6 +41,30 @@ export function RealCapitalClient({ data }: RealCapitalClientProps) {
   );
   const [editingMetric, setEditingMetric] =
     useState<RealCapitalMonthMetrics | null>(null);
+
+  const [reportSheetOpen, setReportSheetOpen] = useState(false);
+  const [reportMonth, setReportMonth] = useState<string>(
+    data.activePlanningSummaryMonth?.month ??
+      data.monthsMetrics[0]?.month ??
+      data.previousMonth,
+  );
+  const [reportLens, setReportLens] = useState<ReportLens>('planning');
+  const [reportBadges, setReportBadges] =
+    useState<SavedReportBadge[]>(initialReportBadges);
+
+  const savedReportMonths = useMemo(
+    () => new Set(reportBadges.map((b) => b.month)),
+    [reportBadges],
+  );
+
+  const refreshReportBadges = useCallback(async () => {
+    try {
+      const badges = await listSavedRealCapitalReportBadges();
+      setReportBadges(badges);
+    } catch (err) {
+      console.error('Failed to refresh report badges:', err);
+    }
+  }, []);
 
   const openAddModal = (targetMonth: string = data.previousMonth) => {
     setModalMode('create');
@@ -60,6 +94,17 @@ export function RealCapitalClient({ data }: RealCapitalClientProps) {
     lens === 'planning' ? data.planningMonthsMetrics : data.monthsMetrics;
   const activeAverages =
     lens === 'planning' ? data.planningAverages : data.averages;
+
+  const openReportSheet = (targetMonth?: string) => {
+    const resolvedMonth =
+      targetMonth ??
+      activeSummary?.month ??
+      data.monthsMetrics[0]?.month ??
+      data.previousMonth;
+    setReportMonth(resolvedMonth);
+    setReportLens(lens);
+    setReportSheetOpen(true);
+  };
 
   return (
     <SidebarInset className='w-full min-w-0'>
@@ -100,6 +145,17 @@ export function RealCapitalClient({ data }: RealCapitalClientProps) {
                   Historical (Per-Month)
                 </Button>
               </div>
+
+              <Button
+                type='button'
+                variant='outline'
+                onClick={() => openReportSheet()}
+                disabled={data.monthsMetrics.length === 0}
+                className='gap-1.5 sm:w-auto w-full border-teal-500/40 hover:bg-teal-500/10'
+              >
+                <Sparkles className='h-4 w-4 text-teal-600 dark:text-teal-400' />
+                AI Report
+              </Button>
 
               <Button
                 onClick={() => openAddModal(data.previousMonth)}
@@ -169,6 +225,8 @@ export function RealCapitalClient({ data }: RealCapitalClientProps) {
               <RealCapitalHistoryTable
                 monthsMetrics={data.monthsMetrics}
                 onSelectMonth={openEditModal}
+                onOpenReport={(month) => openReportSheet(month)}
+                savedReportMonths={savedReportMonths}
               />
 
               <RealCapitalInsights
@@ -202,6 +260,21 @@ export function RealCapitalClient({ data }: RealCapitalClientProps) {
           setModalInitialMonth(existingMetric.month);
           setEditingMetric(existingMetric);
         }}
+      />
+
+      <RealCapitalReportSheet
+        open={reportSheetOpen}
+        onOpenChange={setReportSheetOpen}
+        month={reportMonth}
+        onMonthChange={setReportMonth}
+        lens={reportLens}
+        onLensChange={setReportLens}
+        monthsMetrics={
+          reportLens === 'planning'
+            ? data.planningMonthsMetrics
+            : data.monthsMetrics
+        }
+        onReportSaved={refreshReportBadges}
       />
     </SidebarInset>
   );

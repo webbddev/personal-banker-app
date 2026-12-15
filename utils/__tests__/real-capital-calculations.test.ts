@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   computeAverages,
+  computeCurrencyMatchedInflationPct,
   computeMonthMetrics,
+  computeNominalPrincipalMDL,
   computePortfolioSnapshotValues,
   computeProjections,
   computeTargetPrincipal,
@@ -395,4 +397,154 @@ test('12M Smoothed Projection at 6.90% Planning Inflation shows Preserved / Grow
   assert.equal(proj12M.monthsUsedCount, 6);
   assert.equal(proj12M.expectedInflationPct, 6.9);
   assert.equal(proj12M.isPreservedOrGrowing, true);
+});
+
+test('Currency-matched inflation blends MDL and EUR rates by principal weight', () => {
+  const baseInv = {
+    id: '1',
+    organisationName: 'Bank',
+    relatedData: null,
+    interestRate: 5.0,
+    incomeTax: 0,
+    monthlyRent: null,
+    propertyType: null,
+    tenantName: null,
+    userId: 'u1',
+    expirationDate: new Date('2028-01-01T00:00:00Z'),
+    expirationStatus: 'ACTIVE' as const,
+    createdAt: new Date('2026-01-01T00:00:00Z'),
+    updatedAt: new Date('2026-01-01T00:00:00Z'),
+  };
+
+  const rates = { MDL: 1, EUR: 20, GBP: 23, USD: 18 };
+  const investments: FinancialInstrument[] = [
+    {
+      ...baseInv,
+      id: 'mdl-1',
+      investmentType: 'bankDeposit',
+      currency: 'MDL',
+      investmentAmount: 200_000, // 50% of 400k
+    },
+    {
+      ...baseInv,
+      id: 'eur-1',
+      investmentType: 'bankDeposit',
+      currency: 'EUR',
+      investmentAmount: 10_000, // 200k MDL = 50% of 400k
+    },
+  ];
+
+  const blended = computeCurrencyMatchedInflationPct(
+    investments,
+    rates,
+    '2026-12',
+    7.3,
+  );
+  // (0.5 * 7.3) + (0.5 * 2.2) = 4.75
+  assert.equal(blended, 4.75);
+});
+
+test('Projections with constant real spending reach full depletion when overspending', () => {
+  // 1,000,000 MDL principal, 9.44% nominal auto yield at 7.3% inflation (~2% real),
+  // spending 5,000 MDL/mo (60,000 MDL/yr = 6% real withdrawal -> ~4% deficit/yr).
+  const assumption = makeAssumption(7.3, '2026-12', null);
+  const snap = makeSnapshot('2026-12', {
+    totalPrincipalMDL: 1_000_000,
+    autoMonthlyIncomeMDL: 7_866.67,
+  });
+  const m = computeMonthMetrics({
+    month: '2026-12',
+    snapshot: snap,
+    spending: makeSpending('2026-12', 5_000),
+    assumption,
+    targetPrincipalMDL: 1_000_000,
+    forceInflationPct: 7.3,
+  });
+
+  const proj = computeProjections(1_000_000, [m], 12, 7.3);
+  assert.equal(proj.isPreservedOrGrowing, false);
+  assert.ok(proj.yearsUntilDepletion !== null && proj.yearsUntilDepletion! < 30);
+  assert.equal(proj.projected30YearsMDL, 0);
+  assert.equal(proj.remainingPctAfter30Years, 0);
+});
+
+test('Real estate principal is excluded from nominal inflation reinvestment charge', () => {
+  const baseInv = {
+    id: '1',
+    organisationName: 'Asset',
+    relatedData: null,
+    interestRate: 7.0,
+    incomeTax: 0,
+    monthlyRent: null,
+    propertyType: null,
+    tenantName: null,
+    userId: 'u1',
+    expirationDate: new Date('2028-01-01T00:00:00Z'),
+    expirationStatus: 'ACTIVE' as const,
+    createdAt: new Date('2026-01-01T00:00:00Z'),
+    updatedAt: new Date('2026-01-01T00:00:00Z'),
+  };
+
+  const rates = { MDL: 1, EUR: 20, GBP: 23, USD: 18 };
+  const investments: FinancialInstrument[] = [
+    {
+      ...baseInv,
+      id: 'dep-mdl',
+      investmentType: 'bankDeposit',
+      currency: 'MDL',
+      investmentAmount: 1_000_000, // 1M MDL nominal
+    },
+    {
+      ...baseInv,
+      id: 're-eur',
+      investmentType: 'realEstate',
+      currency: 'EUR',
+      investmentAmount: 115_000, // 2.3M MDL real asset
+      interestRate: 0,
+      monthlyRent: 297.5, // net 297.50 EUR = 5,950 MDL
+    },
+  ];
+
+  // Nominal principal excludes the 115,000 EUR property (2,300,000 MDL)
+  const nominalPrincipal = computeNominalPrincipalMDL(
+    investments,
+    rates,
+    '2026-12',
+  );
+  assert.equal(nominalPrincipal, 1_000_000);
+
+  // Currency-matched inflation weights only nominal assets (100% MDL -> 7.3%)
+  const blended = computeCurrencyMatchedInflationPct(
+    investments,
+    rates,
+    '2026-12',
+    7.3,
+  );
+  assert.equal(blended, 7.3);
+
+  const snapValues = computePortfolioSnapshotValues(
+    investments,
+    rates,
+    '2026-12',
+  );
+  assert.equal(snapValues.totalPrincipalMDL, 3_300_000);
+
+  const metrics = computeMonthMetrics({
+    month: '2026-12',
+    snapshot: makeSnapshot('2026-12', {
+      totalPrincipalMDL: snapValues.totalPrincipalMDL,
+      autoMonthlyIncomeMDL: snapValues.autoMonthlyIncomeMDL,
+      cashIncomeMDL: snapValues.cashIncomeMDL,
+      accruedIncomeMDL: snapValues.accruedIncomeMDL,
+    }),
+    spending: makeSpending('2026-12', 5_000),
+    assumption: makeAssumption(7.3, '2026-12', null),
+    targetPrincipalMDL: 3_300_000,
+    forceInflationPct: blended,
+    nominalPrincipalMDL: nominalPrincipal,
+  });
+
+  // Required reinvestment is charged ONLY on 1,000,000 MDL (1M * 7.3% / 12 = 6,083.33),
+  // NOT on 3,300,000 MDL (20,075.00).
+  assert.equal(Math.round(metrics.requiredReinvestmentMonthlyMDL), 6_083);
 });

@@ -84,7 +84,34 @@ export function RealCapitalCharts({ monthsMetrics }: RealCapitalChartsProps) {
       <Card className='border border-border bg-card shadow-none rounded-lg flex flex-col'>
         <CardHeader>
           <CardTitle className='flex items-center justify-between text-lg font-semibold tracking-tight'>
-            <span>Real Balance by Month</span>
+            <span className='flex items-center gap-1.5'>
+              <span>Real Balance by Month</span>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <button
+                    type='button'
+                    aria-label='Explain Real Balance by Month'
+                    className='text-muted-foreground/70 hover:text-foreground transition-colors rounded-full p-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
+                  >
+                    <HelpCircle className='h-3.5 w-3.5' />
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent
+                  align='end'
+                  className='w-72 text-xs space-y-1.5 p-3.5'
+                >
+                  <p className='font-semibold text-foreground'>
+                    Real Balance by Month
+                  </p>
+                  <p className='text-muted-foreground leading-relaxed'>
+                    Each bar shows how much purchasing power you gained or lost
+                    that month: Total Monthly Income minus Required Inflation
+                    Reinvestment minus Actual Spending. Green bars grow real
+                    wealth; red bars indicate capital erosion.
+                  </p>
+                </PopoverContent>
+              </Popover>
+            </span>
             <BarChart3 className='h-5 w-5 text-muted-foreground' />
           </CardTitle>
           <CardDescription>

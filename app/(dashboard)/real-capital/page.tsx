@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getRealCapitalDashboardData } from '@/app/actions/realCapitalActions';
+import { listSavedRealCapitalReportBadges } from '@/app/actions/realCapitalReportActions';
 import { RealCapitalClient } from '@/components/real-capital/RealCapitalClient';
 
 export const dynamic = 'force-dynamic';
@@ -17,5 +18,9 @@ export default async function RealCapitalPage() {
     redirect('/sign-in');
   }
 
-  return <RealCapitalClient data={data} />;
+  const savedReportBadges = await listSavedRealCapitalReportBadges();
+
+  return (
+    <RealCapitalClient data={data} initialReportBadges={savedReportBadges} />
+  );
 }

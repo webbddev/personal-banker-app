@@ -25,6 +25,7 @@ model User {
   inflationAssumptions    InflationAssumption[]
   portfolioSnapshots      MonthlyPortfolioSnapshot[]
   realCapitalSettings     RealCapitalSettings?
+  realCapitalReports      RealCapitalReport[]
 }
 
 model Document {
@@ -172,4 +173,23 @@ model RealCapitalSettings {
   baselinePrincipalMDL    Float?
   updatedAt               DateTime @updatedAt @map("updated_at")
   user                    User     @relation(fields: [userId], references: [clerkUserId], onDelete: Cascade)
+}
+
+model RealCapitalReport {
+  id          String   @id @default(cuid())
+  userId      String
+  month       String
+  lens        String
+  language    String   @default("en")
+  monthStatus String
+  triggerType String
+  modelId     String
+  reportJson  Json
+  contextJson Json
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  user        User     @relation(fields: [userId], references: [clerkUserId], onDelete: Cascade)
+
+  @@unique([userId, month, lens, language])
+  @@index([userId, month])
 }

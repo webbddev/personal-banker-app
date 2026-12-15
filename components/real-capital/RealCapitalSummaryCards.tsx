@@ -20,6 +20,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   HelpCircle,
+  Calendar,
 } from 'lucide-react';
 import { formatAmount } from '@/utils/currency-formatter';
 import { RealCapitalMonthMetrics } from '@/utils/real-capital-calculations';
@@ -78,6 +79,36 @@ export function RealCapitalSummaryCards({
 
   return (
     <div className='space-y-3'>
+      {/* Prominent active-month context bar */}
+      <div className='flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 px-3.5 py-2 text-xs'>
+        <div className='flex flex-wrap items-center gap-2'>
+          <span className='inline-flex items-center gap-1.5 rounded-md bg-background border border-border px-2.5 py-1 font-semibold text-foreground shadow-xs'>
+            <Calendar className='h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0' />
+            <span>{summary.monthLabel}</span>
+          </span>
+          <Badge
+            variant='outline'
+            className={cn('text-[11px] font-medium px-2 py-0.5', statusBadgeClass)}
+          >
+            {summary.status}
+          </Badge>
+          <span className='text-muted-foreground'>
+            {summary.status === 'Final'
+              ? 'Spending recorded & inflation confirmed'
+              : summary.status === 'Preliminary'
+                ? 'Confirm inflation in Edit modal to mark Final'
+                : 'Waiting for spending'}
+          </span>
+        </div>
+
+        <span className='inline-flex items-center gap-1.5 text-muted-foreground font-medium tabular-nums'>
+          <ShieldCheck className='h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0' />
+          {lens === 'planning'
+            ? `Planning forecast (${summary.requiredReinvestmentPctAnnual.toFixed(2)}%/yr)`
+            : `Historical rate (${summary.requiredReinvestmentPctAnnual.toFixed(2)}%/yr)`}
+        </span>
+      </div>
+
       <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch'>
         {/* Card 1: Real Balance This Month */}
         <Card className={`${cardClass} flex flex-col`}>
@@ -400,24 +431,6 @@ export function RealCapitalSummaryCards({
             </div>
           </CardContent>
         </Card>
-      </div>
-
-      {/* Status line under top cards */}
-      <div className='flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground px-1'>
-        <ShieldCheck className='h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0' />
-        <span>
-          <span className='font-medium text-foreground'>{summary.monthLabel}</span>
-          {' — '}
-          {summary.status === 'Final'
-            ? 'Final (spending recorded & inflation confirmed)'
-            : summary.status === 'Preliminary'
-              ? 'Preliminary — confirm inflation in Edit modal to mark Final'
-              : 'Waiting for spending'}
-          {' · '}
-          {lens === 'planning'
-            ? `Planning forecast (${summary.requiredReinvestmentPctAnnual.toFixed(2)}%/yr)`
-            : `Historical rate (${summary.requiredReinvestmentPctAnnual.toFixed(2)}%/yr)`}
-        </span>
       </div>
     </div>
   );

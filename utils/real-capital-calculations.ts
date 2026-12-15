@@ -12,6 +12,15 @@ import { INVESTMENT_TYPES } from './investment-constants';
 
 export const DEFAULT_EXPECTED_INFLATION_PCT = 7.3;
 
+export const CURRENCY_INFLATION_BENCHMARKS: Record<
+  Exclude<SupportedCurrencyCode, 'MDL'>,
+  number
+> = {
+  EUR: 2.2,
+  USD: 2.5,
+  GBP: 2.5,
+};
+
 export const INFLATION_PRESETS = [
   {
     label: 'Use 5.0% Target',
@@ -100,6 +109,7 @@ export interface RealCapitalMonthMetrics {
   extraIncomeMDL: number;
   totalMonthlyIncomeMDL: number;
   nominalYieldAnnualPct: number;
+  nominalPrincipalMDL: number;
   requiredReinvestmentMonthlyMDL: number;
   requiredReinvestmentPctAnnual: number;
   sustainableSpendingMonthlyMDL: number;
@@ -146,6 +156,7 @@ export interface RealCapitalProjection {
   projected20YearsMDL: number | null;
   projected30YearsMDL: number | null;
   remainingPctAfter30Years: number | null;
+  yearsUntilDepletion?: number | null;
 }
 
 export function round2(value: number): number {
@@ -342,6 +353,73 @@ export function computePortfolioSnapshotValues(
 }
 
 /**
+ * Computes nominal (monetary) principal in MDL for a given month, excluding
+ * real-asset principal (Real Estate) which naturally tracks inflation.
+ */
+export function computeNominalPrincipalMDL(
+  investments: FinancialInstrument[],
+  exchangeRates: ExchangeRates,
+  monthKey: string,
+): number {
+  const active = filterActiveInvestmentsForMonth(investments, monthKey);
+  let sum = 0;
+  for (const inv of active) {
+    if (inv.investmentType === INVESTMENT_TYPES.REAL_ESTATE) continue;
+    sum += convertCurrency(
+      Number(inv.investmentAmount),
+      inv.currency as SupportedCurrencyCode,
+      'MDL',
+      exchangeRates,
+    );
+  }
+  return round2(sum);
+}
+
+/**
+ * Computes a principal-weighted blended annual inflation rate (%) across nominal
+ * (monetary) asset currencies for a given month: MDL principal uses `mdlInflationPct`,
+ * while EUR/USD/GBP principal uses their respective hard-currency inflation benchmarks.
+ * Real estate (real asset) principal is excluded from nominal currency weighting.
+ */
+export function computeCurrencyMatchedInflationPct(
+  investments: FinancialInstrument[],
+  exchangeRates: ExchangeRates,
+  monthKey: string,
+  mdlInflationPct: number,
+  currencyRatesOverride?: Partial<Record<SupportedCurrencyCode, number>>,
+): number {
+  const active = filterActiveInvestmentsForMonth(investments, monthKey);
+  if (active.length === 0) return mdlInflationPct;
+
+  let totalPrincipalMDL = 0;
+  let weightedInflationSum = 0;
+
+  for (const inv of active) {
+    if (inv.investmentType === INVESTMENT_TYPES.REAL_ESTATE) continue;
+    const currency = inv.currency as SupportedCurrencyCode;
+    const principalMDL = convertCurrency(
+      Number(inv.investmentAmount),
+      currency,
+      'MDL',
+      exchangeRates,
+    );
+    if (principalMDL <= 0) continue;
+
+    const ratePct =
+      currencyRatesOverride?.[currency] ??
+      (currency === 'MDL'
+        ? mdlInflationPct
+        : CURRENCY_INFLATION_BENCHMARKS[currency] ?? mdlInflationPct);
+
+    totalPrincipalMDL += principalMDL;
+    weightedInflationSum += principalMDL * ratePct;
+  }
+
+  if (totalPrincipalMDL <= 0) return mdlInflationPct;
+  return round2(weightedInflationSum / totalPrincipalMDL);
+}
+
+/**
  * Finds the InflationAssumption valid for the given monthKey:
  * validFromMonth <= monthKey <= validToMonth (or validToMonth is null).
  * Falls back to the earliest assumption if monthKey precedes all records.
@@ -431,6 +509,7 @@ export function computeMonthMetrics(params: {
   assumption: InflationAssumptionDTO;
   targetPrincipalMDL: number | null;
   forceInflationPct?: number;
+  nominalPrincipalMDL?: number;
 }): RealCapitalMonthMetrics {
   const {
     month,
@@ -439,9 +518,14 @@ export function computeMonthMetrics(params: {
     assumption,
     targetPrincipalMDL,
     forceInflationPct,
+    nominalPrincipalMDL,
   } = params;
 
   const totalPrincipalMDL = snapshot.totalPrincipalMDL;
+  const effectiveNominalPrincipalMDL =
+    nominalPrincipalMDL !== undefined
+      ? Math.min(totalPrincipalMDL, Math.max(0, nominalPrincipalMDL))
+      : totalPrincipalMDL;
   const autoMonthlyIncomeMDL = snapshot.autoMonthlyIncomeMDL;
   const extraIncomeMDL = snapshot.extraIncomeMDL;
   const totalMonthlyIncomeMDL = round2(autoMonthlyIncomeMDL + extraIncomeMDL);
@@ -461,7 +545,7 @@ export function computeMonthMetrics(params: {
         : assumption.valuePct;
 
   const requiredReinvestmentMonthlyMDL =
-    (totalPrincipalMDL * effectiveInflationPct) / 100 / 12;
+    (effectiveNominalPrincipalMDL * effectiveInflationPct) / 100 / 12;
 
   const sustainableSpendingMonthlyMDL =
     totalMonthlyIncomeMDL - requiredReinvestmentMonthlyMDL;
@@ -493,8 +577,15 @@ export function computeMonthMetrics(params: {
       ? ((spentTotalMDL * 12) / totalPrincipalMDL) * 100
       : null;
 
+  const effectivePortfolioInflationDecimal =
+    totalPrincipalMDL > 0
+      ? (effectiveNominalPrincipalMDL / totalPrincipalMDL) *
+        (effectiveInflationPct / 100)
+      : effectiveInflationPct / 100;
+
   const realReturnAnnualPct =
-    ((1 + nominalYieldAnnual) / (1 + effectiveInflationPct / 100) - 1) * 100;
+    ((1 + nominalYieldAnnual) / (1 + effectivePortfolioInflationDecimal) - 1) *
+    100;
 
   const cashCoverage =
     spentTotalMDL !== null && spentTotalMDL > 0
@@ -538,6 +629,7 @@ export function computeMonthMetrics(params: {
     extraIncomeMDL,
     totalMonthlyIncomeMDL,
     nominalYieldAnnualPct,
+    nominalPrincipalMDL: effectiveNominalPrincipalMDL,
     requiredReinvestmentMonthlyMDL,
     requiredReinvestmentPctAnnual: effectiveInflationPct,
     sustainableSpendingMonthlyMDL,
@@ -626,8 +718,11 @@ export function computeAverages(
 
 /**
  * Projects Real Principal in 5, 10, 20, and 30 years using ONLY auto income
- * (via `autoErosionRateAnnual`, averaged over `windowMonths` — default 12M smoothed
- * against Expected Planning Inflation, or 3M recent for comparison).
+ * and constant real lifestyle spending (annuity-style recurrence):
+ *   P_{t+1} = max(0, P_t * (1 + r_real) - W_real)
+ * where r_real uses the exact Fisher equation on average auto nominal yield
+ * vs Expected Planning Inflation, and W_real is annualized average spending
+ * held fixed in real purchasing power.
  */
 export function computeProjections(
   currentPrincipalMDL: number,
@@ -652,20 +747,67 @@ export function computeProjections(
       projected20YearsMDL: null,
       projected30YearsMDL: null,
       remainingPctAfter30Years: null,
+      yearsUntilDepletion: null,
     };
   }
 
+  const avgAutoNominalYieldAnnual =
+    recorded.reduce(
+      (sum, m) =>
+        sum +
+        (m.totalPrincipalMDL > 0
+          ? (m.autoMonthlyIncomeMDL * 12) / m.totalPrincipalMDL
+          : 0),
+      0,
+    ) / recorded.length;
+
+  const avgAnnualRealSpendingMDL =
+    (recorded.reduce((sum, m) => sum + (m.spentTotalMDL ?? 0), 0) /
+      recorded.length) *
+    12;
+
+  const avgNominalShare =
+    recorded.reduce(
+      (sum, m) =>
+        sum +
+        (m.totalPrincipalMDL > 0
+          ? m.nominalPrincipalMDL / m.totalPrincipalMDL
+          : 1),
+      0,
+    ) / recorded.length;
+
+  const inflationDecimal = (expectedInflationPct / 100) * avgNominalShare;
+  const realAutoReturnAnnual =
+    (1 + avgAutoNominalYieldAnnual) / (1 + inflationDecimal) - 1;
+
+  const initialWithdrawalRateAnnual =
+    avgAnnualRealSpendingMDL / currentPrincipalMDL;
   const avgAutoErosionRateAnnual =
-    recorded.reduce((sum, m) => sum + (m.autoErosionRateAnnual ?? 0), 0) /
-    recorded.length;
+    initialWithdrawalRateAnnual - realAutoReturnAnnual;
 
   const isPreservedOrGrowing = avgAutoErosionRateAnnual <= 0;
-  const factorBase = Math.max(0, 1 - avgAutoErosionRateAnnual);
 
-  const projected5YearsMDL = currentPrincipalMDL * Math.pow(factorBase, 5);
-  const projected10YearsMDL = currentPrincipalMDL * Math.pow(factorBase, 10);
-  const projected20YearsMDL = currentPrincipalMDL * Math.pow(factorBase, 20);
-  const projected30YearsMDL = currentPrincipalMDL * Math.pow(factorBase, 30);
+  let principal = currentPrincipalMDL;
+  let projected5YearsMDL = currentPrincipalMDL;
+  let projected10YearsMDL = currentPrincipalMDL;
+  let projected20YearsMDL = currentPrincipalMDL;
+  let projected30YearsMDL = currentPrincipalMDL;
+  let yearsUntilDepletion: number | null = null;
+
+  for (let year = 1; year <= 30; year++) {
+    principal = Math.max(
+      0,
+      principal * (1 + realAutoReturnAnnual) - avgAnnualRealSpendingMDL,
+    );
+    if (principal === 0 && yearsUntilDepletion === null) {
+      yearsUntilDepletion = year;
+    }
+    if (year === 5) projected5YearsMDL = principal;
+    if (year === 10) projected10YearsMDL = principal;
+    if (year === 20) projected20YearsMDL = principal;
+    if (year === 30) projected30YearsMDL = principal;
+  }
+
   const remainingPctAfter30Years =
     (projected30YearsMDL / currentPrincipalMDL) * 100;
 
@@ -681,5 +823,6 @@ export function computeProjections(
     projected20YearsMDL,
     projected30YearsMDL,
     remainingPctAfter30Years,
+    yearsUntilDepletion,
   };
 }

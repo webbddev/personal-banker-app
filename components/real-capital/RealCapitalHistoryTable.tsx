@@ -21,7 +21,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { HelpCircle, History } from 'lucide-react';
+import { HelpCircle, History, Sparkles } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { formatAmount } from '@/utils/currency-formatter';
 import { RealCapitalMonthMetrics } from '@/utils/real-capital-calculations';
 import { cn } from '@/lib/utils';
@@ -29,6 +30,8 @@ import { cn } from '@/lib/utils';
 interface RealCapitalHistoryTableProps {
   monthsMetrics: RealCapitalMonthMetrics[];
   onSelectMonth: (metric: RealCapitalMonthMetrics) => void;
+  onOpenReport?: (month: string) => void;
+  savedReportMonths?: Set<string>;
 }
 
 function ColumnInfoPopover({
@@ -63,6 +66,8 @@ function ColumnInfoPopover({
 export function RealCapitalHistoryTable({
   monthsMetrics,
   onSelectMonth,
+  onOpenReport,
+  savedReportMonths,
 }: RealCapitalHistoryTableProps) {
   return (
     <Card className='border border-border bg-card shadow-none rounded-lg'>
@@ -135,6 +140,11 @@ export function RealCapitalHistoryTable({
                 <TableHead className='h-9 px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground text-right'>
                   Status
                 </TableHead>
+                {onOpenReport && (
+                  <TableHead className='h-9 px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground text-right'>
+                    Report
+                  </TableHead>
+                )}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -258,6 +268,37 @@ export function RealCapitalHistoryTable({
                         {row.status}
                       </Badge>
                     </TableCell>
+                    {onOpenReport && (
+                      <TableCell
+                        className='px-3 py-2.5 text-right whitespace-nowrap'
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <Button
+                          type='button'
+                          size='sm'
+                          variant='ghost'
+                          className='h-7 px-2 text-xs gap-1 text-muted-foreground hover:text-foreground'
+                          onClick={() => onOpenReport(row.month)}
+                          title={
+                            savedReportMonths?.has(row.month)
+                              ? 'View saved AI report'
+                              : 'Generate AI report'
+                          }
+                        >
+                          <Sparkles
+                            className={cn(
+                              'h-3.5 w-3.5',
+                              savedReportMonths?.has(row.month)
+                                ? 'text-teal-600 dark:text-teal-400'
+                                : 'text-muted-foreground',
+                            )}
+                          />
+                          <span className='hidden sm:inline'>
+                            {savedReportMonths?.has(row.month) ? 'View' : 'AI'}
+                          </span>
+                        </Button>
+                      </TableCell>
+                    )}
                   </TableRow>
                 );
               })}

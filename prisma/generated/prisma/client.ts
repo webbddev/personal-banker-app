@@ -91,3 +91,8 @@ export type MonthlyPortfolioSnapshot = Prisma.MonthlyPortfolioSnapshotModel
  * 
  */
 export type RealCapitalSettings = Prisma.RealCapitalSettingsModel
+/**
+ * Model RealCapitalReport
+ * 
+ */
+export type RealCapitalReport = Prisma.RealCapitalReportModel
