@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
 
     const rawBody = await req.json();
     const parsed = requestSchema.safeParse(rawBody);
-    if (!parsed.success) {
+    if (!parsed.success) { 
       return NextResponse.json(
         { error: 'Invalid request parameters', details: parsed.error.flatten() },
         { status: 400 },
