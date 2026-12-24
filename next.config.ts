@@ -4,7 +4,7 @@ const path = require('path');
 const nextConfig = {
   experimental: {
     staleTimes: {
-      dynamic: 30,
+      dynamic: 300,
     },
   },
   turbopack: {
