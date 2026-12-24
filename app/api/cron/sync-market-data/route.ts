@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { headers } from 'next/headers';
 import { prisma } from '@/lib/prisma';
 import * as cheerio from 'cheerio';
@@ -408,6 +409,8 @@ export async function GET(request: Request) {
         );
       }
     }
+
+    revalidateTag('market-data', 'max');
 
     return NextResponse.json({
       success: true,

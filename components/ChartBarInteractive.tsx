@@ -75,48 +75,61 @@ export function ChartBarInteractive({
     },
   } satisfies ChartConfig;
 
-  const chartData = data.map((investment) => {
-    const expirationDate = new Date(investment.expirationDate);
-    const daysUntilExpiration = calculateDaysUntilExpiration(expirationDate);
-    const isExpired = daysUntilExpiration <= 0;
-    const isExpiringIn7Days =
-      daysUntilExpiration > 0 && daysUntilExpiration <= 7;
-    const isExpiringSoon = daysUntilExpiration > 0 && daysUntilExpiration <= 30;
+  const {
+    chartData,
+    hasExpired,
+    isExpiringIn7Days,
+    isExpiringSoon,
+    isActiveInvestment,
+  } = React.useMemo(() => {
+    let expired = false;
+    let expiring7 = false;
+    let expiringSoon = false;
+    let active = false;
 
-    let fill;
-    if (isExpired) {
-      fill = 'var(--color-expired)';
-    } else if (isExpiringIn7Days) {
-      fill = 'var(--color-expiringIn7Days)';
-    } else if (isExpiringSoon) {
-      fill = 'var(--color-expiringSoon)';
-    } else {
-      fill = 'var(--color-investmentAmount)';
-    }
+    const mapped = data.map((investment) => {
+      const expirationDate = new Date(investment.expirationDate);
+      const daysUntilExpiration = calculateDaysUntilExpiration(expirationDate);
+      const itemExpired = daysUntilExpiration <= 0;
+      const itemExpiring7 =
+        daysUntilExpiration > 0 && daysUntilExpiration <= 7;
+      const itemExpiringSoon =
+        daysUntilExpiration > 0 && daysUntilExpiration <= 30;
+
+      let fill;
+      if (itemExpired) {
+        fill = 'var(--color-expired)';
+        expired = true;
+      } else if (itemExpiring7) {
+        fill = 'var(--color-expiringIn7Days)';
+        expiring7 = true;
+      } else if (itemExpiringSoon) {
+        fill = 'var(--color-expiringSoon)';
+        expiringSoon = true;
+      } else {
+        fill = 'var(--color-investmentAmount)';
+        active = true;
+      }
+
+      return {
+        ...investment,
+        expirationDateFormatted: expirationDate.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+        }),
+        fill,
+      };
+    });
 
     return {
-      ...investment,
-      expirationDateFormatted: expirationDate.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      }),
-      fill,
+      chartData: mapped,
+      hasExpired: expired,
+      isExpiringIn7Days: expiring7,
+      isExpiringSoon: expiringSoon,
+      isActiveInvestment: active,
     };
-  });
-
-  const hasExpired = chartData.some(
-    (item) => item.fill === 'var(--color-expired)',
-  );
-  const isExpiringIn7Days = chartData.some(
-    (item) => item.fill === 'var(--color-expiringIn7Days)',
-  );
-  const isExpiringSoon = chartData.some(
-    (item) => item.fill === 'var(--color-expiringSoon)',
-  );
-  const isActiveInvestment = chartData.some(
-    (item) => item.fill === 'var(--color-investmentAmount)',
-  );
+  }, [data]);
 
   const handleNext = () => {
     setActiveIndex((prev) =>

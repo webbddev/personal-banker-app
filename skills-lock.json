@@ -1,53 +1,60 @@
 {
-  "version": 1,
   "skills": {
     "email-best-practices": {
-      "source": "resend/resend-skills",
-      "sourceType": "github",
+      "computedHash": "ea80a86ebacab5893b71aa4b2f477f05546b5e5379c42d0d13f83d27c161a2f7",
       "skillPath": "skills/email-best-practices/SKILL.md",
-      "computedHash": "c7218333381fa335b8a912bd55b3bb58b5b567a174f9e1d8b41940ff82f1a6b6"
+      "source": "resend/resend-skills",
+      "sourceType": "github"
     },
     "react-email": {
-      "source": "resend/resend-skills",
-      "sourceType": "github",
+      "computedHash": "067ef44587c07575850f4e1795fc2f938f99b73615b9f537b93febd0b447f15b",
       "skillPath": "skills/react-email/SKILL.md",
-      "computedHash": "ff40e3355c318e5ef203eb1118cab574454ce65dae01bb268b05a2e244b8041b"
+      "source": "resend/resend-skills",
+      "sourceType": "github"
     },
     "resend": {
-      "source": "resend/resend-skills",
-      "sourceType": "github",
+      "computedHash": "dc8b268e4bbf40679ffbc5fea4331eaef5f3d202d2e2fe57b33b6c833523bc3e",
       "skillPath": "skills/resend/SKILL.md",
-      "computedHash": "be9d48930a10b28358abd6afe1ac851d4feb72aed301373870d7c09cb64f5970"
+      "source": "resend/resend-skills",
+      "sourceType": "github"
     },
     "resend-cli": {
-      "source": "resend/resend-skills",
-      "sourceType": "github",
+      "computedHash": "311ea6ec58a596206fcdba3fa53a4b04ef4dea9997a3c4703eae4024d7e44aa9",
       "skillPath": "skills/resend-cli/SKILL.md",
-      "computedHash": "20bd7c44878831759690333b2a1844200711d36b982b4e45f75c0a2b4c12ca1d"
+      "source": "resend/resend-skills",
+      "sourceType": "github"
     },
     "tavus-cvi-interactions": {
-      "source": "Tavus-Engineering/tavus-skills",
-      "sourceType": "github",
+      "computedHash": "de24ee3398a3253fc9180bd17487d7775f83c00e1567884ca79f8b2aac1808a1",
       "skillPath": "tavus-cvi-interactions/SKILL.md",
-      "computedHash": "5956d0e9a4e3f3b7e8a9c186e18904153fe0ef5434a7220336291bd9655e4c6c"
+      "source": "Tavus-Engineering/tavus-skills",
+      "sourceType": "github"
     },
     "tavus-cvi-knowledge": {
-      "source": "Tavus-Engineering/tavus-skills",
-      "sourceType": "github",
+      "computedHash": "e8df1e6d559d79ed17fd0c4834cd1707fdb7735ea7ab8b03256bf66199817520",
       "skillPath": "tavus-cvi-knowledge/SKILL.md",
-      "computedHash": "57a3b079b3306623e08140fb6ff7b94a1c3e1e497f3e73a9f20467467b38c0d0"
+      "source": "Tavus-Engineering/tavus-skills",
+      "sourceType": "github"
     },
     "tavus-cvi-quickstart": {
-      "source": "Tavus-Engineering/tavus-skills",
-      "sourceType": "github",
+      "computedHash": "2eb16d577b2bd576dbf81dbe04794730eb6f939a989bf643cd088b1d9bf14cd8",
       "skillPath": "tavus-cvi-quickstart/SKILL.md",
-      "computedHash": "9f0d08a605dec850e130caeffdd87fe404e0bf71e4d6fc3503f15c68aef8884e"
+      "source": "Tavus-Engineering/tavus-skills",
+      "sourceType": "github"
     },
     "tavus-cvi-ui": {
-      "source": "Tavus-Engineering/tavus-skills",
-      "sourceType": "github",
+      "computedHash": "0472966b3beaa48d4ea05425db342d1479343a26167535e491f178406166f7b7",
       "skillPath": "tavus-cvi-ui/SKILL.md",
-      "computedHash": "482acf7270c3cd1f88e6fd989d1affa4e759f3e8f673f565c2e6813b081ba220"
+      "source": "Tavus-Engineering/tavus-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

@@ -1,5 +1,5 @@
 import { getLatestRates } from '@/utils/exchange-rate-service';
-import { fetchBnmBaseRate } from '@/utils/bnm-scraper';
+import { getCachedLatestBnmBaseRate } from '@/lib/market-data-cache';
 import {
   Card,
   CardDescription,
@@ -13,7 +13,7 @@ export async function ExchangeRatesDisplay() {
   // 1. Fetch data on the server (Secure and fast)
   const [rates, baseRate] = await Promise.all([
     getLatestRates(),
-    fetchBnmBaseRate(),
+    getCachedLatestBnmBaseRate(),
   ]);
 
   return (

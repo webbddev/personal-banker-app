@@ -73,11 +73,6 @@ export function InvestmentsTable<TData extends RowData, TValue = unknown>({
     }
   }, []);
 
-  // Debug logging
-  React.useEffect(() => {
-    console.log('InvestmentsTable received investor name:', investorName);
-  }, [investorName]);
-
   const table = useTable({
     features: investmentsTableFeatures,
     data,

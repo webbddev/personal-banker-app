@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { getLatestRates } from '@/utils/exchange-rate-service';
-import { fetchBnmBaseRate } from '@/utils/bnm-scraper';
+import { getCachedLatestBnmBaseRate } from '@/lib/market-data-cache';
 import {
   computeAverages,
   computeCurrencyMatchedInflationPct,
@@ -128,18 +128,7 @@ function serializeSnapshot(row: {
 }
 
 export async function getLatestBnmBaseRate(): Promise<number | null> {
-  const latestIndicator = await prisma.marketIndicator.findFirst({
-    where: { name: 'BASE_RATE' },
-    orderBy: { date: 'desc' },
-  });
-  if (latestIndicator) return latestIndicator.value;
-
-  const latestBnm = await prisma.bnmBaseRate.findFirst({
-    orderBy: { createdAt: 'desc' },
-  });
-  if (latestBnm) return latestBnm.rate;
-
-  return await fetchBnmBaseRate();
+  return getCachedLatestBnmBaseRate();
 }
 
 export async function ensureUserDefaults(userId: string, currentMonth: string) {

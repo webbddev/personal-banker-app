@@ -1,10 +1,24 @@
-import { currentUser } from '@clerk/nextjs/server';
+import { cache } from 'react';
+import { auth, currentUser } from '@clerk/nextjs/server';
 import { prisma } from '@/lib/prisma';
 import { User } from '@/prisma/generated/prisma/client';
-// import { User } from '@prisma/client';
 
-export const checkUser = async (): Promise<User | null> => {
+export const checkUser = cache(async (): Promise<User | null> => {
   try {
+    const { userId } = await auth();
+    if (!userId) {
+      return null;
+    }
+
+    const existing = await prisma.user.findUnique({
+      where: { clerkUserId: userId },
+    });
+
+    if (existing) {
+      return existing;
+    }
+
+    // First-time user sync: only call Clerk Backend API when not yet in DB
     const authUser = await currentUser();
     if (!authUser) {
       return null;
@@ -43,4 +57,4 @@ export const checkUser = async (): Promise<User | null> => {
     console.error('Error checking or creating user:', error);
     return null;
   }
-};
+});

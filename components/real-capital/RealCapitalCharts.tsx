@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import {
   Bar,
   BarChart,
@@ -62,17 +63,21 @@ function formatCompactMDL(val: number): string {
 
 export function RealCapitalCharts({ monthsMetrics }: RealCapitalChartsProps) {
   // Last 12 months with recorded spending, sorted chronologically (oldest -> newest)
-  const chartData = [...monthsMetrics]
-    .filter((m) => m.spentTotalMDL !== null)
-    .slice(0, 12)
-    .reverse()
-    .map((m) => ({
-      month: m.monthShortLabel,
-      fullMonth: m.monthLabel,
-      realBalance: Math.round((m.realBalanceMonthlyMDL ?? 0) * 100) / 100,
-      spent: Math.round((m.spentTotalMDL ?? 0) * 100) / 100,
-      sustainable: Math.round(m.sustainableSpendingMonthlyMDL * 100) / 100,
-    }));
+  const chartData = useMemo(
+    () =>
+      [...monthsMetrics]
+        .filter((m) => m.spentTotalMDL !== null)
+        .slice(0, 12)
+        .reverse()
+        .map((m) => ({
+          month: m.monthShortLabel,
+          fullMonth: m.monthLabel,
+          realBalance: Math.round((m.realBalanceMonthlyMDL ?? 0) * 100) / 100,
+          spent: Math.round((m.spentTotalMDL ?? 0) * 100) / 100,
+          sustainable: Math.round(m.sustainableSpendingMonthlyMDL * 100) / 100,
+        })),
+    [monthsMetrics],
+  );
 
   if (chartData.length === 0) {
     return null;

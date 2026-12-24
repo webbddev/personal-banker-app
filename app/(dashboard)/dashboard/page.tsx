@@ -6,12 +6,8 @@ import { SidebarInset } from '@/components/ui/sidebar';
 export const dynamic = 'force-dynamic';
 
 import { ChartBarInteractive } from '@/components/ChartBarInteractive';
-import {
-  getAllInvestmentsSortedByExpiration,
-  getInvestmentsByType,
-  getInvestmentsByCurrency,
-  getAllInvestments,
-} from '@/app/actions/investmentActions';
+import { getAllInvestments } from '@/app/actions/investmentActions';
+import { getCachedLatestAuctions } from '@/lib/market-data-cache';
 import {
   calculateMonthlyReturns,
   getInvestmentsExpiringIn30Days,
@@ -35,10 +31,25 @@ import { AuctionsTable } from '@/components/market-intelligence/AuctionsTable';
 // import { WorldClock } from '@/components/WorldClock';
 
 export default async function DashboardPage() {
-  const investments = await getAllInvestmentsSortedByExpiration();
-  const allInvestments = await getAllInvestments();
-  const investmentsByType = await getInvestmentsByType();
-  const investmentsByCurrency = await getInvestmentsByCurrency();
+  const [allInvestments, exchangeRates, latestAuctions, marketData] =
+    await Promise.all([
+      getAllInvestments(),
+      getLatestRates(),
+      getCachedLatestAuctions(),
+      getMarketIntelligenceData(),
+    ]);
+
+  const investments = [...allInvestments].sort(
+    (a, b) => a.expirationDate.getTime() - b.expirationDate.getTime(),
+  );
+  const investmentsByCurrency = allInvestments.reduce(
+    (acc: Record<string, number>, investment) => {
+      const currency = investment.currency;
+      acc[currency] = (acc[currency] || 0) + investment.investmentAmount;
+      return acc;
+    },
+    {},
+  );
   const monthlyReturns = calculateMonthlyReturns(allInvestments);
   const currencyTotals = calculateCurrencyTotals(allInvestments);
 
@@ -46,7 +57,6 @@ export default async function DashboardPage() {
     calculateMonthlyReturnsByInvestmentType(allInvestments);
   const totalInvestedByType =
     calculateTotalInvestedByInvestmentType(allInvestments);
-  const exchangeRates = await getLatestRates();
 
   // Correctly calculate totals in MDL equivalent for the pie chart proportions
   const convertedTotalsByType = calculateConvertedTotalsByType(
@@ -74,7 +84,6 @@ export default async function DashboardPage() {
   const expiredInvestments = getExpiredInvestments(allInvestments);
   const averageInterestRatesByType =
     calculateAverageInterestRatesByType(allInvestments);
-  const marketData = await getMarketIntelligenceData();
 
   return (
     <SidebarInset className='w-full min-w-0'>
@@ -132,7 +141,7 @@ export default async function DashboardPage() {
                 <MarketIntelligenceChart data={marketData} />
               </div>
               <div className='md:col-span-2 xl:col-span-6 flex flex-col'>
-                <AuctionsTable />
+                <AuctionsTable initialData={latestAuctions} />
               </div>
             </div>
           </div>

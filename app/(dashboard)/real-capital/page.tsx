@@ -12,13 +12,14 @@ export const metadata = {
 };
 
 export default async function RealCapitalPage() {
-  const data = await getRealCapitalDashboardData();
+  const [data, savedReportBadges] = await Promise.all([
+    getRealCapitalDashboardData(),
+    listSavedRealCapitalReportBadges(),
+  ]);
 
   if (!data) {
     redirect('/sign-in');
   }
-
-  const savedReportBadges = await listSavedRealCapitalReportBadges();
 
   return (
     <RealCapitalClient data={data} initialReportBadges={savedReportBadges} />

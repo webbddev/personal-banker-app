@@ -100,10 +100,14 @@ export async function POST(req: NextRequest) {
       totalsByCurrency[i.currency] += i.investmentAmount;
     });
 
-    const maxReturn = Math.max(...userInvestments.map((i) => i.interestRate));
-    const highestReturn = userInvestments.filter(
-      (i) => i.interestRate === maxReturn,
-    );
+    const maxReturn =
+      userInvestments.length > 0
+        ? Math.max(...userInvestments.map((i) => i.interestRate))
+        : 0;
+    const highestReturn =
+      userInvestments.length > 0
+        ? userInvestments.filter((i) => i.interestRate === maxReturn)
+        : [];
 
     const portfolioSummary = {
       totalInvestments: userInvestments.length,

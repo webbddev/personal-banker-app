@@ -35,13 +35,6 @@ export function ExportButton({
   const [isExporting, setIsExporting] = useState(false);
   const { toast } = useToast();
 
-  // Debug logging
-  React.useEffect(() => {
-    console.log('ExportButton received investor name:', investorName);
-    console.log('Type of investorName:', typeof investorName);
-    console.log('Is investorName truthy?', !!investorName);
-  }, [investorName]);
-
   const handleExportExcel = async () => {
     if (investments.length === 0) {
       toast({

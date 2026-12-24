@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { SidebarInset } from '@/components/ui/sidebar';
 import { SiteHeader } from '@/components/site-header';
 import { Button } from '@/components/ui/button';
@@ -20,9 +21,19 @@ import { RealCapitalCharts } from './RealCapitalCharts';
 import { RealCapitalHistoryTable } from './RealCapitalHistoryTable';
 import { RealCapitalInsights } from './RealCapitalInsights';
 import { InflationSettingsCard } from './InflationSettingsCard';
-import { SpendingModal } from './SpendingModal';
-import { RealCapitalReportSheet } from './RealCapitalReportSheet';
 import type { ReportLens } from '@/lib/real-capital-report/schema';
+
+const SpendingModal = dynamic(
+  () => import('./SpendingModal').then((mod) => mod.SpendingModal),
+  { ssr: false },
+);
+const RealCapitalReportSheet = dynamic(
+  () =>
+    import('./RealCapitalReportSheet').then(
+      (mod) => mod.RealCapitalReportSheet,
+    ),
+  { ssr: false },
+);
 
 interface RealCapitalClientProps {
   data: RealCapitalDashboardData;
@@ -246,36 +257,40 @@ export function RealCapitalClient({
         </div>
       </div>
 
-      <SpendingModal
-        open={modalOpen}
-        onOpenChange={setModalOpen}
-        mode={modalMode}
-        initialMonth={modalInitialMonth}
-        editingMetric={editingMetric}
-        allMonthsMetrics={data.monthsMetrics}
-        previewsByMonth={data.previewsByMonth}
-        defaultInflationPct={data.settings.expectedInflationAnnual}
-        onSwitchToEdit={(existingMetric) => {
-          setModalMode('edit');
-          setModalInitialMonth(existingMetric.month);
-          setEditingMetric(existingMetric);
-        }}
-      />
+      {modalOpen && (
+        <SpendingModal
+          open={modalOpen}
+          onOpenChange={setModalOpen}
+          mode={modalMode}
+          initialMonth={modalInitialMonth}
+          editingMetric={editingMetric}
+          allMonthsMetrics={data.monthsMetrics}
+          previewsByMonth={data.previewsByMonth}
+          defaultInflationPct={data.settings.expectedInflationAnnual}
+          onSwitchToEdit={(existingMetric) => {
+            setModalMode('edit');
+            setModalInitialMonth(existingMetric.month);
+            setEditingMetric(existingMetric);
+          }}
+        />
+      )}
 
-      <RealCapitalReportSheet
-        open={reportSheetOpen}
-        onOpenChange={setReportSheetOpen}
-        month={reportMonth}
-        onMonthChange={setReportMonth}
-        lens={reportLens}
-        onLensChange={setReportLens}
-        monthsMetrics={
-          reportLens === 'planning'
-            ? data.planningMonthsMetrics
-            : data.monthsMetrics
-        }
-        onReportSaved={refreshReportBadges}
-      />
+      {reportSheetOpen && (
+        <RealCapitalReportSheet
+          open={reportSheetOpen}
+          onOpenChange={setReportSheetOpen}
+          month={reportMonth}
+          onMonthChange={setReportMonth}
+          lens={reportLens}
+          onLensChange={setReportLens}
+          monthsMetrics={
+            reportLens === 'planning'
+              ? data.planningMonthsMetrics
+              : data.monthsMetrics
+          }
+          onReportSaved={refreshReportBadges}
+        />
+      )}
     </SidebarInset>
   );
 }

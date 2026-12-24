@@ -14,14 +14,54 @@ const cities = [
   { name: "Tokyo", timezone: "Asia/Tokyo" },
 ];
 
-const CityClock = React.memo(({ name, timezone, time }: { name: string; timezone: string; time: Date }) => {
-  const cityTime = React.useMemo(() => {
-    return new Date(time.toLocaleString("en-US", { timeZone: timezone }));
-  }, [time, timezone]);
+const CLOCK_DIAL_NUMBERS = Array.from({ length: 12 }, (_, i) => {
+  const angle = ((i + 1) / 12) * 360;
+  const rad = (angle * Math.PI) / 180;
+  return {
+    label: i + 1,
+    transform: `translate(calc(sin(${rad}rad) * var(--clock-size, 120px) * 0.26), calc(-1 * cos(${rad}rad) * var(--clock-size, 120px) * 0.26))`,
+  };
+});
 
-  const hours = cityTime.getHours() % 12;
-  const minutes = cityTime.getMinutes();
-  const seconds = cityTime.getSeconds();
+const partsFormatterCache = new Map<string, Intl.DateTimeFormat>();
+const displayFormatterCache = new Map<string, Intl.DateTimeFormat>();
+
+function getPartsFormatter(timezone: string) {
+  let formatter = partsFormatterCache.get(timezone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: timezone,
+      hour12: false,
+      hour: 'numeric',
+      minute: 'numeric',
+      second: 'numeric',
+    });
+    partsFormatterCache.set(timezone, formatter);
+  }
+  return formatter;
+}
+
+function getDisplayFormatter(timezone: string) {
+  let formatter = displayFormatterCache.get(timezone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: timezone,
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    });
+    displayFormatterCache.set(timezone, formatter);
+  }
+  return formatter;
+}
+
+const CityClock = React.memo(({ name, timezone, time }: { name: string; timezone: string; time: Date }) => {
+  const parts = getPartsFormatter(timezone).formatToParts(time);
+  const rawHour = Number(parts.find((p) => p.type === 'hour')?.value ?? 0);
+  const hours = (rawHour === 24 ? 0 : rawHour) % 12;
+  const minutes = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
+  const seconds = Number(parts.find((p) => p.type === 'second')?.value ?? 0);
+  const formattedTime = getDisplayFormatter(timezone).format(time);
 
   const hDeg = ((hours + minutes / 60) / 12) * 360;
   const mDeg = ((minutes + seconds / 60) / 60) * 360;
@@ -48,21 +88,15 @@ const CityClock = React.memo(({ name, timezone, time }: { name: string; timezone
             height: 'calc(var(--clock-size, 120px) * 0.60)'
           }}
         >
-          {[...Array(12)].map((_, i) => {
-            const angle = ((i + 1) / 12) * 360;
-            const rad = (angle * Math.PI) / 180;
-            return (
-              <div
-                key={i}
-                className="absolute text-[min(6px,calc(var(--clock-size,120px)*0.045))] font-bold text-slate-400 dark:text-foreground/15"
-                style={{ 
-                  transform: `translate(calc(sin(${rad}rad) * var(--clock-size, 120px) * 0.26), calc(-1 * cos(${rad}rad) * var(--clock-size, 120px) * 0.26))` 
-                }}
-              >
-                {i + 1}
-              </div>
-            );
-          })}
+          {CLOCK_DIAL_NUMBERS.map((num) => (
+            <div
+              key={num.label}
+              className="absolute text-[min(6px,calc(var(--clock-size,120px)*0.045))] font-bold text-slate-400 dark:text-foreground/15"
+              style={{ transform: num.transform }}
+            >
+              {num.label}
+            </div>
+          ))}
 
           <div className="relative size-full">
             <div
@@ -91,7 +125,7 @@ const CityClock = React.memo(({ name, timezone, time }: { name: string; timezone
         </div>
 
         <div className="absolute bottom-[8%] text-[min(9px,calc(var(--clock-size,120px)*0.075))] tabular-nums font-semibold text-slate-900 dark:text-foreground/70">
-          {cityTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}
+          {formattedTime}
         </div>
       </WidgetContent>
     </Widget>

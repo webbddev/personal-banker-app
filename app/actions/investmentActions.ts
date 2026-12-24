@@ -32,6 +32,9 @@ export async function createInvestment(data: any) {
       },
     });
     revalidatePath('/investments');
+    revalidatePath('/dashboard');
+    revalidatePath('/real-capital');
+    revalidatePath('/wealth-growth');
     return { success: true, investment };
   } catch (error) {
     console.error('Create investment error:', error);
@@ -215,6 +218,9 @@ export async function updateInvestment(id: string, data: any) {
       },
     });
     revalidatePath('/investments');
+    revalidatePath('/dashboard');
+    revalidatePath('/real-capital');
+    revalidatePath('/wealth-growth');
     return { success: true, investment };
   } catch (error) {
     console.error('Update investment error:', error);
@@ -315,6 +321,9 @@ export async function updateInvestmentAction(formData: FormData) {
 
     revalidatePath('/investments');
     revalidatePath(`/investments/edit/${id}`);
+    revalidatePath('/dashboard');
+    revalidatePath('/real-capital');
+    revalidatePath('/wealth-growth');
 
     return { success: true, investment };
   } catch (error) {
@@ -347,6 +356,9 @@ export async function deleteInvestment(id: string) {
     }
     await prisma.investment.delete({ where: { id } });
     revalidatePath('/investments');
+    revalidatePath('/dashboard');
+    revalidatePath('/real-capital');
+    revalidatePath('/wealth-growth');
     return { success: true };
   } catch (error) {
     console.error('Failed to delete investment:', error);

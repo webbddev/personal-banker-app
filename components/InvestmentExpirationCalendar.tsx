@@ -43,7 +43,7 @@ const getHighestPriorityStatus = (invs: any[]): InvestmentStatus => {
 export function InvestmentExpirationCalendar({
   investments,
 }: InvestmentExpirationCalendarProps) {
-  const today = new Date();
+  const today = React.useMemo(() => new Date(), []);
   const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(
     today
   );
@@ -52,36 +52,41 @@ export function InvestmentExpirationCalendar({
   const handlePrevMonth = () => setMonth((prev) => addMonths(prev, -1));
   const handleNextMonth = () => setMonth((prev) => addMonths(prev, 1));
 
-  // 3. Consolidated Data Processing
-  // We process everything in one pass for efficiency and readability.
-  const { expirationMap, viewStats, expiringCount } = React.useMemo(() => {
-    const map = new Map<string, any[]>();
-    let count = 0;
+  // 3. Consolidated Data Processing (memoized independently from displayed month)
+  const { enrichedInvestments, expirationMap, expiringCount } =
+    React.useMemo(() => {
+      const map = new Map<string, any[]>();
+      let count = 0;
 
-    const enrichedInvestments = investments.map((inv) => {
-      const days = calculateDaysUntilExpiration(inv.expirationDate);
+      const enriched = investments.map((inv) => {
+        const days = calculateDaysUntilExpiration(inv.expirationDate);
 
-      // Count total expiring soon (1-30 days) globally
-      if (days > 0 && days <= 30) count++;
+        if (days > 0 && days <= 30) count++;
+
+        const item = {
+          ...inv,
+          daysUntilExpiration: days,
+          isExpired: days <= 0,
+          isExpiringIn7Days: days > 0 && days <= 7,
+          isExpiringIn30Days: days > 7 && days <= 30,
+          isActive: days > 30,
+        };
+
+        const key = getDateKey(inv.expirationDate);
+        if (!map.has(key)) map.set(key, []);
+        map.get(key)!.push(item);
+
+        return item;
+      });
 
       return {
-        ...inv,
-        daysUntilExpiration: days,
-        isExpired: days <= 0,
-        isExpiringIn7Days: days > 0 && days <= 7,
-        isExpiringIn30Days: days > 7 && days <= 30,
-        isActive: days > 30,
+        enrichedInvestments: enriched,
+        expirationMap: map,
+        expiringCount: count,
       };
-    });
+    }, [investments]);
 
-    enrichedInvestments.forEach((inv) => {
-      const key = getDateKey(inv.expirationDate);
-      if (!map.has(key)) map.set(key, []);
-      map.get(key)!.push(inv);
-    });
-
-    // Calculate view-specific stats based on the current 'month' state
-    const currentMonthKey = `${month.getFullYear()}-${month.getMonth()}`;
+  const viewStats = React.useMemo(() => {
     const stats = {
       hasExpired: false,
       hasUrgent: false,
@@ -89,11 +94,14 @@ export function InvestmentExpirationCalendar({
       hasActive: false,
     };
 
+    const targetMonth = month.getMonth();
+    const targetYear = month.getFullYear();
+
     enrichedInvestments.forEach((inv) => {
       const invDate = new Date(inv.expirationDate);
       if (
-        invDate.getMonth() === month.getMonth() &&
-        invDate.getFullYear() === month.getFullYear()
+        invDate.getMonth() === targetMonth &&
+        invDate.getFullYear() === targetYear
       ) {
         if (inv.isExpired) stats.hasExpired = true;
         if (inv.isExpiringIn7Days) stats.hasUrgent = true;
@@ -102,8 +110,8 @@ export function InvestmentExpirationCalendar({
       }
     });
 
-    return { expirationMap: map, viewStats: stats, expiringCount: count };
-  }, [investments, month]);
+    return stats;
+  }, [enrichedInvestments, month]);
 
   const selectedDateInvestments = React.useMemo(() => {
     if (!selectedDate) return [];

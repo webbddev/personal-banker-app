@@ -1,9 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { Orb } from '@/components/ui/orb';
-import { AIChatBox } from './AIChatBox';
 import { AnimatePresence, motion } from 'framer-motion';
+
+const AIChatBox = dynamic(
+  () => import('./AIChatBox').then((mod) => mod.AIChatBox),
+  { ssr: false },
+);
 
 export function AIChatButton() {
   const [chatOpen, setChatOpen] = useState(false);

@@ -15,6 +15,7 @@ import {
 import { Button } from './ui/button';
 import { Fragment, useState } from 'react';
 import { useChat, type UIMessage as AIMessage } from '@ai-sdk/react';
+import type { ToolUIPart } from 'ai';
 import { useUser } from '@clerk/nextjs';
 import {
   // LobeHub Icons - Importing the components directly
@@ -67,6 +68,13 @@ import {
   ReasoningTrigger,
 } from './ai-elements/reasoning';
 import { Loader } from './ai-elements/loader';
+import {
+  Tool,
+  ToolContent,
+  ToolHeader,
+  ToolInput,
+  ToolOutput,
+} from './ai-elements/tool';
 import Image from 'next/image';
 
 interface AIChatBoxProps {
@@ -313,12 +321,63 @@ export function AIChatBox({ onClose }: AIChatBoxProps) {
                           );
                         }
                       default:
+                        if (part.type.startsWith('tool-')) {
+                          const toolPart = part as ToolUIPart;
+                          return (
+                            <Tool
+                              key={partId}
+                              defaultOpen={toolPart.state === 'output-error'}
+                            >
+                              <ToolHeader
+                                type={toolPart.type}
+                                state={toolPart.state}
+                              />
+                              <ToolContent>
+                                {toolPart.input !== undefined && (
+                                  <ToolInput input={toolPart.input} />
+                                )}
+                                {(toolPart.output !== undefined ||
+                                  toolPart.errorText !== undefined) && (
+                                  <ToolOutput
+                                    output={toolPart.output}
+                                    errorText={toolPart.errorText}
+                                  />
+                                )}
+                              </ToolContent>
+                            </Tool>
+                          );
+                        }
+                        if (part.type === 'dynamic-tool') {
+                          return (
+                            <Tool
+                              key={partId}
+                              defaultOpen={part.state === 'output-error'}
+                            >
+                              <ToolHeader
+                                type={`tool-${part.toolName}` as ToolUIPart['type']}
+                                state={part.state as ToolUIPart['state']}
+                              />
+                              <ToolContent>
+                                {part.input !== undefined && (
+                                  <ToolInput input={part.input} />
+                                )}
+                                {(part.output !== undefined ||
+                                  part.errorText !== undefined) && (
+                                  <ToolOutput
+                                    output={part.output}
+                                    errorText={part.errorText}
+                                  />
+                                )}
+                              </ToolContent>
+                            </Tool>
+                          );
+                        }
                         return null;
                     }
                   })}
                 </div>
               ))}
-              {status === 'submitted' || (status === 'streaming' && <Loader />)}
+              {(status === 'submitted' || status === 'streaming') && <Loader />}
               {error && (
                 <div className='border-destructive/40 bg-destructive/10 text-destructive mx-auto mt-2 w-full max-w-4xl rounded-lg border p-3'>
                   <p className='text-sm font-medium'>Something went wrong.</p>

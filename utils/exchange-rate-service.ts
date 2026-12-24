@@ -37,7 +37,9 @@ export async function getLatestRates(): Promise<ExchangeRates> {
   }
 
   try {
-    const response = await fetch(BASE_URL);
+    const response = await fetch(BASE_URL, {
+      next: { revalidate: 21600, tags: ['market-data'] },
+    });
     if (!response.ok) throw new Error(`API request failed: ${response.status}`);
 
     const data = await response.json();

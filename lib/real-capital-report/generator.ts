@@ -14,7 +14,7 @@ import {
   type ReportLens,
 } from './schema';
 
-export const REPORT_MODEL_ID = 'gemini-2.5-flash';
+export const REPORT_MODEL_ID = 'gemini-3.6-flash';
 
 export type ReportTriggerType = 'manual' | 'auto_finalize';
 
@@ -108,6 +108,10 @@ export async function saveRealCapitalReport(params: {
     modelId = REPORT_MODEL_ID,
   } = params;
 
+  console.log(
+    `[RealCapitalReport] Saving report (model: ${modelId}, month: ${context.selectedMonth.month}, lens: ${context.lens}, language: ${language}, trigger: ${triggerType})`,
+  );
+
   return prisma.realCapitalReport.upsert({
     where: {
       userId_month_lens_language: {
@@ -157,8 +161,19 @@ export async function generateAndSaveRealCapitalReport(params: {
 
   const { system, prompt } = buildReportPrompts(context, language);
 
+  console.log(
+    `[RealCapitalReport] Generating report with Google model: ${REPORT_MODEL_ID} (month: ${params.month}, lens: ${params.lens}, language: ${language}, trigger: ${params.triggerType})`,
+  );
+
   const result = await generateText({
     model: google(REPORT_MODEL_ID),
+    providerOptions: {
+      google: {
+        thinkingConfig: {
+          thinkingLevel: 'LOW',
+        },
+      },
+    },
     output: Output.object({
       schema: realCapitalReportSchema,
     }),

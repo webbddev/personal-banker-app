@@ -5,6 +5,7 @@ import LandingImg from '../assets/main.svg';
 import { LandingLamp } from '@/components/LandingLamp';
 import { ShineBorder } from '@/components/ui/shine-border';
 import { TavusConversationDialog } from '@/components/TavusConversationDialog';
+import { CVIProvider } from '@/app/components/cvi/components/cvi-provider';
 
 export default function Home() {
   return (
@@ -49,7 +50,9 @@ export default function Home() {
                 <SignUpButton>Get Started</SignUpButton>
               </Button>
             </ShineBorder>
-            <TavusConversationDialog />
+            <CVIProvider>
+              <TavusConversationDialog />
+            </CVIProvider>
           </div>
         </div>
         <div className='relative'>

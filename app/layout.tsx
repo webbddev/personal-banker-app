@@ -10,7 +10,6 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 import { cookies } from 'next/headers';
 import { AIChatButton } from '@/components/AIChatButton';
 import { MobileFloatingTrigger } from '@/components/MobileFloatingTrigger';
-import { CVIProvider } from '@/app/components/cvi/components/cvi-provider';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -58,15 +57,13 @@ export default async function RootLayout({
           >
             <ConsoleWarningSuppressor />
             <SidebarProvider defaultOpen={defaultOpen}>
-              <CVIProvider>
-                <div className='w-full'>
-                  {children}
-                </div>
-                <Show when="signed-in">
-                  <MobileFloatingTrigger />
-                  <AIChatButton />
-                </Show>
-              </CVIProvider>
+              <div className='w-full'>
+                {children}
+              </div>
+              <Show when="signed-in">
+                <MobileFloatingTrigger />
+                <AIChatButton />
+              </Show>
             </SidebarProvider>
           </ThemeProvider>
           <Toaster />

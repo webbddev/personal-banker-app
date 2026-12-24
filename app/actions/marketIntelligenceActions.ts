@@ -2,6 +2,7 @@
 
 import { prisma } from '@/lib/prisma';
 import { checkUser } from '@/lib/checkUser';
+import { getCachedMarketIndicators } from '@/lib/market-data-cache';
 
 export type MarketIntelligenceDataPoint = {
   date: string; // ISO string or formatted
@@ -21,32 +22,48 @@ export type MarketIntelligenceDataPoint = {
  *
  * Returns a merged time series for the chart.
  */
-export async function getMarketIntelligenceData(): Promise<
-  MarketIntelligenceDataPoint[]
-> {
+type MinimalMarketInvestment = {
+  currency: string;
+  investmentType: string;
+  interestRate: number;
+  createdAt: Date | string;
+  expirationDate: Date | string;
+};
+
+export async function getMarketIntelligenceData(
+  preloadedInvestments?: MinimalMarketInvestment[],
+): Promise<MarketIntelligenceDataPoint[]> {
   const user = await checkUser();
   if (!user) return [];
 
   try {
-    // 1. Fetch all market indicators
-    const marketIndicators = await prisma.marketIndicator.findMany({
-      orderBy: { date: 'asc' },
-    });
-
-    // 2. Fetch all ACTIVE MDL investments (government bonds & bank deposits)
-    const investments = await prisma.investment.findMany({
-      where: {
-        userId: user.clerkUserId,
-        currency: 'MDL',
-        investmentType: { in: ['governmentBond', 'bankDeposit'] },
-      },
-      select: {
-        investmentType: true,
-        interestRate: true,
-        createdAt: true,
-        expirationDate: true,
-      },
-    });
+    // 1. Fetch cached market indicators and (if not preloaded) user's MDL investments in parallel
+    const [marketIndicators, investments] = await Promise.all([
+      getCachedMarketIndicators(),
+      preloadedInvestments
+        ? Promise.resolve(
+            preloadedInvestments.filter(
+              (inv) =>
+                inv.currency === 'MDL' &&
+                (inv.investmentType === 'governmentBond' ||
+                  inv.investmentType === 'bankDeposit'),
+            ),
+          )
+        : prisma.investment.findMany({
+            where: {
+              userId: user.clerkUserId,
+              currency: 'MDL',
+              investmentType: { in: ['governmentBond', 'bankDeposit'] },
+            },
+            select: {
+              currency: true,
+              investmentType: true,
+              interestRate: true,
+              createdAt: true,
+              expirationDate: true,
+            },
+          }),
+    ]);
 
     // 3. Build a map of all dates from market indicators
     const dateMap = new Map<
@@ -230,8 +247,9 @@ export async function getMarketIntelligenceData(): Promise<
   }
 }
 
-function getMonthKey(date: Date): string {
-  const year = date.getUTCFullYear();
-  const month = (date.getUTCMonth() + 1).toString().padStart(2, '0');
+function getMonthKey(date: Date | string): string {
+  const d = typeof date === 'string' ? new Date(date) : date;
+  const year = d.getUTCFullYear();
+  const month = (d.getUTCMonth() + 1).toString().padStart(2, '0');
   return `${year}-${month}`;
 }

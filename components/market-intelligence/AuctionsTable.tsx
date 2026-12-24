@@ -136,12 +136,13 @@ function TableSkeleton() {
 }
 
 // ─── Main Component ────────────────────────────────────────────────────
-export function AuctionsTable() {
-  const [data, setData] = React.useState<BondAuction[]>([]);
-  const [loading, setLoading] = React.useState(true);
+export function AuctionsTable({ initialData }: { initialData?: BondAuction[] }) {
+  const [data, setData] = React.useState<BondAuction[]>(initialData ?? []);
+  const [loading, setLoading] = React.useState(!initialData);
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
+    if (initialData) return;
     async function fetchAuctions() {
       try {
         const res = await fetch('/api/market-intelligence/auctions');
@@ -155,7 +156,7 @@ export function AuctionsTable() {
       }
     }
     fetchAuctions();
-  }, []);
+  }, [initialData]);
 
   const table = useTable({
     features: auctionsFeatures,

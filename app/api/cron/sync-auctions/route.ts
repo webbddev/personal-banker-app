@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import * as cheerio from 'cheerio';
 
@@ -104,6 +105,10 @@ export async function GET(request: Request) {
         const msg = rowErr instanceof Error ? rowErr.message : String(rowErr);
         errors.push(`Row ${i}: ${msg}`);
       }
+    }
+
+    if (synced > 0) {
+      revalidateTag('market-data', 'max');
     }
 
     return NextResponse.json({

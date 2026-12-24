@@ -6,11 +6,8 @@ import { DeleteDialog } from '@/components/DeleteDialog';
 import { ViewInvestmentDialog } from '@/components/ViewInvestmentDialog';
 import { SiteHeader } from '@/components/site-header';
 import { SidebarInset } from '@/components/ui/sidebar';
-import {
-  countAllInvestments,
-  getAllInvestments,
-} from '@/app/actions/investmentActions';
-import { getUserInfo } from '@/app/actions/userActions';
+import { getAllInvestments } from '@/app/actions/investmentActions';
+import { checkUser } from '@/lib/checkUser';
 import {
   calculateCurrencyTotals,
   calculateMonthlyReturns,
@@ -23,10 +20,17 @@ import { EditInvestmentDialog } from '@/components/EditInvestmentDialog';
 import { CreateInvestmentDialog } from '@/components/CreateInvestmentDialog';
 
 export default async function InvestmentsPage() {
-  const investments = await getAllInvestments();
-  const exchangeRates = await getLatestRates();
-  const instrumentsCount = await countAllInvestments();
-  const userInfo = await getUserInfo();
+  const [investments, exchangeRates, user] = await Promise.all([
+    getAllInvestments(),
+    getLatestRates(),
+    checkUser(),
+  ]);
+
+  const instrumentsCount = investments.length;
+  const investorName =
+    user?.name ||
+    user?.email?.split('@')[0] ||
+    'Investment Portfolio User';
 
   const currencyTotals: CurrencyTotals = calculateCurrencyTotals(investments);
   const monthlyReturns: CurrencyTotals = calculateMonthlyReturns(investments);
@@ -66,7 +70,7 @@ export default async function InvestmentsPage() {
                 data={investments}
                 currencyTotals={currencyTotals}
                 monthlyReturns={monthlyReturns}
-                investorName={userInfo?.name || undefined}
+                investorName={investorName}
               />
             </section>
 

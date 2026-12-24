@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { headers } from 'next/headers';
 import { prisma } from '@/lib/prisma';
 import { fetchBnmBaseRate } from '@/utils/bnm-scraper';
@@ -53,6 +54,7 @@ export async function GET(request: Request) {
             rate: scrapedRate,
           },
         });
+        revalidateTag('market-data', 'max');
         console.log(
           `💾 BnmBaseRate persisted: ${oldRate ?? 'null'} → ${scrapedRate}`,
         );
