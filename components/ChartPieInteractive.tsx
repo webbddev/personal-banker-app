@@ -121,12 +121,12 @@ export function ChartPieInteractive({
         </CardTitle>
         <CardDescription>Unified portfolio weight by currency</CardDescription>
       </CardHeader>
-      <CardContent className='flex-1 flex flex-col 2xl:flex-row items-center justify-center gap-8 2xl:gap-12 p-6'>
-        <div className='w-full 2xl:w-[500px] flex justify-center'>
+      <CardContent className='flex-1 flex flex-col items-center justify-start gap-6 p-6'>
+        <div className='w-full flex justify-center'>
           <ChartContainer
             id={id}
             config={dynamicChartConfig}
-            className='mx-auto aspect-square h-[300px] md:h-[300px] lg:h-[350px] 2xl:h-[600px] w-full max-w-[500px] [&_.recharts-pie-label-text]:fill-foreground [&_.recharts-pie-label-text]:text-[10px] md:[&_.recharts-pie-label-text]:text-xs [&_.recharts-pie-label-text]:font-medium'
+            className='mx-auto aspect-square h-[280px] sm:h-[300px] lg:h-[320px] w-full max-w-[380px] [&_.recharts-pie-label-text]:fill-foreground [&_.recharts-pie-label-text]:text-[10px] md:[&_.recharts-pie-label-text]:text-xs [&_.recharts-pie-label-text]:font-medium'
           >
             <PieChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
               <Pie
@@ -237,7 +237,7 @@ export function ChartPieInteractive({
           </ChartContainer>
         </div>
 
-        <div className='flex flex-col gap-3 w-full max-w-[500px] mx-auto 2xl:mx-0 2xl:max-w-[370px] overflow-y-auto pr-2'>
+        <div className='flex flex-col gap-3 w-full max-w-[500px] mx-auto'>
           {chartData.map((item, index) => {
             const isHovered = activeIndex === index;
             const isFaded = activeIndex !== null && activeIndex !== index;
